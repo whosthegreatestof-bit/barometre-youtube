@@ -36,7 +36,10 @@ def date_fr(texte):
     """2026-12-18 ou 2026-12-18T17:00:10Z devient 18/12/2026."""
     if not texte:
         return "-"
-    a, m, j = texte[:10].split("-")
+    morceaux = texte[:10].split("-")
+    if len(morceaux) != 3:
+        return texte
+    a, m, j = morceaux
     return f"{j}/{m}/{a}"
 
 
@@ -58,8 +61,12 @@ def main():
     semaine_complete = jours[0] <= debut_semaine
 
     lignes = []
+    ecartees = 0
     for video_id, par_jour in historique.items():
         if dernier_jour not in par_jour:
+            continue
+        if suivi.get(video_id, {}).get("francophone") == "non":
+            ecartees += 1
             continue
         vues = par_jour[dernier_jour]
         gain_jour = vues - par_jour[veille] if veille in par_jour else None
@@ -147,7 +154,7 @@ a:hover {{ text-decoration:underline; }}
 <body>
 <main>
 <h1>Baromètre <span>YouTube</span></h1>
-<p class="sous">Vidéos populaires en France, mis à jour le {date_fr(dernier_jour)} · {len(lignes)} vidéos suivies · classées par {critere}</p>
+<p class="sous">Vidéos francophones populaires en France, mis à jour le {date_fr(dernier_jour)} · {len(lignes)} vidéos suivies ({ecartees} non francophones écartées) · classées par {critere}</p>
 <p class="info">{message}</p>
 <div class="tableau">
 <table>

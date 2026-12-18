@@ -3,7 +3,9 @@ Baromètre YouTube - relevé quotidien
 
 Ce programme fait 4 choses, une fois par jour :
 1. Il récupère les 200 vidéos populaires du moment en France (4 pages de 50)
-2. Il note chaque nouvelle vidéo dans le carnet de suivi (data/suivi.csv)
+2. Il note chaque nouvelle vidéo dans le carnet de suivi (data/suivi.csv),
+   et il décide si elle est francophone (langue déclarée, sinon pays de la chaîne,
+   sinon petits mots français dans le titre)
 3. Il relève le nombre de vues de toutes les vidéos suivies depuis moins de 30 jours
 4. Il range les chiffres du jour dans data/vues.csv, avec la date
 
@@ -28,18 +30,37 @@ DOSSIER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 FICHIER_SUIVI = os.path.join(DOSSIER, "suivi.csv")
 FICHIER_VUES = os.path.join(DOSSIER, "vues.csv")
 
-COLONNES_SUIVI = ["video_id", "titre", "chaine", "chaine_id", "publiee_le", "reperee_le"]
+COLONNES_SUIVI = ["video_id", "titre", "chaine", "chaine_id", "publiee_le", "reperee_le",
+                  "langue", "pays_chaine", "francophone", "raison"]
+
+# Pays où le français est une langue officielle ou très parlée
+PAYS_FRANCOPHONES = {
+    "FR", "BE", "CH", "LU", "MC", "CA", "RE", "GP", "MQ", "GF", "YT", "NC", "PF", "PM", "WF",
+    "SN", "CI", "CM", "CD", "CG", "GA", "MA", "DZ", "TN", "ML", "BF", "NE", "GN", "BJ", "TG",
+    "MG", "HT", "TD", "CF", "BI", "RW", "DJ", "KM", "MU", "SC", "MR", "VU",
+}
+
+# Petits mots très fréquents en français, rares dans les autres langues
+MOTS_FRANCAIS = {
+    "le", "la", "les", "des", "du", "de", "et", "je", "j'ai", "tu", "il", "on", "nous", "vous",
+    "est", "c'est", "pour", "avec", "dans", "sur", "mais", "pas", "une", "un", "qui", "que",
+    "au", "aux", "ce", "ça", "mon", "ma", "mes", "nos", "notre", "votre", "chez", "très",
+    "tous", "toutes", "plus", "moi", "toi", "fait", "faire", "quand", "comment", "pourquoi",
+    "jour", "jours", "vie", "bande-annonce", "clip", "officiel", "officielle", "épisode",
+}
+
+ADRESSE_CHAINES = "https://www.googleapis.com/youtube/v3/channels"
 COLONNES_VUES = ["date", "video_id", "vues"]
 
 ADRESSE_API = "https://www.googleapis.com/youtube/v3/videos"
 
 
-def demander_a_youtube(parametres, cle):
+def demander_a_youtube(parametres, cle, guichet=ADRESSE_API):
     """Pose une question au guichet de YouTube et renvoie la réponse.
     En cas d'erreur, on affiche le message de YouTube, mais jamais l'adresse,
     parce que l'adresse contient la clé."""
     parametres = dict(parametres, key=cle)
-    adresse = ADRESSE_API + "?" + urllib.parse.urlencode(parametres)
+    adresse = guichet + "?" + urllib.parse.urlencode(parametres)
     try:
         with urllib.request.urlopen(adresse, timeout=30) as reponse:
             return json.load(reponse)
@@ -75,7 +96,7 @@ def recuperer_populaires(cle):
             "chart": "mostPopular",
             "regionCode": PAYS,
             "maxResults": 50,
-            "fields": "nextPageToken,items(id,snippet(title,channelTitle,channelId,publishedAt),statistics/viewCount)",
+            "fields": "nextPageToken,items(id,snippet(title,channelTitle,channelId,publishedAt,defaultLanguage,defaultAudioLanguage),statistics/viewCount)",
         }
         if marque_page:
             parametres["pageToken"] = marque_page
@@ -104,6 +125,75 @@ def relever_vues(ids, cle):
     return vues
 
 
+def langue_de(snippet):
+    """La langue déclarée par le créateur, si elle existe (ex : "fr", "en-US")."""
+    return (snippet.get("defaultAudioLanguage") or snippet.get("defaultLanguage") or "").lower()
+
+
+def titre_en_francais(titre):
+    mots = titre.lower().replace("’", "'").split()
+    mots = [m.strip(".,!?:;()[]\"«»|-#") for m in mots]
+    return any(m in MOTS_FRANCAIS for m in mots)
+
+
+def classer(langue, pays, titre):
+    """Décide si une vidéo est francophone. Renvoie ("oui" ou "non", la raison)."""
+    if langue:
+        if langue.startswith("fr"):
+            return "oui", "langue déclarée : " + langue
+        return "non", "langue déclarée : " + langue
+    if pays:
+        if pays in PAYS_FRANCOPHONES:
+            return "oui", "pays de la chaîne : " + pays
+        return "non", "pays de la chaîne : " + pays
+    if titre_en_francais(titre):
+        return "oui", "titre en français"
+    if any(c in titre.lower() for c in "éèêàùçœ"):
+        return "oui", "accents français dans le titre"
+    return "non", "aucun indice de français"
+
+
+def pays_des_chaines(ids_chaines, cle):
+    """Le pays déclaré par chaque chaîne, par paquets de 50."""
+    pays = {}
+    ids_chaines = sorted(set(i for i in ids_chaines if i))
+    for debut in range(0, len(ids_chaines), 50):
+        reponse = demander_a_youtube({
+            "part": "snippet",
+            "id": ",".join(ids_chaines[debut:debut + 50]),
+            "fields": "items(id,snippet/country)",
+        }, cle, ADRESSE_CHAINES)
+        for item in reponse.get("items", []):
+            pays[item["id"]] = item.get("snippet", {}).get("country", "").upper()
+    return pays
+
+
+def completer_langues(suivi, langues_connues, cle):
+    """Remplit langue, pays et francophone pour les vidéos du carnet qui n'en ont pas."""
+    a_classer = [l for l in suivi if not l.get("francophone")]
+    if not a_classer:
+        return
+    # langue des vidéos qu'on ne connaît pas encore (anciennes lignes du carnet)
+    inconnues = [l["video_id"] for l in a_classer if l["video_id"] not in langues_connues]
+    for debut in range(0, len(inconnues), 50):
+        reponse = demander_a_youtube({
+            "part": "snippet",
+            "id": ",".join(inconnues[debut:debut + 50]),
+            "fields": "items(id,snippet(defaultLanguage,defaultAudioLanguage))",
+        }, cle)
+        for item in reponse.get("items", []):
+            langues_connues[item["id"]] = langue_de(item.get("snippet", {}))
+    # pays des chaînes, seulement quand la langue n'est pas déclarée
+    sans_langue = [l["chaine_id"] for l in a_classer if not langues_connues.get(l["video_id"])]
+    pays = pays_des_chaines(sans_langue, cle)
+    for l in a_classer:
+        langue = langues_connues.get(l["video_id"], "")
+        pays_chaine = pays.get(l["chaine_id"], "") if not langue else ""
+        l["langue"] = langue
+        l["pays_chaine"] = pays_chaine
+        l["francophone"], l["raison"] = classer(langue, pays_chaine, l["titre"])
+
+
 def main():
     cle = os.environ.get("YOUTUBE_API_KEY", "").strip()
     if not cle:
@@ -121,11 +211,13 @@ def main():
     deja_suivies = {ligne["video_id"] for ligne in suivi}
     nouvelles = 0
     vues_du_jour = {}
+    langues_connues = {}
     for video in populaires:
         snippet = video.get("snippet", {})
         nombre = video.get("statistics", {}).get("viewCount")
         if nombre is not None:
             vues_du_jour[video["id"]] = nombre
+        langues_connues[video["id"]] = langue_de(snippet)
         if video["id"] not in deja_suivies:
             suivi.append({
                 "video_id": video["id"],
@@ -137,8 +229,10 @@ def main():
             })
             deja_suivies.add(video["id"])
             nouvelles += 1
+    completer_langues(suivi, langues_connues, cle)
     ecrire_csv(FICHIER_SUIVI, COLONNES_SUIVI, suivi)
     print(f"Nouvelles vidéos ajoutées au carnet : {nouvelles}")
+    print(f"Vidéos francophones dans le carnet : {sum(1 for l in suivi if l['francophone'] == 'oui')} sur {len(suivi)}")
 
     # Étape 3 : toutes les vidéos repérées depuis moins de 30 jours
     limite = (aujourdhui - timedelta(days=JOURS_DE_SUIVI)).isoformat()
