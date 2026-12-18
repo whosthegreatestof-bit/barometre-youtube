@@ -19,5 +19,32 @@
 <footer>Données : API YouTube Data, relevées une fois par jour. Les vidéos viennent des listes "populaires" de YouTube
 dans chaque pays, filtrées par langue. Les vues sont des vues mondiales. "×N" compare les vues de la vidéo
 à la moyenne de sa chaîne (vues totales divisées par le nombre de vidéos) : c'est une estimation.</footer>
+<script>
+document.querySelectorAll('.liste[data-filtrable]').forEach(function (liste) {
+  var bloc = liste.parentNode, filtre = '', tout = false;
+  var max = parseInt(liste.dataset.visibles || '0', 10);
+  var puces = bloc.querySelectorAll('.filtres .puce');
+  var plus = bloc.querySelector('.plus');
+  function maj() {
+    var n = 0;
+    liste.querySelectorAll('.rangee:not(.entete)').forEach(function (r) {
+      var garde = !filtre || r.dataset.rubrique === filtre;
+      if (garde) n++;
+      r.hidden = !garde || (max && !tout && n > max);
+      if (garde) r.querySelector('.rang').textContent = n;
+    });
+    if (plus) plus.hidden = tout || !max || n <= max;
+  }
+  puces.forEach(function (p) {
+    p.addEventListener('click', function () {
+      filtre = p.dataset.filtre;
+      puces.forEach(function (q) { q.classList.toggle('actif', q === p); });
+      maj();
+    });
+  });
+  if (plus) plus.addEventListener('click', function () { tout = true; maj(); });
+  maj();
+});
+</script>
 </body>
 </html>

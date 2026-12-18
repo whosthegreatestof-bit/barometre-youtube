@@ -25,10 +25,12 @@ h2{font-size:19px;margin:32px 0 10px;letter-spacing:-.01em}
 .rangee .n{text-align:right;font-size:13px;color:var(--doux);font-variant-numeric:tabular-nums;white-space:nowrap}
 .rangee .n b{color:var(--texte);font-size:15px}
 .rangee .lib{display:none}
+[hidden]{display:none !important}
 .rangee.entete{font-size:11px;color:var(--doux);font-weight:600;line-height:1.25;background:var(--fond);padding-top:8px;padding-bottom:8px}
 .rangee.entete .n{white-space:normal;font-size:11px;color:var(--doux)}
 .aide{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:8px 14px;margin:12px 0}
 .aide summary{cursor:pointer;font-weight:600}.aide p{margin:8px 0;font-size:14px}
+button.puce{font:inherit;cursor:pointer;color:var(--texte)}
 .soustitre{color:var(--doux);font-size:14px;margin:-4px 0 10px}
 .rangee:first-child{border-top:0}
 .rangee .rang{font-weight:800;font-size:18px;text-align:center}
