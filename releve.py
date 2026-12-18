@@ -53,6 +53,10 @@ MOTS_FRANCAIS = {
 
 ADRESSE_CHAINES = "https://www.googleapis.com/youtube/v3/channels"
 COLONNES_VUES = ["date", "video_id", "vues"]
+FICHIER_CLASSEMENTS = os.path.join(DOSSIER, "classements.csv")
+COLONNES_CLASSEMENTS = ["date", "pays", "rang", "video_id"]
+FICHIER_CHAINES = os.path.join(DOSSIER, "chaines.csv")
+COLONNES_CHAINES = ["chaine_id", "vues_totales", "nb_videos", "abonnes", "maj_le"]
 
 ADRESSE_API = "https://www.googleapis.com/youtube/v3/videos"
 
@@ -170,6 +174,22 @@ def pays_des_chaines(ids_chaines, cle):
     return pays
 
 
+def stats_des_chaines(ids_chaines, cle):
+    """Vues totales, nombre de vidéos et abonnés de chaque chaîne, par paquets de 50."""
+    stats = {}
+    ids_chaines = sorted(set(i for i in ids_chaines if i))
+    for debut in range(0, len(ids_chaines), 50):
+        reponse = demander_a_youtube({
+            "part": "statistics",
+            "id": ",".join(ids_chaines[debut:debut + 50]),
+            "fields": "items(id,statistics(viewCount,videoCount,subscriberCount))",
+        }, cle, ADRESSE_CHAINES)
+        for item in reponse.get("items", []):
+            st = item.get("statistics", {})
+            stats[item["id"]] = (st.get("viewCount", ""), st.get("videoCount", ""), st.get("subscriberCount", ""))
+    return stats
+
+
 def completer_langues(suivi, langues_connues, categories_connues, cle):
     """Remplit langue, pays, francophone et catégorie YouTube pour les vidéos du carnet qui n'en ont pas."""
     for l in suivi:
@@ -213,12 +233,32 @@ def main():
     aujourdhui = date.today()
     aujourdhui_texte = aujourdhui.isoformat()
 
-    # Étape 1 : la liste de chaque pays
+    # Étape 1 : la liste de chaque pays, avec la place de chaque vidéo
     populaires = []   # paires (pays, vidéo)
+    classements_du_jour = []
     for pays in PAYS:
         liste = recuperer_populaires(cle, pays)
         print(f"Vidéos populaires récupérées ({pays}) : {len(liste)}")
         populaires.extend((pays, video) for video in liste)
+        vus = set()
+        for video in liste:
+            if video["id"] in vus:
+                continue
+            vus.add(video["id"])
+            classements_du_jour.append({"date": aujourdhui_texte, "pays": pays,
+                                        "rang": len(vus), "video_id": video["id"]})
+    anciens = [l for l in lire_csv(FICHIER_CLASSEMENTS) if l["date"] != aujourdhui_texte]
+    ecrire_csv(FICHIER_CLASSEMENTS, COLONNES_CLASSEMENTS, anciens + classements_du_jour)
+
+    # Statistiques des chaînes présentes aujourd'hui (pour repérer les accélérations)
+    chaines_du_jour = {video.get("snippet", {}).get("channelId", "") for _, video in populaires}
+    stats = stats_des_chaines(chaines_du_jour, cle)
+    chaines = {l["chaine_id"]: l for l in lire_csv(FICHIER_CHAINES)}
+    for chaine_id, (vues_c, nb_c, abonnes_c) in stats.items():
+        chaines[chaine_id] = {"chaine_id": chaine_id, "vues_totales": vues_c, "nb_videos": nb_c,
+                              "abonnes": abonnes_c, "maj_le": aujourdhui_texte}
+    ecrire_csv(FICHIER_CHAINES, COLONNES_CHAINES, list(chaines.values()))
+    print(f"Chaînes mises à jour : {len(stats)}")
 
     # Étape 2
     suivi = lire_csv(FICHIER_SUIVI)
