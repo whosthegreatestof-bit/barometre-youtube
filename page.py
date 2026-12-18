@@ -44,6 +44,14 @@ RUBRIQUE_PAR_CATEGORIE = {
     "29": "Actualité et société",             # Associations et militantisme
 }
 
+# Les 9 rubriques du baromètre (dans l'ordre du document de concept), puis les exclues
+RUBRIQUES = [
+    "Humour et divertissement", "Jeux vidéo", "Sport", "Auto-moto-mécanique",
+    "Science-technologie-éducation", "Documentaires de créateurs", "Actualité et société",
+    "Vie pratique", "Médias",
+]
+RUBRIQUES_EXCLUES = ["Musique (exclue)", "Bande-annonce (exclue)"]
+
 # Mots qui trahissent une chaîne de média (télé, radio, journal)
 MOTS_MEDIAS = [
     "tf1", "france 2", "france 3", "france 4", "france 5", "france tv", "france.tv", "francetv", "france inter",
@@ -335,6 +343,8 @@ h2{font-size:19px;margin:32px 0 10px;letter-spacing:-.01em}
 .aide{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:8px 14px;margin:12px 0}
 .aide summary{cursor:pointer;font-weight:600}.aide p{margin:8px 0;font-size:14px}
 button.puce{font:inherit;cursor:pointer;color:var(--texte)}
+.puce .compte{font-size:12px;color:var(--doux);margin-left:2px}.puce.actif .compte{color:#fff}
+.puce.vide-puce{opacity:.55}
 .soustitre{color:var(--doux);font-size:14px;margin:-4px 0 10px}
 .rangee:first-child{border-top:0}
 .rangee .rang{font-weight:800;font-size:18px;text-align:center}
@@ -425,12 +435,14 @@ def liste(lignes, filtrable=False, visibles=None):
     contenu = '<div class="liste"' + attributs + ">" + ENTETE + "".join(rangee(l) for l in lignes) + "</div>"
     if not filtrable:
         return contenu
-    rubriques = []
-    for l in lignes:
-        if l["rubrique"] not in rubriques:
-            rubriques.append(l["rubrique"])
+    rubriques = RUBRIQUES + RUBRIQUES_EXCLUES
+    if any(l["rubrique"] == "À classer" for l in lignes):
+        rubriques = rubriques + ["À classer"]
+    compte = {r: sum(1 for l in lignes if l["rubrique"] == r) for r in rubriques}
     puces = '<div class="puces filtres"><button type="button" class="puce actif" data-filtre="">Toutes les rubriques</button>' + "".join(
-        f'<button type="button" class="puce" data-filtre="{html.escape(r)}">{html.escape(r)}</button>' for r in sorted(rubriques)) + "</div>"
+        f'<button type="button" class="puce{" vide-puce" if not compte[r] else ""}" data-filtre="{html.escape(r)}">{html.escape(r)} <span class="compte">{compte[r]}</span></button>'
+        for r in rubriques) + "</div>"
+    contenu += '<p class="info rien" hidden>Rien cette semaine dans cette rubrique.</p>'
     plus = f'<p><button type="button" class="puce plus">Tout afficher</button></p>' if visibles and len(lignes) > visibles else ""
     return puces + contenu + plus
 
@@ -450,6 +462,8 @@ document.querySelectorAll('.liste[data-filtrable]').forEach(function (liste) {
       if (garde) r.querySelector('.rang').textContent = n;
     });
     if (plus) plus.hidden = tout || !max || n <= max;
+    var rien = bloc.querySelector('.rien');
+    if (rien) rien.hidden = n > 0;
   }
   puces.forEach(function (p) {
     p.addEventListener('click', function () {
@@ -480,7 +494,7 @@ def rangee(l):
 <div class="meta"><span class="etiquette">{html.escape(l["rubrique"])}</span></div></div>
 <div class="n"><b>{court(l["vues"])}</b><span class="lib"> au total</span></div>
 <div class="n">{jour}<span class="lib"> en 24 h</span></div>
-<div class="n"><b>{semaine}</b><span class="lib"> en 7 jours</span></div>
+<div class="n"><b>{semaine}</b><span class="lib"> en 7 jours</span>{'<br><span class="petit">classée au total</span>' if l["gain_semaine"] is None else ""}</div>
 <div class="n">{mult}<span class="lib"> sa moyenne</span></div>
 </div>"""
 
@@ -494,9 +508,12 @@ et on classe tout par <b>vues gagnées sur les 7 derniers jours</b> : c'est la d
 pas encore de relevé assez ancien, on compte les jours disponibles, ou toutes les vues si la vidéo est sortie pendant la période.<br>
 <b>Par rapport à la moyenne de la chaîne</b> : ×10 veut dire 10 fois plus de vues que la moyenne des vidéos de la chaîne
 (estimation).<br>
+<b>Vidéos sans chiffre de la semaine</b> : quand on ne connaît pas encore les vues gagnées d'une vidéo (vidéo sortie
+il y a plus de 7 jours et repérée il y a moins d'une semaine), elle est placée après les autres, classée par vues au total.<br>
 <b>Évolution depuis hier</b> : ▲ places gagnées, ▼ places perdues, NOUVEAU pour une vidéo qui entre dans notre classement.<br>
 <b>Rubriques</b> : les boutons au-dessus du tableau gardent une seule famille (jeux vidéo, sport, clips...). La place affichée
-devient alors la place dans cette famille.</p>
+devient alors la place dans cette famille. Le chiffre sur chaque bouton donne le nombre de vidéos. "Documentaires de créateurs"
+reste vide pour l'instant : YouTube n'a pas de catégorie pour ça.</p>
 </details>"""
 
 
