@@ -61,6 +61,56 @@ def rubrique_de(categorie, titre, chaine):
     return RUBRIQUE_PAR_CATEGORIE.get(categorie, "À classer")
 
 
+# La langue gardée dans chaque pays : langues déclarées acceptées, pays de chaîne acceptés,
+# et petits mots qui trahissent la langue dans un titre quand rien n'est déclaré
+LANGUE_PAR_PAYS = {
+    "US": {
+        "nom": "anglais",
+        "langues": ("en",),
+        "pays_chaine": {"US", "GB", "CA", "AU", "IE", "NZ"},
+        "mots": {"the", "a", "an", "i", "my", "you", "your", "we", "with", "of", "to", "in", "and",
+                 "is", "are", "how", "why", "what", "this", "that", "for", "on", "it", "vs", "official"},
+        "lettres": "",
+    },
+    "BR": {
+        "nom": "portugais",
+        "langues": ("pt",),
+        "pays_chaine": {"BR", "PT"},
+        "mots": {"não", "você", "voce", "com", "para", "uma", "meu", "minha", "eu", "é", "os", "do",
+                 "da", "dos", "das", "no", "na", "nos", "pra", "como", "mais", "muito", "ele", "ela"},
+        "lettres": "ãõç",
+    },
+    "IN": {
+        "nom": "hindi ou anglais",
+        "langues": ("hi", "en"),
+        "pays_chaine": {"IN"},
+        "mots": {"the", "a", "my", "you", "with", "of", "to", "in", "and", "is", "how", "why",
+                 "what", "this", "official", "hai", "ka", "ki", "ke", "se", "mein", "aur"},
+        "lettres": "अआइईउऊएऐओऔकखगघचछजझटठडढणतथदधनपफबभमयरलवशषसह",
+    },
+}
+LANGUE_PAR_PAYS["GB"] = dict(LANGUE_PAR_PAYS["US"])
+
+
+def dans_la_langue(l, code):
+    """Dit si une vidéo est dans la langue du pays de l'onglet."""
+    if code == "FR":
+        return l["francophone"] != "non"
+    regle = LANGUE_PAR_PAYS.get(code)
+    if not regle:
+        return True
+    langue = l["langue"]
+    if langue:
+        return langue.startswith(regle["langues"])
+    if l["pays_chaine"]:
+        return l["pays_chaine"] in regle["pays_chaine"]
+    titre = l["titre"].lower().replace("’", "'")
+    mots = {m.strip(".,!?:;()[]\"«»|-#") for m in titre.split()}
+    if mots & regle["mots"]:
+        return True
+    return any(c in titre for c in regle["lettres"])
+
+
 # Les onglets de la page, dans cet ordre (code du pays, nom affiché)
 PAYS = [
     ("FR", "en France", "France"),
@@ -136,6 +186,8 @@ def main():
             "partiel": partiel,
             "pays": (info.get("pays_listes") or "FR").split(),
             "francophone": info.get("francophone", ""),
+            "langue": (info.get("langue") or "").lower(),
+            "pays_chaine": (info.get("pays_chaine") or "").upper(),
             "rubrique": rubrique_de(info.get("categorie_yt", ""), info.get("titre", ""), info.get("chaine", "")),
         })
 
@@ -150,11 +202,9 @@ def main():
     sections = []
     for numero, (code, nom, etiquette) in enumerate(PAYS):
         lignes = [l for l in toutes if code in l["pays"]]
-        ecartees = 0
-        if code == "FR":
-            gardees = [l for l in lignes if l["francophone"] != "non"]
-            ecartees = len(lignes) - len(gardees)
-            lignes = gardees
+        gardees = [l for l in lignes if dans_la_langue(l, code)]
+        ecartees = len(lignes) - len(gardees)
+        lignes = gardees
         if any(l["gain_semaine"] is not None for l in lignes):
             lignes.sort(key=lambda l: (l["gain_semaine"] is not None, l["gain_semaine"] or 0), reverse=True)
             critere = "vues gagnées sur les 7 derniers jours"
@@ -165,8 +215,9 @@ def main():
             titre_section = "Vidéos francophones populaires en France"
             detail = f"{len(lignes)} vidéos ({ecartees} non francophones écartées)"
         else:
-            titre_section = f"Vidéos populaires {nom}"
-            detail = f"{len(lignes)} vidéos, toutes langues"
+            langue_nom = LANGUE_PAR_PAYS[code]["nom"]
+            titre_section = f"Vidéos en {langue_nom} populaires {nom}"
+            detail = f"{len(lignes)} vidéos ({ecartees} dans d'autres langues écartées)"
 
         rangées = []
         for rang, l in enumerate(lignes, start=1):
