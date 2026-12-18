@@ -177,8 +177,15 @@ def court(n):
     return str(n)
 
 
+JOURS_DE_SUIVI = 30
+
+
 class Donnees:
-    """Toutes les données lues une fois, et les calculs pour une date donnée."""
+    """Toutes les données lues une fois, et les calculs pour une date donnée.
+
+    Notre classement n'est PAS celui de YouTube : la liste "populaires" de YouTube sert
+    seulement à repérer les vidéos. Ensuite, chaque vidéo repérée dans un pays est suivie
+    30 jours, et on les classe par vues gagnées sur les 7 derniers jours (la dynamique)."""
 
     def __init__(self):
         self.suivi = {l["video_id"]: l for l in lire_csv(FICHIER_SUIVI)}
@@ -186,26 +193,18 @@ class Donnees:
         for l in lire_csv(FICHIER_VUES):
             self.vues.setdefault(l["video_id"], {})[l["date"]] = int(l["vues"])
         self.chaines = {l["chaine_id"]: l for l in lire_csv(FICHIER_CHAINES)}
-        # listes[date][pays] = vidéos dans l'ordre de YouTube
-        self.listes = {}
-        for l in sorted(lire_csv(FICHIER_CLASSEMENTS), key=lambda l: int(l["rang"])):
-            self.listes.setdefault(l["date"], {}).setdefault(l["pays"], []).append(l["video_id"])
-        if not self.listes:
-            # pas encore de places enregistrées : on range par vues totales
-            jour = max((d for v in self.vues.values() for d in v), default=None)
-            if jour:
-                for code, _, _ in PAYS:
-                    ids = [i for i, info in self.suivi.items()
-                           if code in (info.get("pays_listes") or "FR").split() and jour in self.vues.get(i, {})]
-                    ids.sort(key=lambda i: self.vues[i][jour], reverse=True)
-                    self.listes.setdefault(jour, {})[code] = ids
-        self.dates = sorted(self.listes)
-        self._classes = {}
-        self.premiere_entree = {}
-        for d in self.dates:
-            for code, _, _ in PAYS:
-                for i in self.classement(d, code):
-                    self.premiere_entree.setdefault((code, i), d)
+        # entrees[pays][vidéo] = premier jour où la vidéo est apparue dans la liste YouTube du pays
+        self.entrees = {code: {} for code, _, _ in PAYS}
+        for l in sorted(lire_csv(FICHIER_CLASSEMENTS), key=lambda l: l["date"]):
+            if l["pays"] in self.entrees:
+                self.entrees[l["pays"]].setdefault(l["video_id"], l["date"])
+        # vidéos repérées avant qu'on enregistre les places : on prend le carnet
+        for video_id, info in self.suivi.items():
+            for code in (info.get("pays_listes") or "FR").split():
+                if code in self.entrees:
+                    self.entrees[code].setdefault(video_id, info.get("reperee_le", ""))
+        self.dates = sorted({d for v in self.vues.values() for d in v})
+        self._cache = {}
 
     def info(self, video_id):
         info = self.suivi.get(video_id, {})
@@ -221,35 +220,49 @@ class Donnees:
             "rubrique": rubrique_de(info.get("categorie_yt", ""), info.get("titre", ""), info.get("chaine", "")),
         }
 
-    def classement(self, d, code):
-        """Les vidéos du pays ce jour-là, dans la langue du pays, dans l'ordre de YouTube."""
-        cle = (d, code)
-        if cle not in self._classes:
-            ids = self.listes.get(d, {}).get(code, [])
-            self._classes[cle] = [i for i in ids if dans_la_langue(self.info(i), code)]
-        return self._classes[cle]
-
-    def rangs(self, d, code):
-        cle = ("rangs", d, code)
-        if cle not in self._classes:
-            self._classes[cle] = {i: n for n, i in enumerate(self.classement(d, code), start=1)}
-        return self._classes[cle]
-
-    def veille(self, d):
-        avant = [x for x in self.dates if x < d]
-        return avant[-1] if avant else None
-
     def vues_a(self, video_id, d):
         return self.vues.get(video_id, {}).get(d)
 
     def gain(self, video_id, d, jours):
-        """Vues gagnées sur les derniers jours, depuis le plus ancien relevé de la période."""
+        """Vues gagnées sur les derniers jours. Renvoie (nombre, estimé ?).
+        Sans relevé plus ancien, si la vidéo a été mise en ligne pendant la période,
+        toutes ses vues ont été gagnées pendant la période : c'est une estimation."""
         par_jour = self.vues.get(video_id, {})
         if d not in par_jour:
-            return None
+            return None, False
         debut = (date.fromisoformat(d) - timedelta(days=jours)).isoformat()
         avant = [x for x in sorted(par_jour) if debut <= x < d]
-        return par_jour[d] - par_jour[avant[0]] if avant else None
+        if avant:
+            return par_jour[d] - par_jour[avant[0]], avant[0] > debut
+        publiee = self.suivi.get(video_id, {}).get("publiee_le", "")[:10]
+        if publiee and publiee >= debut:
+            return par_jour[d], True
+        return None, False
+
+    def classement(self, d, code):
+        """Nos vidéos du pays ce jour-là, dans la langue du pays, classées par vues gagnées en 7 jours."""
+        cle = ("classement", d, code)
+        if cle not in self._cache:
+            limite = (date.fromisoformat(d) - timedelta(days=JOURS_DE_SUIVI)).isoformat()
+            ids = [v for v, premier in self.entrees[code].items()
+                   if limite < premier <= d and d in self.vues.get(v, {}) and dans_la_langue(self.info(v), code)]
+
+            def cle_tri(v):
+                g, _ = self.gain(v, d, 7)
+                return (g is not None, g or 0, self.vues[v][d])
+            ids.sort(key=cle_tri, reverse=True)
+            self._cache[cle] = ids
+        return self._cache[cle]
+
+    def rangs(self, d, code):
+        cle = ("rangs", d, code)
+        if cle not in self._cache:
+            self._cache[cle] = {i: n for n, i in enumerate(self.classement(d, code), start=1)}
+        return self._cache[cle]
+
+    def veille(self, d):
+        avant = [x for x in self.dates if x < d]
+        return avant[-1] if avant else None
 
     def multiplicateur(self, video_id, d):
         """Combien de fois la moyenne de la chaîne (vues totales / nombre de vidéos)."""
@@ -277,13 +290,11 @@ class Donnees:
             rangs_veille = self.rangs(v, code)
             if video_id in rangs_veille:
                 l["mouvement"] = rangs_veille[video_id] - l["rang"]
-            elif self.premiere_entree.get((code, video_id), d) < d:
-                l["mouvement"] = "retour"
             else:
                 l["mouvement"] = "nouveau"
         l["vues"] = self.vues_a(video_id, d)
-        l["gain_jour"] = self.gain(video_id, d, 1)
-        l["gain_semaine"] = self.gain(video_id, d, 7)
+        l["gain_jour"], l["jour_estime"] = self.gain(video_id, d, 1)
+        l["gain_semaine"], l["semaine_estime"] = self.gain(video_id, d, 7)
         l["mult"] = self.multiplicateur(video_id, d)
         l["pays_classes"] = [(c, n) for c, _, n in PAYS if video_id in self.rangs(d, c)]
         return l
@@ -318,10 +329,12 @@ h2{font-size:19px;margin:32px 0 10px;letter-spacing:-.01em}
 .rangee .n{text-align:right;font-size:13px;color:var(--doux);font-variant-numeric:tabular-nums;white-space:nowrap}
 .rangee .n b{color:var(--texte);font-size:15px}
 .rangee .lib{display:none}
+[hidden]{display:none !important}
 .rangee.entete{font-size:11px;color:var(--doux);font-weight:600;line-height:1.25;background:var(--fond);padding-top:8px;padding-bottom:8px}
 .rangee.entete .n{white-space:normal;font-size:11px;color:var(--doux)}
 .aide{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:8px 14px;margin:12px 0}
 .aide summary{cursor:pointer;font-weight:600}.aide p{margin:8px 0;font-size:14px}
+button.puce{font:inherit;cursor:pointer;color:var(--texte)}
 .soustitre{color:var(--doux);font-size:14px;margin:-4px 0 10px}
 .rangee:first-child{border-top:0}
 .rangee .rang{font-weight:800;font-size:18px;text-align:center}
@@ -374,6 +387,7 @@ def gabarit(titre, corps, racine, actif, date_maj):
 <footer>Données : API YouTube Data, relevées une fois par jour. Les vidéos viennent des listes "populaires" de YouTube
 dans chaque pays, filtrées par langue. Les vues sont des vues mondiales. "×N" compare les vues de la vidéo
 à la moyenne de sa chaîne (vues totales divisées par le nombre de vidéos) : c'est une estimation.</footer>
+{SCRIPT}
 </body>
 </html>
 """
@@ -402,12 +416,52 @@ def signe(n):
 ENTETE = """<div class="rangee entete">
 <div>Place</div><div>Évolution<br>depuis hier</div><div></div><div>Vidéo</div>
 <div class="n">Vues au total<br>depuis la mise en ligne</div><div class="n">Vues gagnées<br>en 24 h</div>
-<div class="n">Vues gagnées<br>en 7 jours</div><div class="n">Par rapport à<br>la moyenne de la chaîne</div>
+<div class="n">Vues gagnées<br>en 7 jours ▼</div><div class="n">Par rapport à<br>la moyenne de la chaîne</div>
 </div>"""
 
 
-def liste(lignes):
-    return '<div class="liste">' + ENTETE + "".join(rangee(l) for l in lignes) + "</div>"
+def liste(lignes, filtrable=False, visibles=None):
+    attributs = f' data-filtrable="1" data-visibles="{visibles or 0}"' if filtrable else ""
+    contenu = '<div class="liste"' + attributs + ">" + ENTETE + "".join(rangee(l) for l in lignes) + "</div>"
+    if not filtrable:
+        return contenu
+    rubriques = []
+    for l in lignes:
+        if l["rubrique"] not in rubriques:
+            rubriques.append(l["rubrique"])
+    puces = '<div class="puces filtres"><button type="button" class="puce actif" data-filtre="">Toutes les rubriques</button>' + "".join(
+        f'<button type="button" class="puce" data-filtre="{html.escape(r)}">{html.escape(r)}</button>' for r in sorted(rubriques)) + "</div>"
+    plus = f'<p><button type="button" class="puce plus">Tout afficher</button></p>' if visibles and len(lignes) > visibles else ""
+    return puces + contenu + plus
+
+
+SCRIPT = """<script>
+document.querySelectorAll('.liste[data-filtrable]').forEach(function (liste) {
+  var bloc = liste.parentNode, filtre = '', tout = false;
+  var max = parseInt(liste.dataset.visibles || '0', 10);
+  var puces = bloc.querySelectorAll('.filtres .puce');
+  var plus = bloc.querySelector('.plus');
+  function maj() {
+    var n = 0;
+    liste.querySelectorAll('.rangee:not(.entete)').forEach(function (r) {
+      var garde = !filtre || r.dataset.rubrique === filtre;
+      if (garde) n++;
+      r.hidden = !garde || (max && !tout && n > max);
+      if (garde) r.querySelector('.rang').textContent = n;
+    });
+    if (plus) plus.hidden = tout || !max || n <= max;
+  }
+  puces.forEach(function (p) {
+    p.addEventListener('click', function () {
+      filtre = p.dataset.filtre;
+      puces.forEach(function (q) { q.classList.toggle('actif', q === p); });
+      maj();
+    });
+  });
+  if (plus) plus.addEventListener('click', function () { tout = true; maj(); });
+  maj();
+});
+</script>"""
 
 
 def rangee(l):
@@ -415,7 +469,9 @@ def rangee(l):
     titre = html.escape(l["titre"])
     mult = f'<span class="fois">×{l["mult"]:.0f}</span>' if l["mult"] and l["mult"] >= SEUIL_ACCELERATION else (
         f'×{l["mult"]:.1f}'.replace(".", ",") if l["mult"] else "-")
-    return f"""<div class="rangee">
+    jour = ("≈" if l["jour_estime"] and l["gain_jour"] is not None else "") + signe(l["gain_jour"])
+    semaine = ("≈" if l["semaine_estime"] and l["gain_semaine"] is not None else "") + signe(l["gain_semaine"])
+    return f"""<div class="rangee" data-rubrique="{html.escape(l["rubrique"])}">
 <div class="rang">{l["rang"] or "-"}</div>
 {badge_mouvement(l["mouvement"])}
 <a class="vignette" href="{lien}" target="_blank" rel="noopener"><img src="{miniature(l["id"])}" alt="" loading="lazy" width="128" height="72"></a>
@@ -423,22 +479,24 @@ def rangee(l):
 <div class="meta">{html.escape(l["chaine"])} · mise en ligne le {date_fr(l["publiee"])}</div>
 <div class="meta"><span class="etiquette">{html.escape(l["rubrique"])}</span></div></div>
 <div class="n"><b>{court(l["vues"])}</b><span class="lib"> au total</span></div>
-<div class="n">{signe(l["gain_jour"])}<span class="lib"> en 24 h</span></div>
-<div class="n">{signe(l["gain_semaine"])}<span class="lib"> en 7 jours</span></div>
+<div class="n">{jour}<span class="lib"> en 24 h</span></div>
+<div class="n"><b>{semaine}</b><span class="lib"> en 7 jours</span></div>
 <div class="n">{mult}<span class="lib"> sa moyenne</span></div>
 </div>"""
 
 
 EXPLICATION = """<details class="aide"><summary>Comment lire ce classement ?</summary>
-<p><b>La place</b> suit l'ordre de la liste des vidéos populaires que YouTube publie chaque jour pour ce pays
-(l'ancienne page "Tendances"). Ce n'est <b>pas</b> un classement par nombre de vues : YouTube mélange les vues,
-leur vitesse de progression et l'âge de la vidéo. C'est pour ça qu'une vidéo avec moins de vues peut être devant.</p>
+<p><b>Notre classement n'est pas celui de YouTube.</b> On se sert de la liste "populaires" de YouTube seulement pour
+<b>repérer</b> les vidéos. Chaque vidéo repérée est ensuite suivie pendant 30 jours, même si YouTube ne la montre plus,
+et on classe tout par <b>vues gagnées sur les 7 derniers jours</b> : c'est la dynamique, pas le total.</p>
 <p><b>Vues au total</b> : toutes les vues depuis la mise en ligne, dans le monde entier.<br>
-<b>Vues gagnées en 24 h / en 7 jours</b> : la différence entre deux relevés. Il faut au moins deux jours
-de relevés pour la première, et une semaine pour la seconde (avant, le chiffre couvre seulement les jours disponibles).<br>
-<b>Par rapport à la moyenne de la chaîne</b> : ×10 veut dire 10 fois plus de vues que la moyenne des vidéos de la chaîne.
-C'est une estimation.<br>
-<b>Évolution depuis hier</b> : ▲ places gagnées, ▼ places perdues, NOUVEAU pour une vidéo qui entre dans la liste.</p>
+<b>Vues gagnées en 24 h / en 7 jours</b> : la différence entre deux relevés. Le signe ≈ veut dire "estimé" : quand on n'a
+pas encore de relevé assez ancien, on compte les jours disponibles, ou toutes les vues si la vidéo est sortie pendant la période.<br>
+<b>Par rapport à la moyenne de la chaîne</b> : ×10 veut dire 10 fois plus de vues que la moyenne des vidéos de la chaîne
+(estimation).<br>
+<b>Évolution depuis hier</b> : ▲ places gagnées, ▼ places perdues, NOUVEAU pour une vidéo qui entre dans notre classement.<br>
+<b>Rubriques</b> : les boutons au-dessus du tableau gardent une seule famille (jeux vidéo, sport, clips...). La place affichée
+devient alors la place dans cette famille.</p>
 </details>"""
 
 
@@ -484,17 +542,16 @@ def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui"
 <div><span class="etiquette">{html.escape(n1["rubrique"])}</span>
 <div class="titre"><a href="{lien_video(n1["id"])}" target="_blank" rel="noopener">{html.escape(n1["titre"])}</a></div>
 <div class="doux">{html.escape(n1["chaine"])}</div>
-<p>N°1 de la liste "populaires" de YouTube France aujourd'hui<br><b>{nombre(n1["vues"])}</b> vues au total depuis sa mise en ligne{f" · aussi classée dans {autres} autre{'s' if autres > 1 else ''} pays" if autres > 0 else ""}</p></div></div>""")
+<p>La vidéo en français qui a gagné le plus de vues ces 7 derniers jours :
+<b>{("≈" if n1["semaine_estime"] else "") + signe(n1["gain_semaine"])}</b> vues<br><span class="doux">{nombre(n1["vues"])} vues au total depuis sa mise en ligne{f" · aussi classée dans {autres} autre{'s' if autres > 1 else ''} pays" if autres > 0 else ""}</span></p></div></div>""")
     corps.append("<h2>Choisir un pays</h2>" + (puces_pays("", "", "") if archive else puces_pays(racine, "")))
     if fr:
-        corps.append('<h2>Top 10 France</h2><p class="soustitre">Les 10 premières vidéos en français de la liste "populaires" de YouTube France aujourd\'hui, dans l\'ordre de YouTube.</p>'
-                     + EXPLICATION + liste([dn.ligne(i, d, "FR") for i in fr[:10]]))
+        corps.append('<h2>Top 10 France de la semaine</h2><p class="soustitre">Les vidéos en français qui ont gagné le plus de vues ces 7 derniers jours. Choisis une rubrique pour ne voir qu\'une famille.</p>'
+                     + EXPLICATION + liste([dn.ligne(i, d, "FR") for i in fr], filtrable=True, visibles=10))
     acc = accelerations(dn, d, ["FR"], 8)
     if acc:
         corps.append(f'<h2>Accélérations en France</h2><p class="doux petit">Les vidéos qui font au moins {SEUIL_ACCELERATION} fois la moyenne de leur chaîne. <a href="{racine}accelerations.html">Voir tous les pays</a></p>'
                      '<div class="cartes">' + "".join(carte(l, f'×{l["mult"]:.0f} sa moyenne') for l in acc) + "</div>")
-    if len(fr) > 10:
-        corps.append(f'<h2>France, places 11 à 20</h2>' + liste([dn.ligne(i, d, "FR") for i in fr[10:20]]) + f'<p><a href="{"FR.html" if archive else racine + "pays/FR.html"}">Voir le classement complet</a></p>')
     # plusieurs pays
     compte = {}
     for code, _, _ in PAYS:
@@ -529,19 +586,16 @@ def page_pays(dn, d, code, racine, sortie, archive=False):
     cl = dn.classement(d, code)
     lignes = [dn.ligne(i, d, code) for i in cl]
     langue = "français" if code == "FR" else LANGUE_PAR_PAYS[code]["nom"]
-    total = len(dn.listes.get(d, {}).get(code, []))
-    corps = [f"<h1>Classement {html.escape(nom_long)}</h1>",
-             f'<p class="doux">{date_fr(d)} · {len(lignes)} vidéos en {langue} sur les {total} de la liste populaire de YouTube</p>',
+    corps = [f"<h1>Classement de la semaine {html.escape(nom_long)}</h1>",
+             f'<p class="doux">{date_fr(d)} · {len(lignes)} vidéos en {langue} suivies, classées par vues gagnées sur les 7 derniers jours</p>',
              puces_pays("", code, "") if archive else puces_pays(racine, code)]
     if dn.veille(d) is None:
-        corps.append('<p class="info">Premier jour de relevé : les montées, descentes et nouvelles entrées apparaîtront dès le prochain relevé.</p>')
+        corps.append('<p class="info">Premier jour de relevé : pour l\'instant, les vues gagnées sont estimées (≈) à partir de la date de mise en ligne. Les montées, descentes et nouvelles entrées apparaîtront dès le prochain relevé.</p>')
     nouvelles = [l for l in lignes if l["mouvement"] == "nouveau"]
-    corps.append(f'<h2>Top {TOP}</h2><p class="soustitre">Les {TOP} premières vidéos en {langue} de la liste "populaires" de YouTube, dans l\'ordre de YouTube.</p>'
-                 + EXPLICATION + liste(lignes[:TOP]))
+    corps.append(f'<h2>Top {TOP}</h2><p class="soustitre">Les vidéos en {langue} qui ont gagné le plus de vues ces 7 derniers jours. Choisis une rubrique pour ne voir qu\'une famille.</p>'
+                 + EXPLICATION + liste(lignes, filtrable=True, visibles=TOP))
     if nouvelles:
-        corps.append(f'<h2>Nouvelles entrées des dernières 24 h</h2><div class="cartes">' + "".join(carte(l, f'Entrée n°{l["rang"]}') for l in nouvelles[:12]) + "</div>")
-    if len(lignes) > TOP:
-        corps.append(f'<details class="reste"><summary>Voir les places {TOP + 1} à {len(lignes)}</summary>' + liste(lignes[TOP:]) + "</details>")
+        corps.append(f'<h2>Nouvelles entrées des dernières 24 h</h2><p class="soustitre">Les vidéos qui sont entrées dans notre classement depuis hier.</p><div class="cartes">' + "".join(carte(l, f'Entrée n°{l["rang"]}') for l in nouvelles[:12]) + "</div>")
     ecrire(sortie, gabarit(f"Baromètre YouTube - {nom}", "\n".join(corps), racine, "pays", d))
 
 
