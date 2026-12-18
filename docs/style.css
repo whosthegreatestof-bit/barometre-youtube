@@ -31,6 +31,8 @@ h2{font-size:19px;margin:32px 0 10px;letter-spacing:-.01em}
 .aide{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:8px 14px;margin:12px 0}
 .aide summary{cursor:pointer;font-weight:600}.aide p{margin:8px 0;font-size:14px}
 button.puce{font:inherit;cursor:pointer;color:var(--texte)}
+.puce .compte{font-size:12px;color:var(--doux);margin-left:2px}.puce.actif .compte{color:#fff}
+.puce.vide-puce{opacity:.55}
 .soustitre{color:var(--doux);font-size:14px;margin:-4px 0 10px}
 .rangee:first-child{border-top:0}
 .rangee .rang{font-weight:800;font-size:18px;text-align:center}

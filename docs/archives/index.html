@@ -34,6 +34,8 @@ document.querySelectorAll('.liste[data-filtrable]').forEach(function (liste) {
       if (garde) r.querySelector('.rang').textContent = n;
     });
     if (plus) plus.hidden = tout || !max || n <= max;
+    var rien = bloc.querySelector('.rien');
+    if (rien) rien.hidden = n > 0;
   }
   puces.forEach(function (p) {
     p.addEventListener('click', function () {
