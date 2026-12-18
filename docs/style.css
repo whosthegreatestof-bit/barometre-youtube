@@ -21,7 +21,15 @@ h2{font-size:19px;margin:32px 0 10px;letter-spacing:-.01em}
 .une .titre{font-size:20px;font-weight:700;line-height:1.3;margin:6px 0}
 @media (max-width:700px){.une{grid-template-columns:1fr}}
 .liste{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;overflow:hidden}
-.rangee{display:grid;grid-template-columns:44px 64px 128px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--ligne)}
+.rangee{display:grid;grid-template-columns:44px 64px 128px minmax(0,1fr) 96px 84px 84px 92px;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--ligne)}
+.rangee .n{text-align:right;font-size:13px;color:var(--doux);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rangee .n b{color:var(--texte);font-size:15px}
+.rangee .lib{display:none}
+.rangee.entete{font-size:11px;color:var(--doux);font-weight:600;line-height:1.25;background:var(--fond);padding-top:8px;padding-bottom:8px}
+.rangee.entete .n{white-space:normal;font-size:11px;color:var(--doux)}
+.aide{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:8px 14px;margin:12px 0}
+.aide summary{cursor:pointer;font-weight:600}.aide p{margin:8px 0;font-size:14px}
+.soustitre{color:var(--doux);font-size:14px;margin:-4px 0 10px}
 .rangee:first-child{border-top:0}
 .rangee .rang{font-weight:800;font-size:18px;text-align:center}
 .rangee img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:var(--ligne)}
@@ -29,7 +37,8 @@ h2{font-size:19px;margin:32px 0 10px;letter-spacing:-.01em}
 .rangee .meta{color:var(--doux);font-size:13px;margin-top:2px}
 .rangee .chiffres{text-align:right;font-size:13px;color:var(--doux);white-space:nowrap;font-variant-numeric:tabular-nums}
 .rangee .chiffres b{color:var(--texte);font-size:15px}
-@media (max-width:700px){.rangee{grid-template-columns:34px 52px minmax(0,1fr);}.rangee .vignette{display:none}.rangee .chiffres{grid-column:3;text-align:left}}
+@media (max-width:900px){.rangee{grid-template-columns:34px 52px minmax(0,1fr) auto}.rangee .vignette{display:none}.rangee.entete{display:none}
+.rangee .n{grid-column:3 / 5;text-align:left;white-space:normal}.rangee .lib{display:inline}.rangee .n:nth-of-type(n){margin-top:-8px}}
 .mvt{font-size:12px;font-weight:700;text-align:center;white-space:nowrap}
 .mvt.monte{color:var(--monte)}.mvt.descend{color:var(--descend)}.mvt.nouveau{color:var(--nouveau)}.mvt.egal{color:var(--doux)}
 .etiquette{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--ligne);color:var(--doux);margin-right:4px}
