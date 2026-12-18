@@ -17,6 +17,59 @@ FICHIER_VUES = os.path.join(DOSSIER, "data", "vues.csv")
 FICHIER_PAGE = os.path.join(DOSSIER, "docs", "index.html")
 JOURS_SEMAINE = 7
 
+# Les catégories de YouTube (choisies par le créateur) et la rubrique du baromètre qui leur correspond
+RUBRIQUE_PAR_CATEGORIE = {
+    "1": "Humour et divertissement",          # Film et animation
+    "2": "Auto-moto-mécanique",               # Auto et véhicules
+    "10": "Musique (exclue)",                 # Musique
+    "15": "Vie pratique",                     # Animaux
+    "17": "Sport",                            # Sport
+    "19": "Vie pratique",                     # Voyages et événements
+    "20": "Jeux vidéo",                       # Jeux vidéo
+    "22": "Humour et divertissement",         # Vlogs et personnalités
+    "23": "Humour et divertissement",         # Humour
+    "24": "Humour et divertissement",         # Divertissement
+    "25": "Actualité et société",             # Actualités et politique
+    "26": "Vie pratique",                     # Conseils et style
+    "27": "Science-technologie-éducation",    # Éducation
+    "28": "Science-technologie-éducation",    # Science et technologie
+    "29": "Actualité et société",             # Associations et militantisme
+}
+
+# Mots qui trahissent une chaîne de média (télé, radio, journal)
+MOTS_MEDIAS = [
+    "tf1", "france 2", "france 3", "france 4", "france 5", "france tv", "france.tv", "francetv", "france inter",
+    "france info", "franceinfo", "france 24", "france culture", "bfm", "rmc", "cnews", "lci", "m6", "w9",
+    "c8", "canal+", "arte", "tmc", "quotidien", "le monde", "le figaro", "libération", "le parisien",
+    "l'équipe", "europe 1", "rtl", "rts", "rtbf", "radio-canada", "tva", "brut", "konbini", "20 minutes",
+    "mediapart", "l'express", "le point", "ouest-france", "tv5monde", "france télévisions", "public sénat",
+    "lcp", "allociné", "filmsactu", "aucine",
+]
+
+
+def rubrique_de(categorie, titre, chaine):
+    """Choisit la rubrique du baromètre à partir de la catégorie YouTube, du titre et de la chaîne."""
+    titre_bas = titre.lower()
+    chaine_bas = chaine.lower()
+    if "bande annonce" in titre_bas or "bande-annonce" in titre_bas or "trailer" in titre_bas or "teaser" in titre_bas:
+        return "Bande-annonce (exclue)"
+    if chaine_bas.endswith(" - topic") or "clip officiel" in titre_bas or "official video" in titre_bas \
+            or "official music video" in titre_bas or "official audio" in titre_bas:
+        return "Musique (exclue)"
+    if any(mot in chaine_bas for mot in MOTS_MEDIAS):
+        return "Médias"
+    return RUBRIQUE_PAR_CATEGORIE.get(categorie, "À classer")
+
+
+# Les onglets de la page, dans cet ordre (code du pays, nom affiché)
+PAYS = [
+    ("FR", "en France", "France"),
+    ("US", "aux États-Unis", "États-Unis"),
+    ("GB", "au Royaume-Uni", "Royaume-Uni"),
+    ("BR", "au Brésil", "Brésil"),
+    ("IN", "en Inde", "Inde"),
+]
+
 
 def lire_csv(chemin):
     if not os.path.exists(chemin):
@@ -60,13 +113,9 @@ def main():
     debut_semaine = (date.fromisoformat(dernier_jour) - timedelta(days=JOURS_SEMAINE)).isoformat()
     semaine_complete = jours[0] <= debut_semaine
 
-    lignes = []
-    ecartees = 0
+    toutes = []
     for video_id, par_jour in historique.items():
         if dernier_jour not in par_jour:
-            continue
-        if suivi.get(video_id, {}).get("francophone") == "non":
-            ecartees += 1
             continue
         vues = par_jour[dernier_jour]
         gain_jour = vues - par_jour[veille] if veille in par_jour else None
@@ -75,7 +124,7 @@ def main():
         gain_semaine = vues - par_jour[dates_fenetre[0]] if dates_fenetre else None
         partiel = bool(dates_fenetre) and dates_fenetre[0] > debut_semaine
         info = suivi.get(video_id, {})
-        lignes.append({
+        toutes.append({
             "id": video_id,
             "titre": info.get("titre", video_id),
             "chaine": info.get("chaine", ""),
@@ -85,15 +134,10 @@ def main():
             "gain_jour": gain_jour,
             "gain_semaine": gain_semaine,
             "partiel": partiel,
+            "pays": (info.get("pays_listes") or "FR").split(),
+            "francophone": info.get("francophone", ""),
+            "rubrique": rubrique_de(info.get("categorie_yt", ""), info.get("titre", ""), info.get("chaine", "")),
         })
-
-    # Classement : par vues gagnées sur la semaine s'il y en a, sinon par vues totales
-    if any(l["gain_semaine"] is not None for l in lignes):
-        lignes.sort(key=lambda l: (l["gain_semaine"] is not None, l["gain_semaine"] or 0), reverse=True)
-        critere = "vues gagnées sur les 7 derniers jours"
-    else:
-        lignes.sort(key=lambda l: l["vues"], reverse=True)
-        critere = "vues totales (les vues gagnées apparaîtront dès demain)"
 
     if semaine_complete:
         message = "Le classement couvre une semaine complète."
@@ -102,29 +146,69 @@ def main():
         message = (f"Le suivi a commencé le {date_fr(jours[0])}. "
                    f"Encore {manque} jour{'s' if manque > 1 else ''} avant le premier vrai Top 10 de la semaine.")
 
-    rangées = []
-    for rang, l in enumerate(lignes, start=1):
-        lien_video = f"https://www.youtube.com/watch?v={html.escape(l['id'])}"
-        lien_chaine = f"https://www.youtube.com/channel/{html.escape(l['chaine_id'])}" if l["chaine_id"] else lien_video
-        semaine = nombre(l["gain_semaine"]) + (" *" if l["partiel"] else "")
-        classe = ' class="top"' if rang <= 10 else ""
-        rangées.append(
-            f"<tr{classe}>"
-            f"<td class=\"rang\">{rang}</td>"
-            f"<td><a href=\"{lien_video}\" target=\"_blank\" rel=\"noopener\">{html.escape(l['titre'])}</a></td>"
-            f"<td><a href=\"{lien_chaine}\" target=\"_blank\" rel=\"noopener\">{html.escape(l['chaine'])}</a></td>"
-            f"<td>{date_fr(l['publiee'])}</td>"
-            f"<td class=\"n\">{nombre(l['vues'])}</td>"
-            f"<td class=\"n\">{nombre(l['gain_jour'])}</td>"
-            f"<td class=\"n\">{semaine}</td>"
-            "</tr>"
-        )
+    boutons = []
+    sections = []
+    for numero, (code, nom, etiquette) in enumerate(PAYS):
+        lignes = [l for l in toutes if code in l["pays"]]
+        ecartees = 0
+        if code == "FR":
+            gardees = [l for l in lignes if l["francophone"] != "non"]
+            ecartees = len(lignes) - len(gardees)
+            lignes = gardees
+        if any(l["gain_semaine"] is not None for l in lignes):
+            lignes.sort(key=lambda l: (l["gain_semaine"] is not None, l["gain_semaine"] or 0), reverse=True)
+            critere = "vues gagnées sur les 7 derniers jours"
+        else:
+            lignes.sort(key=lambda l: l["vues"], reverse=True)
+            critere = "vues totales (les vues gagnées apparaîtront dès demain)"
+        if code == "FR":
+            titre_section = "Vidéos francophones populaires en France"
+            detail = f"{len(lignes)} vidéos ({ecartees} non francophones écartées)"
+        else:
+            titre_section = f"Vidéos populaires {nom}"
+            detail = f"{len(lignes)} vidéos, toutes langues"
+
+        rangées = []
+        for rang, l in enumerate(lignes, start=1):
+            lien_video = f"https://www.youtube.com/watch?v={html.escape(l['id'])}"
+            lien_chaine = f"https://www.youtube.com/channel/{html.escape(l['chaine_id'])}" if l["chaine_id"] else lien_video
+            semaine = nombre(l["gain_semaine"]) + (" *" if l["partiel"] else "")
+            classe = ' class="top"' if rang <= 10 else ""
+            rangées.append(
+                f"<tr{classe}>"
+                f"<td class=\"rang\">{rang}</td>"
+                f"<td><a href=\"{lien_video}\" target=\"_blank\" rel=\"noopener\">{html.escape(l['titre'])}</a></td>"
+                f"<td><a href=\"{lien_chaine}\" target=\"_blank\" rel=\"noopener\">{html.escape(l['chaine'])}</a></td>"
+                f"<td><span class=\"rubrique\">{html.escape(l['rubrique'])}</span></td>"
+                f"<td>{date_fr(l['publiee'])}</td>"
+                f"<td class=\"n\">{nombre(l['vues'])}</td>"
+                f"<td class=\"n\">{nombre(l['gain_jour'])}</td>"
+                f"<td class=\"n\">{semaine}</td>"
+                "</tr>"
+            )
+        if not rangées:
+            rangées.append('<tr><td colspan="8" class="vide">Pas encore de vidéos pour ce pays : elles arriveront au prochain relevé.</td></tr>')
+        actif = numero == 0
+        boutons.append(
+            f'<button type="button" class="onglet" data-pays="{code}" aria-selected="{"true" if actif else "false"}">{html.escape(etiquette)}</button>')
+        sections.append(f"""<section id="pays-{code}" class="pays"{"" if actif else " hidden"}>
+<p class="sous">{titre_section} · {detail} · classées par {critere}</p>
+<div class="tableau">
+<table>
+<thead><tr><th>#</th><th>Vidéo</th><th>Chaîne</th><th>Rubrique</th><th>Mise en ligne</th><th class="n">Vues totales</th><th class="n">Gagnées en 1 jour</th><th class="n">Gagnées en 7 jours</th></tr></thead>
+<tbody>
+{chr(10).join(rangées)}
+</tbody>
+</table>
+</div>
+</section>""")
 
     page = f"""<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>Baromètre YouTube</title>
 <style>
 :root {{ --fond:#ffffff; --texte:#1a1a1a; --doux:#666; --ligne:#e5e5e5; --accent:#d4202c; --top:#fff4f4; }}
@@ -139,7 +223,7 @@ h1 span {{ color:var(--accent); }}
 .sous {{ color:var(--doux); margin:0 0 20px; }}
 .info {{ border-left:3px solid var(--accent); padding:8px 12px; margin:0 0 20px; background:var(--top); }}
 .tableau {{ overflow-x:auto; }}
-table {{ width:100%; border-collapse:collapse; min-width:720px; }}
+table {{ width:100%; border-collapse:collapse; min-width:860px; }}
 th, td {{ padding:8px 10px; border-bottom:1px solid var(--ligne); text-align:left; vertical-align:top; }}
 th {{ font-size:13px; color:var(--doux); font-weight:600; position:sticky; top:0; background:var(--fond); }}
 td.n, th.n {{ text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }}
@@ -149,31 +233,47 @@ tr.top td.rang {{ color:var(--accent); font-weight:700; }}
 a {{ color:inherit; text-decoration:none; }}
 a:hover {{ text-decoration:underline; }}
 .note {{ color:var(--doux); font-size:13px; margin-top:16px; }}
+.maj {{ color:var(--doux); margin:0 0 16px; }}
+.onglets {{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }}
+.onglet {{ font:inherit; padding:8px 14px; border-radius:999px; border:1px solid var(--ligne); background:var(--fond); color:var(--texte); cursor:pointer; }}
+.onglet[aria-selected="true"] {{ background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }}
+.rubrique {{ display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; border:1px solid var(--ligne); white-space:nowrap; }}
+td.vide {{ color:var(--doux); text-align:center; padding:24px; }}
 </style>
 </head>
 <body>
 <main>
 <h1>Baromètre <span>YouTube</span></h1>
-<p class="sous">Vidéos francophones populaires en France, mis à jour le {date_fr(dernier_jour)} · {len(lignes)} vidéos suivies ({ecartees} non francophones écartées) · classées par {critere}</p>
+<p class="maj">Mis à jour le {date_fr(dernier_jour)}</p>
+<nav class="onglets" role="tablist">{"".join(boutons)}</nav>
 <p class="info">{message}</p>
-<div class="tableau">
-<table>
-<thead><tr><th>#</th><th>Vidéo</th><th>Chaîne</th><th>Mise en ligne</th><th class="n">Vues totales</th><th class="n">Gagnées en 1 jour</th><th class="n">Gagnées en 7 jours</th></tr></thead>
-<tbody>
-{chr(10).join(rangées)}
-</tbody>
-</table>
-</div>
+{chr(10).join(sections)}
 <p class="note">* La vidéo est entrée dans le suivi en cours de semaine : ses vues gagnées ne comptent qu'à partir de ce jour-là.<br>
 Données : API YouTube Data. Les 10 premières lignes sont surlignées.</p>
 </main>
+<script>
+(function () {{
+  var boutons = document.querySelectorAll(".onglet");
+  function montrer(code) {{
+    var trouve = false;
+    boutons.forEach(function (b) {{ if (b.dataset.pays === code) trouve = true; }});
+    if (!trouve) return;
+    boutons.forEach(function (b) {{ b.setAttribute("aria-selected", b.dataset.pays === code ? "true" : "false"); }});
+    document.querySelectorAll(".pays").forEach(function (s) {{ s.hidden = s.id !== "pays-" + code; }});
+  }}
+  boutons.forEach(function (b) {{
+    b.addEventListener("click", function () {{ montrer(b.dataset.pays); history.replaceState(null, "", "#" + b.dataset.pays); }});
+  }});
+  if (location.hash) montrer(location.hash.slice(1).toUpperCase());
+}})();
+</script>
 </body>
 </html>
 """
     os.makedirs(os.path.dirname(FICHIER_PAGE), exist_ok=True)
     with open(FICHIER_PAGE, "w", encoding="utf-8") as f:
         f.write(page)
-    print(f"Page fabriquée : {len(lignes)} vidéos")
+    print(f"Page fabriquée : {len(toutes)} vidéos, {len(PAYS)} pays")
 
 
 if __name__ == "__main__":

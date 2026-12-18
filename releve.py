@@ -2,7 +2,8 @@
 Baromètre YouTube - relevé quotidien
 
 Ce programme fait 4 choses, une fois par jour :
-1. Il récupère les 200 vidéos populaires du moment en France (4 pages de 50)
+1. Il récupère les 200 vidéos populaires du moment dans 5 pays (4 pages de 50 par pays) :
+   France, États-Unis, Royaume-Uni, Brésil, Inde
 2. Il note chaque nouvelle vidéo dans le carnet de suivi (data/suivi.csv),
    et il décide si elle est francophone (langue déclarée, sinon pays de la chaîne,
    sinon petits mots français dans le titre)
@@ -22,7 +23,8 @@ import urllib.parse
 import urllib.request
 from datetime import date, timedelta
 
-PAYS = "FR"                 # le pays de la liste des vidéos populaires
+# les pays dont on relève la liste des vidéos populaires
+PAYS = ["FR", "US", "GB", "BR", "IN"]
 NB_PAGES_MAX = 4            # 4 pages de 50 = 200 vidéos
 JOURS_DE_SUIVI = 30         # on arrête de suivre une vidéo 30 jours après l'avoir repérée
 
@@ -31,7 +33,7 @@ FICHIER_SUIVI = os.path.join(DOSSIER, "suivi.csv")
 FICHIER_VUES = os.path.join(DOSSIER, "vues.csv")
 
 COLONNES_SUIVI = ["video_id", "titre", "chaine", "chaine_id", "publiee_le", "reperee_le",
-                  "langue", "pays_chaine", "francophone", "raison"]
+                  "langue", "pays_chaine", "francophone", "raison", "pays_listes", "categorie_yt"]
 
 # Pays où le français est une langue officielle ou très parlée
 PAYS_FRANCOPHONES = {
@@ -86,17 +88,17 @@ def ecrire_csv(chemin, colonnes, lignes):
         ecrivain.writerows(lignes)
 
 
-def recuperer_populaires(cle):
-    """Étape 1 : les vidéos populaires du moment, page après page."""
+def recuperer_populaires(cle, pays):
+    """Étape 1 : les vidéos populaires du moment dans un pays, page après page."""
     videos = []
     marque_page = None
     for _ in range(NB_PAGES_MAX):
         parametres = {
             "part": "snippet,statistics",
             "chart": "mostPopular",
-            "regionCode": PAYS,
+            "regionCode": pays,
             "maxResults": 50,
-            "fields": "nextPageToken,items(id,snippet(title,channelTitle,channelId,publishedAt,defaultLanguage,defaultAudioLanguage),statistics/viewCount)",
+            "fields": "nextPageToken,items(id,snippet(title,channelTitle,channelId,publishedAt,defaultLanguage,defaultAudioLanguage,categoryId),statistics/viewCount)",
         }
         if marque_page:
             parametres["pageToken"] = marque_page
@@ -168,21 +170,30 @@ def pays_des_chaines(ids_chaines, cle):
     return pays
 
 
-def completer_langues(suivi, langues_connues, cle):
-    """Remplit langue, pays et francophone pour les vidéos du carnet qui n'en ont pas."""
+def completer_langues(suivi, langues_connues, categories_connues, cle):
+    """Remplit langue, pays, francophone et catégorie YouTube pour les vidéos du carnet qui n'en ont pas."""
+    for l in suivi:
+        if not l.get("categorie_yt") and l["video_id"] in categories_connues:
+            l["categorie_yt"] = categories_connues[l["video_id"]]
     a_classer = [l for l in suivi if not l.get("francophone")]
-    if not a_classer:
+    sans_categorie = [l for l in suivi if not l.get("categorie_yt")]
+    if not a_classer and not sans_categorie:
         return
-    # langue des vidéos qu'on ne connaît pas encore (anciennes lignes du carnet)
-    inconnues = [l["video_id"] for l in a_classer if l["video_id"] not in langues_connues]
+    # langue et catégorie des vidéos qu'on ne connaît pas encore (anciennes lignes du carnet)
+    inconnues = sorted({l["video_id"] for l in a_classer if l["video_id"] not in langues_connues}
+                       | {l["video_id"] for l in sans_categorie})
     for debut in range(0, len(inconnues), 50):
         reponse = demander_a_youtube({
             "part": "snippet",
             "id": ",".join(inconnues[debut:debut + 50]),
-            "fields": "items(id,snippet(defaultLanguage,defaultAudioLanguage))",
+            "fields": "items(id,snippet(defaultLanguage,defaultAudioLanguage,categoryId))",
         }, cle)
         for item in reponse.get("items", []):
-            langues_connues[item["id"]] = langue_de(item.get("snippet", {}))
+            snippet = item.get("snippet", {})
+            langues_connues.setdefault(item["id"], langue_de(snippet))
+            categories_connues[item["id"]] = snippet.get("categoryId", "")
+    for l in sans_categorie:
+        l["categorie_yt"] = categories_connues.get(l["video_id"], "")
     # pays des chaînes, seulement quand la langue n'est pas déclarée
     sans_langue = [l["chaine_id"] for l in a_classer if not langues_connues.get(l["video_id"])]
     pays = pays_des_chaines(sans_langue, cle)
@@ -202,22 +213,37 @@ def main():
     aujourdhui = date.today()
     aujourdhui_texte = aujourdhui.isoformat()
 
-    # Étape 1
-    populaires = recuperer_populaires(cle)
-    print(f"Vidéos populaires récupérées : {len(populaires)}")
+    # Étape 1 : la liste de chaque pays
+    populaires = []   # paires (pays, vidéo)
+    for pays in PAYS:
+        liste = recuperer_populaires(cle, pays)
+        print(f"Vidéos populaires récupérées ({pays}) : {len(liste)}")
+        populaires.extend((pays, video) for video in liste)
 
     # Étape 2
     suivi = lire_csv(FICHIER_SUIVI)
-    deja_suivies = {ligne["video_id"] for ligne in suivi}
+    par_id = {}
+    for ligne in suivi:
+        # les lignes d'avant l'ajout des pays venaient toutes de la liste France
+        if not ligne.get("pays_listes"):
+            ligne["pays_listes"] = "FR"
+        par_id[ligne["video_id"]] = ligne
+    deja_suivies = set(par_id)
     nouvelles = 0
     vues_du_jour = {}
     langues_connues = {}
-    for video in populaires:
+    categories_connues = {}
+    for pays, video in populaires:
+        if video["id"] in par_id:
+            listes = par_id[video["id"]]["pays_listes"].split()
+            if pays not in listes:
+                par_id[video["id"]]["pays_listes"] = " ".join(listes + [pays])
         snippet = video.get("snippet", {})
         nombre = video.get("statistics", {}).get("viewCount")
         if nombre is not None:
             vues_du_jour[video["id"]] = nombre
         langues_connues[video["id"]] = langue_de(snippet)
+        categories_connues[video["id"]] = snippet.get("categoryId", "")
         if video["id"] not in deja_suivies:
             suivi.append({
                 "video_id": video["id"],
@@ -226,10 +252,12 @@ def main():
                 "chaine_id": snippet.get("channelId", ""),
                 "publiee_le": snippet.get("publishedAt", ""),
                 "reperee_le": aujourdhui_texte,
+                "pays_listes": pays,
             })
+            par_id[video["id"]] = suivi[-1]
             deja_suivies.add(video["id"])
             nouvelles += 1
-    completer_langues(suivi, langues_connues, cle)
+    completer_langues(suivi, langues_connues, categories_connues, cle)
     ecrire_csv(FICHIER_SUIVI, COLONNES_SUIVI, suivi)
     print(f"Nouvelles vidéos ajoutées au carnet : {nouvelles}")
     print(f"Vidéos francophones dans le carnet : {sum(1 for l in suivi if l['francophone'] == 'oui')} sur {len(suivi)}")
