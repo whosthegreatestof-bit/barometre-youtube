@@ -314,7 +314,15 @@ h2{font-size:19px;margin:32px 0 10px;letter-spacing:-.01em}
 .une .titre{font-size:20px;font-weight:700;line-height:1.3;margin:6px 0}
 @media (max-width:700px){.une{grid-template-columns:1fr}}
 .liste{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;overflow:hidden}
-.rangee{display:grid;grid-template-columns:44px 64px 128px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--ligne)}
+.rangee{display:grid;grid-template-columns:44px 64px 128px minmax(0,1fr) 96px 84px 84px 92px;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--ligne)}
+.rangee .n{text-align:right;font-size:13px;color:var(--doux);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rangee .n b{color:var(--texte);font-size:15px}
+.rangee .lib{display:none}
+.rangee.entete{font-size:11px;color:var(--doux);font-weight:600;line-height:1.25;background:var(--fond);padding-top:8px;padding-bottom:8px}
+.rangee.entete .n{white-space:normal;font-size:11px;color:var(--doux)}
+.aide{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:8px 14px;margin:12px 0}
+.aide summary{cursor:pointer;font-weight:600}.aide p{margin:8px 0;font-size:14px}
+.soustitre{color:var(--doux);font-size:14px;margin:-4px 0 10px}
 .rangee:first-child{border-top:0}
 .rangee .rang{font-weight:800;font-size:18px;text-align:center}
 .rangee img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:var(--ligne)}
@@ -322,7 +330,8 @@ h2{font-size:19px;margin:32px 0 10px;letter-spacing:-.01em}
 .rangee .meta{color:var(--doux);font-size:13px;margin-top:2px}
 .rangee .chiffres{text-align:right;font-size:13px;color:var(--doux);white-space:nowrap;font-variant-numeric:tabular-nums}
 .rangee .chiffres b{color:var(--texte);font-size:15px}
-@media (max-width:700px){.rangee{grid-template-columns:34px 52px minmax(0,1fr);}.rangee .vignette{display:none}.rangee .chiffres{grid-column:3;text-align:left}}
+@media (max-width:900px){.rangee{grid-template-columns:34px 52px minmax(0,1fr) auto}.rangee .vignette{display:none}.rangee.entete{display:none}
+.rangee .n{grid-column:3 / 5;text-align:left;white-space:normal}.rangee .lib{display:inline}.rangee .n:nth-of-type(n){margin-top:-8px}}
 .mvt{font-size:12px;font-weight:700;text-align:center;white-space:nowrap}
 .mvt.monte{color:var(--monte)}.mvt.descend{color:var(--descend)}.mvt.nouveau{color:var(--nouveau)}.mvt.egal{color:var(--doux)}
 .etiquette{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--ligne);color:var(--doux);margin-right:4px}
@@ -384,12 +393,28 @@ def badge_mouvement(m):
     return '<div class="mvt egal">=</div>'
 
 
+def signe(n):
+    if n is None:
+        return "-"
+    return ("+" if n >= 0 else "") + court(n)
+
+
+ENTETE = """<div class="rangee entete">
+<div>Place</div><div>Évolution<br>depuis hier</div><div></div><div>Vidéo</div>
+<div class="n">Vues au total<br>depuis la mise en ligne</div><div class="n">Vues gagnées<br>en 24 h</div>
+<div class="n">Vues gagnées<br>en 7 jours</div><div class="n">Par rapport à<br>la moyenne de la chaîne</div>
+</div>"""
+
+
+def liste(lignes):
+    return '<div class="liste">' + ENTETE + "".join(rangee(l) for l in lignes) + "</div>"
+
+
 def rangee(l):
     lien = lien_video(l["id"])
     titre = html.escape(l["titre"])
-    fois = f' · <span class="fois">×{l["mult"]:.0f}</span>' if l["mult"] and l["mult"] >= SEUIL_ACCELERATION else ""
-    gj = l["gain_jour"]
-    jour = f'<br>{"+" if gj >= 0 else ""}{court(gj)} en 24 h' if gj is not None else ""
+    mult = f'<span class="fois">×{l["mult"]:.0f}</span>' if l["mult"] and l["mult"] >= SEUIL_ACCELERATION else (
+        f'×{l["mult"]:.1f}'.replace(".", ",") if l["mult"] else "-")
     return f"""<div class="rangee">
 <div class="rang">{l["rang"] or "-"}</div>
 {badge_mouvement(l["mouvement"])}
@@ -397,8 +422,24 @@ def rangee(l):
 <div><a class="titre" href="{lien}" target="_blank" rel="noopener">{titre}</a>
 <div class="meta">{html.escape(l["chaine"])} · mise en ligne le {date_fr(l["publiee"])}</div>
 <div class="meta"><span class="etiquette">{html.escape(l["rubrique"])}</span></div></div>
-<div class="chiffres"><b>{court(l["vues"])}</b> vues{fois}{jour}</div>
+<div class="n"><b>{court(l["vues"])}</b><span class="lib"> au total</span></div>
+<div class="n">{signe(l["gain_jour"])}<span class="lib"> en 24 h</span></div>
+<div class="n">{signe(l["gain_semaine"])}<span class="lib"> en 7 jours</span></div>
+<div class="n">{mult}<span class="lib"> sa moyenne</span></div>
 </div>"""
+
+
+EXPLICATION = """<details class="aide"><summary>Comment lire ce classement ?</summary>
+<p><b>La place</b> suit l'ordre de la liste des vidéos populaires que YouTube publie chaque jour pour ce pays
+(l'ancienne page "Tendances"). Ce n'est <b>pas</b> un classement par nombre de vues : YouTube mélange les vues,
+leur vitesse de progression et l'âge de la vidéo. C'est pour ça qu'une vidéo avec moins de vues peut être devant.</p>
+<p><b>Vues au total</b> : toutes les vues depuis la mise en ligne, dans le monde entier.<br>
+<b>Vues gagnées en 24 h / en 7 jours</b> : la différence entre deux relevés. Il faut au moins deux jours
+de relevés pour la première, et une semaine pour la seconde (avant, le chiffre couvre seulement les jours disponibles).<br>
+<b>Par rapport à la moyenne de la chaîne</b> : ×10 veut dire 10 fois plus de vues que la moyenne des vidéos de la chaîne.
+C'est une estimation.<br>
+<b>Évolution depuis hier</b> : ▲ places gagnées, ▼ places perdues, NOUVEAU pour une vidéo qui entre dans la liste.</p>
+</details>"""
 
 
 def carte(l, haut):
@@ -408,7 +449,7 @@ def carte(l, haut):
 <a href="{lien}" target="_blank" rel="noopener"><img src="{miniature(l["id"])}" alt="" loading="lazy" width="320" height="180"></a>
 <div class="corps"><div class="haut-carte">{haut}</div>
 <a class="titre" href="{lien}" target="_blank" rel="noopener">{html.escape(l["titre"])}</a>
-<div class="doux petit">{html.escape(l["chaine"])} · {court(l["vues"])} vues{fois}</div></div>
+<div class="doux petit">{html.escape(l["chaine"])} · {court(l["vues"])} vues au total{fois}</div></div>
 </div>"""
 
 
@@ -443,16 +484,17 @@ def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui"
 <div><span class="etiquette">{html.escape(n1["rubrique"])}</span>
 <div class="titre"><a href="{lien_video(n1["id"])}" target="_blank" rel="noopener">{html.escape(n1["titre"])}</a></div>
 <div class="doux">{html.escape(n1["chaine"])}</div>
-<p><b>{nombre(n1["vues"])}</b> vues{f" · aussi classée dans {autres} autre{'s' if autres > 1 else ''} pays" if autres > 0 else ""}</p></div></div>""")
+<p>N°1 de la liste "populaires" de YouTube France aujourd'hui<br><b>{nombre(n1["vues"])}</b> vues au total depuis sa mise en ligne{f" · aussi classée dans {autres} autre{'s' if autres > 1 else ''} pays" if autres > 0 else ""}</p></div></div>""")
     corps.append("<h2>Choisir un pays</h2>" + (puces_pays("", "", "") if archive else puces_pays(racine, "")))
     if fr:
-        corps.append('<h2>Top 10 France</h2><div class="liste">' + "".join(rangee(dn.ligne(i, d, "FR")) for i in fr[:10]) + "</div>")
+        corps.append('<h2>Top 10 France</h2><p class="soustitre">Les 10 premières vidéos en français de la liste "populaires" de YouTube France aujourd\'hui, dans l\'ordre de YouTube.</p>'
+                     + EXPLICATION + liste([dn.ligne(i, d, "FR") for i in fr[:10]]))
     acc = accelerations(dn, d, ["FR"], 8)
     if acc:
         corps.append(f'<h2>Accélérations en France</h2><p class="doux petit">Les vidéos qui font au moins {SEUIL_ACCELERATION} fois la moyenne de leur chaîne. <a href="{racine}accelerations.html">Voir tous les pays</a></p>'
                      '<div class="cartes">' + "".join(carte(l, f'×{l["mult"]:.0f} sa moyenne') for l in acc) + "</div>")
     if len(fr) > 10:
-        corps.append(f'<h2>France, places 11 à 20</h2><div class="liste">' + "".join(rangee(dn.ligne(i, d, "FR")) for i in fr[10:20]) + f'</div><p><a href="{"FR.html" if archive else racine + "pays/FR.html"}">Voir le classement complet</a></p>')
+        corps.append(f'<h2>France, places 11 à 20</h2>' + liste([dn.ligne(i, d, "FR") for i in fr[10:20]]) + f'<p><a href="{"FR.html" if archive else racine + "pays/FR.html"}">Voir le classement complet</a></p>')
     # plusieurs pays
     compte = {}
     for code, _, _ in PAYS:
@@ -494,11 +536,12 @@ def page_pays(dn, d, code, racine, sortie, archive=False):
     if dn.veille(d) is None:
         corps.append('<p class="info">Premier jour de relevé : les montées, descentes et nouvelles entrées apparaîtront dès le prochain relevé.</p>')
     nouvelles = [l for l in lignes if l["mouvement"] == "nouveau"]
-    corps.append(f'<h2>Top {TOP}</h2><div class="liste">' + "".join(rangee(l) for l in lignes[:TOP]) + "</div>")
+    corps.append(f'<h2>Top {TOP}</h2><p class="soustitre">Les {TOP} premières vidéos en {langue} de la liste "populaires" de YouTube, dans l\'ordre de YouTube.</p>'
+                 + EXPLICATION + liste(lignes[:TOP]))
     if nouvelles:
         corps.append(f'<h2>Nouvelles entrées des dernières 24 h</h2><div class="cartes">' + "".join(carte(l, f'Entrée n°{l["rang"]}') for l in nouvelles[:12]) + "</div>")
     if len(lignes) > TOP:
-        corps.append(f'<details class="reste"><summary>Voir les places {TOP + 1} à {len(lignes)}</summary><div class="liste">' + "".join(rangee(l) for l in lignes[TOP:]) + "</div></details>")
+        corps.append(f'<details class="reste"><summary>Voir les places {TOP + 1} à {len(lignes)}</summary>' + liste(lignes[TOP:]) + "</details>")
     ecrire(sortie, gabarit(f"Baromètre YouTube - {nom}", "\n".join(corps), racine, "pays", d))
 
 
