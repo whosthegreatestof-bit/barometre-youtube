@@ -1,0 +1,30 @@
+name: Releve quotidien
+
+on:
+  schedule:
+    # tous les jours a 5 h 17 (heure de Londres), soit 6 h 17 a Paris en hiver
+    - cron: "17 5 * * *"
+  workflow_dispatch:   # permet aussi de le lancer a la main avec un bouton
+
+permissions:
+  contents: write      # autorise le programme a enregistrer les chiffres dans le depot
+
+jobs:
+  releve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Relever les vues
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python releve.py
+      - name: Enregistrer les chiffres dans le depot
+        run: |
+          git config user.name "barometre-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Releve du $(date +%F)"
+          git push
