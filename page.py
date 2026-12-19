@@ -728,6 +728,12 @@ footer{max-width:1120px;margin:0 auto;padding:24px 16px 40px;color:var(--doux);f
 """
 
 
+# Un numéro de version du style : il change dès que le style change, ce qui oblige
+# les navigateurs à recharger le nouveau style au lieu de garder l'ancien en mémoire.
+import hashlib
+VERSION_STYLE = hashlib.md5(STYLE.encode("utf-8")).hexdigest()[:8]
+
+
 def gabarit(titre, corps, racine, actif, date_maj):
     menu = [("index.html", "Aujourd'hui", "accueil"), ("tableau-de-bord.html", "Tableau de bord", "tdb"),
             ("semaine/index.html", "Semaine", "semaine"), ("mois/index.html", "Mois", "mois"), ("pays/FR.html", "Pays", "pays"),
@@ -740,7 +746,7 @@ def gabarit(titre, corps, racine, actif, date_maj):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>{html.escape(titre)}</title>
-<link rel="stylesheet" href="{racine}style.css">
+<link rel="stylesheet" href="{racine}style.css?v={VERSION_STYLE}">
 </head>
 <body>
 <header class="haut"><div class="dedans">
