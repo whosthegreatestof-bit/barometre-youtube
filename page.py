@@ -1245,7 +1245,7 @@ def bloc_flops(dn, items, vide="Aucun flop repéré aujourd'hui."):
 <img src="{miniature(l["id"])}" alt="" loading="lazy" width="128" height="72">
 <span class="flop-texte"><span class="flop-fois">{fois_txt}</span><span class="flop-titre">{html.escape(l["titre"])}</span>
 <span class="flop-meta">{html.escape(l["chaine"])} · {html.escape(l["format"])} · en ligne depuis le {date_fr(l["publiee"])}</span>
-<span class="flop-meta">comparée à la moyenne de ses {l["nb_format"]} derniers {l["mot_format"]}</span>
+<span class="flop-meta">comparée à la médiane de ses {l["nb_format"]} derniers {l["mot_format"]}</span>
 <span class="flop-barres"><span class="flop-ligne"><span class="flop-nom">cette vidéo</span><span class="flop-piste"><span class="flop-barre video" style="width:{min(100, part)}%"></span></span><b>{court(l["vues"])}</b></span>
 <span class="flop-ligne"><span class="flop-nom">ses {html.escape(l["mot_format"].split()[0].lower())}</span><span class="flop-piste"><span class="flop-barre habitude" style="width:100%"></span></span><b>{court(int(moy))}</b></span></span></span></a>""")
     return '<div class="flops">' + "".join(lignes) + "</div>"
@@ -1272,7 +1272,8 @@ def page_flops(dn, d):
     corps += f"""
 {onglets_pays("onglets-page")}
 {"".join(panneaux)}
-<p class="doux petit">La comparaison se fait avec les 50 dernières vidéos de la chaîne, format par format, sans celles de moins de 7 jours ni les directs.
+<p class="doux petit">La comparaison se fait avec la médiane des 50 dernières vidéos de la chaîne, format par format, sans celles de moins de 7 jours ni les directs.
+La médiane, c'est la vidéo du milieu quand on les range de la moins vue à la plus vue : un seul énorme succès ne fausse pas le niveau habituel.
 Une chaîne qui a moins de {NB_MIN_COMPARAISON} vidéos du même format n'est pas jugée. Les analyses détaillées de certains flops sont sur la page <a href="analyses.html"><b>Analyses</b></a>.</p>"""
     ecrire("flops.html", gabarit("VyouPulse - Flops", corps, "", "flops", d))
 

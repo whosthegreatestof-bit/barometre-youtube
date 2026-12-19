@@ -8,7 +8,10 @@ Pour chaque chaîne qui a une vidéo "suspecte" (bien en dessous de sa moyenne g
 on regarde ses 50 dernières vidéos sur YouTube :
 - on laisse de côté celles mises en ligne il y a moins de 7 jours (elles n'ont pas fini de grandir)
   et les directs
-- on calcule la moyenne de vues de ses Shorts (3 minutes ou moins) et de ses vidéos longues
+- on calcule la MÉDIANE des vues de ses Shorts (3 minutes ou moins) et de ses vidéos longues :
+  on range les vidéos de la moins vue à la plus vue et on prend celle du milieu. Contrairement à la moyenne,
+  un seul énorme succès ne fausse pas le niveau habituel de la chaîne
+  (les colonnes s'appellent encore "moy_..." pour ne pas casser les fichiers, mais elles contiennent la médiane)
 Le résultat va dans data/chaines_formats.csv. Une chaîne n'est recalculée qu'une fois par semaine.
 
 Coût : 2 points de quota YouTube par chaîne (sur 10 000 par jour).
@@ -26,7 +29,8 @@ from datetime import date, datetime, timedelta
 import page
 
 FICHIER = os.path.join(page.DOSSIER, "data", "chaines_formats.csv")
-COLONNES = ["chaine_id", "moy_shorts", "nb_shorts", "moy_longues", "nb_longues", "maj_le"]
+COLONNES = ["chaine_id", "moy_shorts", "nb_shorts", "moy_longues", "nb_longues", "maj_le", "calcul"]
+CALCUL = "mediane"   # les chaînes calculées autrement (ancienne moyenne) sont recalculées
 SEUIL_SUSPECT = 0.5          # on regarde les chaînes dont une vidéo fait moins de la moitié de leur moyenne générale
 AGE_MIN_VIDEO = 7            # jours : les vidéos plus récentes ne comptent pas dans la moyenne
 RAFRAICHIR_APRES = 7         # jours avant de recalculer une chaîne
@@ -52,6 +56,12 @@ def secondes(duree):
     return ((j * 24 + h) * 60 + mi) * 60 + s
 
 
+def mediane(valeurs):
+    v = sorted(valeurs)
+    n = len(v)
+    return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) // 2
+
+
 def moyennes_de(chaine_id, cle, aujourdhui):
     playlist = "UU" + chaine_id[2:]   # la liste "toutes les vidéos" d'une chaîne
     rep = demander("playlistItems", {"part": "contentDetails", "playlistId": playlist, "maxResults": 50}, cle)
@@ -74,9 +84,9 @@ def moyennes_de(chaine_id, cle, aujourdhui):
             elif s > 180:
                 longues.append(vues)
     return {"chaine_id": chaine_id,
-            "moy_shorts": int(sum(shorts) / len(shorts)) if shorts else "", "nb_shorts": len(shorts),
-            "moy_longues": int(sum(longues) / len(longues)) if longues else "", "nb_longues": len(longues),
-            "maj_le": aujourdhui.isoformat()}
+            "moy_shorts": mediane(shorts) if shorts else "", "nb_shorts": len(shorts),
+            "moy_longues": mediane(longues) if longues else "", "nb_longues": len(longues),
+            "maj_le": aujourdhui.isoformat(), "calcul": CALCUL}
 
 
 def main():
@@ -101,7 +111,8 @@ def main():
         with open(FICHIER, newline="", encoding="utf-8") as f:
             connues = {r["chaine_id"]: r for r in csv.DictReader(f)}
     a_faire = [c for c in suspectes
-               if c not in connues or connues[c].get("maj_le", "") < (aujourdhui - timedelta(days=RAFRAICHIR_APRES)).isoformat()]
+               if c not in connues or connues[c].get("calcul") != CALCUL
+               or connues[c].get("maj_le", "") < (aujourdhui - timedelta(days=RAFRAICHIR_APRES)).isoformat()]
     a_faire = a_faire[:CHAINES_MAX_PAR_JOUR]
     faites = 0
     for c in a_faire:

@@ -38,7 +38,7 @@ NB_QUI_MARCHENT_PAS = 3
 # (ce qui marche, ce qui marche moins), puis il rédige la synthèse à partir de toutes les tranches. Si un seul morceau échoue, pas de fiche du tout :
 # on ne publie jamais une analyse faite sur une partie de la vidéo.
 SECONDES_PAR_MORCEAU = 600   # tranches de 10 minutes
-PAUSE_ENTRE_MORCEAUX = 25    # secondes entre deux tranches, pour rester sous la limite gratuite par minute
+TRANCHES_EN_MEME_TEMPS = 3   # Gemini met environ 2 minutes par tranche : on en envoie 3 à la fois (3 x 10 min reste sous la limite gratuite)
 PAUSE_ENTRE_VIDEOS = 65      # secondes entre deux vidéos
 METHODE = "tranches-10min"       # les fiches faites avant cette méthode sont refaites
 ESSAIS_PAR_MODELE = 3        # si Gemini est surchargé, on réessaie 3 fois avant de changer de modèle
@@ -114,7 +114,7 @@ def texte_chiffres(dn, l):
         f"- Vues gagnées en 24 h : {l['gain_jour'] if l['gain_jour'] is not None else 'inconnu'}",
     ]
     if l.get("moy_format"):
-        morceaux.append(f"- Moyenne de vues des {l['nb_format']} derniers {l['mot_format']} de la chaîne : {l['moy_format']} "
+        morceaux.append(f"- Médiane des vues des {l['nb_format']} derniers {l['mot_format']} de la chaîne (niveau habituel) : {l['moy_format']} "
                         f"(cette vidéo en fait {1 / l['rapport_format']:.0f} fois moins)")
     elif moyenne:
         morceaux.append(f"- Moyenne de vues de toutes les vidéos de la chaîne : {moyenne} (cette vidéo en fait {l['mult']:.1f} fois)")
@@ -186,11 +186,9 @@ def analyser_video(cle, l, consigne, duree):
         reponse, modele = demander_a_gemini(cle, consigne, lien)
         return reponse, modele, "Vidéo regardée en entier, d'un seul tenant", []
     bornes = list(range(0, duree, SECONDES_PAR_MORCEAU))
-    notes, tranches = [], []
-    for i, debut in enumerate(bornes, start=1):
+
+    def une_tranche(i, debut):
         fin = min(duree, debut + SECONDES_PAR_MORCEAU)
-        if i > 1:
-            time.sleep(PAUSE_ENTRE_MORCEAUX)
         consigne_morceau = (f"Tu regardes le morceau {i} sur {len(bornes)} (de {mmss(debut)} à {mmss(fin)}) de la vidéo YouTube "
                             f"\"{l['titre']}\" de {l['chaine']}, qui dure {duree_lisible(duree)} en tout.\n"
                             "Analyse cette tranche pour un analyste, de façon précise et factuelle. N'invente rien. Réponds en JSON avec ces clés :\n"
@@ -198,12 +196,17 @@ def analyser_video(cle, l, consigne, duree):
                             "- \"ce_qui_marche\" : ce qui retient le spectateur dans cette tranche (rythme, humour, émotion, surprise, musique...)\n"
                             "- \"ce_qui_marche_moins\" : ce qui pourrait le faire décrocher (longueurs, répétitions, moments creux...), ou une chaîne vide")
         reponse, _ = demander_a_gemini(cle, consigne_morceau, lien, (debut, fin))
-        tranche = {"debut": debut, "fin": fin, "resume": reponse.get("resume", ""),
-                   "ce_qui_marche": reponse.get("ce_qui_marche", ""), "ce_qui_marche_moins": reponse.get("ce_qui_marche_moins", "")}
-        tranches.append(tranche)
-        notes.append(f"Tranche {i} ({mmss(debut)} à {mmss(fin)}) :\n- Ce qui se passe : {tranche['resume']}\n"
-                     f"- Ce qui marche : {tranche['ce_qui_marche']}\n- Ce qui marche moins : {tranche['ce_qui_marche_moins']}")
         print(f"  tranche {i}/{len(bornes)} analysée")
+        return {"debut": debut, "fin": fin, "resume": reponse.get("resume", ""),
+                "ce_qui_marche": reponse.get("ce_qui_marche", ""), "ce_qui_marche_moins": reponse.get("ce_qui_marche_moins", "")}
+
+    # plusieurs tranches à la fois ; si une seule échoue, l'erreur remonte et la fiche n'est pas publiée
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=TRANCHES_EN_MEME_TEMPS) as equipe:
+        tranches = list(equipe.map(lambda x: une_tranche(*x), enumerate(bornes, start=1)))
+    notes = [f"Tranche {i} ({mmss(t['debut'])} à {mmss(t['fin'])}) :\n- Ce qui se passe : {t['resume']}\n"
+             f"- Ce qui marche : {t['ce_qui_marche']}\n- Ce qui marche moins : {t['ce_qui_marche_moins']}"
+             for i, t in enumerate(tranches, start=1)]
     time.sleep(5)
     consigne_finale = (consigne + f"\n\nLa vidéo dure {duree_lisible(duree)}. Tu l'as regardée EN ENTIER, en {len(bornes)} tranches de 10 minutes. "
                        "Voici ton analyse, tranche par tranche. Rédige la synthèse à partir de TOUTE la vidéo, pas seulement du début : "
@@ -270,6 +273,7 @@ def main():
             erreurs += 1
             print(f"Analyse impossible ({l['titre'][:40]}) : {erreur}")
         fiches.append(fiche)
+        ecrire_json(chemin, {"date": d, "fiches": fiches})   # enregistré tout de suite : rien n'est perdu si le relevé est coupé
     ecrire_json(chemin, {"date": d, "fiches": fiches})
     etat = "actif" if erreurs < len(fiches) else "erreur"
     ecrire_json(FICHIER_ETAT, {"etat": etat, "detail": f"{len(fiches) - erreurs} analyses réussies (vidéos regardées en entier), {erreurs} en erreur", "maj_le": d})
