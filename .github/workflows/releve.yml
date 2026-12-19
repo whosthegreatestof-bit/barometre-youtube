@@ -29,6 +29,11 @@ jobs:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
         run: python reseaux.py
+      - name: Analyser les videos avec Gemini (en attente de la cle)
+        continue-on-error: true   # si Gemini a un probleme, le site est quand meme fabrique
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python analyses.py
       - name: Fabriquer la page web
         run: python page.py
       - name: Enregistrer les chiffres dans le depot
