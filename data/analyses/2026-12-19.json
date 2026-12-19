@@ -8,25 +8,83 @@
    "chaine": "Mister V",
    "rubrique": "Humour et divertissement",
    "format": "Vidéo longue",
-   "vues": 8037178,
-   "gain_semaine": 8037178,
-   "mult": 0.6991742798971186,
+   "vues": 8056527,
+   "gain_semaine": 8056527,
+   "mult": 0.7006230559969261,
    "rang": 1,
    "date": "2026-12-19",
-   "resume": "Dans ce jeu intitulé « Toi-même tu sais », Mister V réunit Inoxtag et AmineMaTué pour tester leur culture des mèmes internet en faisant défiler en vrai les protagonistes de vidéos virales. Arbitrés notamment par Camille Combal, les participants s'affrontent dans une ambiance potache ponctuée de défis et d'apparitions décalées.",
-   "accroche": "Dès les premières secondes, les trois créateurs débattent de qui doit faire l'introduction avant qu'Amine ne mange une banane et lance le générique de façon absurde, plongeant immédiatement le spectateur dans le ton humoristique et spontané de la vidéo.",
-   "format_rythme": "Il s'agit d'une vidéo longue de plus d'une heure (3691 secondes) tournée sur un plateau de jeu télévisé très soigné. Le rythme est rapide et dynamique grâce à des coupes régulières, des bruitages comiques, des jingles entraînants et des incrustations de vidéos de mèmes en plein écran.",
-   "sujet_emotion": "Le sujet repose sur la culture internet, les mèmes cultes et le divertissement façon talk-show/jeu télévisé. L'émotion principale visée est le rire, la surprise face aux invités insolites et la complicité entre les créateurs.",
-   "titre_promesse": "Le titre promet une compétition IRL pour déterminer qui connaît le mieux les mèmes internet aux côtés d'Inoxtag et AmineMaTué. La promesse est parfaitement respectée dès la première épreuve où de véritables créateurs de mèmes entrent sur le plateau.",
-   "explication": "Cette vidéo cartonne d'abord grâce à un casting exceptionnel qui réunit trois des plus grandes figures d'Internet en France (Mister V, Inoxtag et AmineMaTué), renforcé par l'apparition surprise de Camille Combal. Le concept transforme la culture des réseaux sociaux en un véritable divertissement de plateau télévisé avec des moyens de production très élevés. L'effet de surprise créé par l'arrivée réelle de mèmes vivants suscite une forte curiosité et un fort potentiel de rediffusion d'extraits sur les réseaux.",
+   "duree_s": 3691,
+   "methode": "tranches-10min",
+   "moy_format": null,
+   "nb_format": null,
+   "mot_format": null,
+   "rapport_format": null,
+   "resume": "Mister V réunit Inoxtag et AmineMatue sur un grand plateau de jeu pour deviner l'origine de mèmes cultes d'Internet, incarnés directement par les vraies personnes qui les ont créés. Au fil d'épreuves déjantées et de surprises invitant des figures virales françaises et internationales, le trio s'affronte dans une ambiance de franche camaraderie.",
+   "accroche": "Dès les premières secondes, Mister V pose le décor d'un jeu télévisé parodique et présente immédiatement ses invités stars, Inoxtag et AmineMatue, ce qui capte instantanément l'attention du public grâce à la notoriété immédiate du casting.",
+   "format_rythme": "Vidéo longue de 1 h 01 min (3691 secondes) pensée comme un show télévisé premium. Le montage alterne entre séquences de plateau rythmées, magnétos et transitions musicales dynamiques, avec quelques longueurs minimes lors de certains interrogatoires mais compensées par des rebondissements constants comme l'arrivée surprise de Mac Lesggy ou de créateurs internationaux.",
+   "sujet_emotion": "Culture Internet, nostalgie des mèmes et divertissement ; les émotions dominantes sont le rire continu, l'hilarité partagée et la surprise totale face aux invités IRL.",
+   "titre_promesse": "Le titre promet une compétition déjantée autour de la culture mème avec Inoxtag et AmineMatue en chair et en os : la promesse est totalement tenue grâce à la présence réelle des visages emblématiques d'Internet sur le plateau.",
+   "explication": "Cette vidéo cartonne d'abord grâce à un casting cinq étoiles réunissant trois des créateurs les plus populaires du web francophone, garantissant un immense appel d'audience dès la mise en ligne. Le concept capitalise sur la culture mème universelle, transformant des images virales abstraites en rencontres réelles particulièrement drôles et touchantes. La production ambitieuse, digne d'un véritable plateau télévisé, surprend constamment le spectateur avec des guests inattendus comme Mac Lesggy ou des visages viraux mondiaux. Enfin, l'alchimie naturelle et les fous rires authentiques entre Mister V, Amine et Inox rendent ce format d'une heure captivant de bout en bout.",
    "a_retenir": [
-    "Miser sur des collaborations fortes et naturelles pour maximiser l'intérêt dès le départ.",
-    "Adapter des codes ou formats télévisuels avec le ton et les références spécifiques de la culture web.",
-    "Inviter directement des personnalités virales réelles pour créer une véritable valeur ajoutée impossible à reproduire facilement."
+    "Matérialiser des tendances numériques dans le monde réel (IRL) crée un effet de surprise et de curiosité immédiat.",
+    "Associer des créateurs aux communautés très engagées dans un cadre soigné démultiplie l'impact organique.",
+    "Varier les mécaniques et introduire des invités inattendus au fil d'une vidéo longue permet de relancer l'attention jusqu'au bout."
    ],
-   "script_60s": "Cette semaine, Mister V prend la première place des tendances YouTube en France avec le deuxième épisode de son jeu « Toi-même tu sais ». La recette du carton ? Un casting cinq étoiles avec Inoxtag et AmineMaTué, et une surprise de taille : l'animateur Camille Combal en guise d'arbitre. Le concept est simple mais redoutable : faire venir sur un vrai plateau télévisé les personnes devenues des mèmes vivants sur TikTok ou Twitter, du gars avec son énorme glaçon sur la tête à l'homme au cri le plus long du monde. Avec une production digne d'une grande chaîne et une alchimie naturelle entre les invités, la vidéo dépasse déjà les 8 millions de vues en seulement une semaine. Preuve qu'en mixant moyens professionnels et pure culture internet, on obtient un divertissement fédérateur et ultra efficace.",
-   "incertitudes": "",
-   "modele": "gemini-flash-latest"
+   "script_60s": "Huit millions de vues en sept jours pour une vidéo d'une heure : Mister V a signé l'un des plus gros cartons de la semaine avec son émission de mèmes IRL. Mais pourquoi ça marche autant ? D'abord, le casting : mettre Mister V, Inoxtag et AmineMatue dans la même pièce, c'est l'assurance d'une complicité explosive et de vannes spontanées. Ensuite, le concept est ultra malin : au lieu de simplement regarder des vidéos virales sur un écran, ils ont fait venir les vraies personnes derrière les mèmes sur le plateau, d'Olivier de Carglass jusqu'à des stars virales internationales. Ajoutez à ça des apparitions lunaires comme Mac Lesggy pour un quiz décalé, et vous obtenez un divertissement calibré comme un vrai show télé, mais avec l'esprit et la liberté de YouTube. Une recette parfaite pour scotcher le public pendant plus de 60 minutes !",
+   "incertitudes": "Le nombre exact de vues gagnées spécifiquement sur les dernières 24 heures n'est pas précisé dans les données transmises.",
+   "modele": "gemini-flash-latest",
+   "vue": "Vidéo regardée en entier, en 7 tranches de 10 minutes",
+   "tranches": [
+    {
+     "debut": 0,
+     "fin": 600,
+     "resume": "Dans ce premier morceau (de 0:00 à 10:00), Mister V accueille ses invités InoxTag et AmineMatue sur le plateau de son émission \"Toi-même tu sais\". L'émission consiste à faire deviner des mèmes Internet IRL en faisant intervenir les personnes qui les ont créés. Après une introduction humoristique avec des jeux de rôles, le jeu commence avec la première épreuve, où les participants doivent deviner le mème d'InoxTag avec le glaçon sur la tête. L'ambiance est détendue et pleine d'autodérision, ponctuée de fous rires et d'interactions complices entre les invités et le présentateur.",
+     "ce_qui_marche": "Le rythme est dynamique, porté par l'humour spontané, les éclats de rire et la complicité évidente entre Mister V, InoxTag et AmineMatue. L'effet de surprise lors de l'apparition des personnalités réelles des mèmes (comme le mème du glaçon) renforce l'engagement du spectateur.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 600,
+     "fin": 1200,
+     "resume": "Dans cette deuxième partie, l'émission se poursuit avec l'arrivée de nouveaux invités liés à des mèmes célèbres, comme Olivier de Carglass et Frankymo. Les jurés, composés de Mister V, InoxTag et Aminematue, tentent de deviner l'identité de ces personnalités à travers leurs indices et anecdotes. L'ambiance reste très humoristique, rythmée par les réactions amusées et les taquineries du jury, notamment sur les spots publicitaires emblématiques. Enfin, une dernière participante, Jocelyne, fait une entrée remarquée en lien avec un mème de contestation.",
+     "ce_qui_marche": "L'humour constant des jurés et leurs interactions spontanées maintiennent l'attention du spectateur. La surprise liée à l'apparition physique de personnages connus à travers des mèmes cultes apporte un vrai divertissement.",
+     "ce_qui_marche_moins": "Quelques longueurs se font sentir lors des phases d'interrogatoire un peu répétitives avant que l'identité des invités ne soit révélée."
+    },
+    {
+     "debut": 1200,
+     "fin": 1800,
+     "resume": "Dans cette partie, Mister V continue le jeu avec les candidats et le jury composé d'InoxTag et Aminematue. De nouvelles manches de mèmes en IRL sont présentées, notamment autour de personnalités et de situations cocasses, provoquant de nombreuses réactions amusantes du jury. La fin de la vidéo se conclue sur la présentation d'une nouvelle épreuve et l'arrivée de candidates, maintenant ainsi un rythme dynamique.",
+     "ce_qui_marche": "L'humour spontané du jury, les réactions décalées d'InoxTag et Aminematue, ainsi que la mise en scène absurde des mèmes en chair et en os créent un divertissement très efficace et rythmé.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 1800,
+     "fin": 2400,
+     "resume": "Dans cette partie, Mister V et ses invités InoxTag et Aminematué continuent le jeu de devinettes de mèmes IRL. De 30:00 à 31:40, les candidats s'enchaînent pour faire deviner des mèmes à travers des émojis et des mimiques, provoquant de nombreux rires. De 32:00 à 38:00, des candidats jumeaux ou ressemblants se présentent, semant la confusion parmi le jury. Enfin, de 38:00 à 40:00, les discussions s'intensifient autour des ressemblances et des anecdotes de tournage des mèmes originaux.",
+     "ce_qui_marche": "Le dynamisme des interactions entre les juges et les candidats, l'humour constant généré par les quiproquos sur les jumeaux et les répliques cultes des mèmes.",
+     "ce_qui_marche_moins": "Quelques longueurs lors des phases de questionnement répétitives sur l'identité des jumeaux."
+    },
+    {
+     "debut": 2400,
+     "fin": 3000,
+     "resume": "Dans cette partie, Mister V et ses invités, dont InoxTag et Aminematue, s'affrontent dans un quiz décalé sur la culture du vide, animé par Mac Lesggy. Les candidats enchaînent des questions sur des mèmes et des personnalités du web, ce qui donne lieu à de nombreux fous rires et moments de complicité. Vers 47:37, InoxTag réussit un retournement de situation en marquant 5 points d'un coup grâce à une question de mathématiques.",
+     "ce_qui_marche": "Le rythme est soutenu et l'humour est omniprésent grâce aux interventions spontanées et aux blagues des participants. L'apparition de Mac Lesggy apporte une touche d'absurdité et de nostalgie qui renforce le comique de situation. Les réactions des candidats, notamment InoxTag et Aminematue, créent une atmosphère très divertissante et chaleureuse.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 3000,
+     "fin": 3600,
+     "resume": "Dans cette dernière tranche de la vidéo, Mister V, InoxTag et Aminematue accueillent les créateurs des mèmes les plus populaires pour tester leurs connaissances et deviner qui se cache derrière ces phénomènes viraux. De 50:00 à 60:00, le rythme s'accélère avec des révélations surprenantes de personnalités du web internationales, notamment l'auteur du célèbre mème sonore \"FAAAAH\" (Tailion) à 54:05 et le mème de l'homme frottant ses mains avec un costume jaune à 58:50. L'ambiance est festive, marquée par les éclats de rire des jurés, l'interaction complice avec le public et l'émotion des invités découvrant l'impact mondial de leurs créations.",
+     "ce_qui_marche": "L'authenticité et la surprise fonctionnent à plein régime dans cette séquence. Découvrir enfin le visage de figures virales omniprésentes sur les réseaux sociaux crée un fort sentiment d'immersion et de complicité. L'humour spontané du jury, l'énergie communicative des invités et le contraste entre les devinettes et les révélations spectaculaires maintiennent l'attention du spectateur de bout en bout.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 3600,
+     "fin": 3691,
+     "resume": "À 60:00, Mister V invite les candidats à découvrir le dernier invité secret, Space Adams, qui se présente et évoque sa création de personnage « Cream Biggums ». À 60:20, les jurés expriment leur admiration en mélangeant maladroitement le français et l'anglais, provoquant des quiproquos humoristiques. Enfin, à 60:48, la vidéo s'achève sur des remerciements et les traditionnelles salutations de fin d'émission.",
+     "ce_qui_marche": "Le décalage linguistique crée une scène comique inattendue entre l'invité américain et le jury francophone. La spontanéité des réactions et les rires partagés renforcent la sympathie générale pour cette fin d'émission.",
+     "ce_qui_marche_moins": ""
+    }
+   ]
   },
   {
    "video_id": "8uxDhZdrxko",
@@ -35,25 +93,90 @@
    "chaine": "Michou",
    "rubrique": "Humour et divertissement",
    "format": "Vidéo longue",
-   "vues": 7172288,
-   "gain_semaine": 7172288,
-   "mult": 1.9378089378998458,
+   "vues": 7199837,
+   "gain_semaine": 7199837,
+   "mult": 1.9452521273576873,
    "rang": 2,
    "date": "2026-12-19",
-   "resume": "Michou rassemble plusieurs créateurs majeurs (dont Inoxtag et Mastu) dans un chalet isolé au milieu des bois pour vivre une expérience immersive inspirée du jeu Until Dawn. Entre blagues entre amis et ambiance horrifique renforcée par des consignes téléphoniques inquiétantes, le groupe doit faire les bons choix pour tenter de survivre jusqu'au matin.",
-   "accroche": "Les cinq premières secondes posent immédiatement une ambiance de film d'horreur avec des plans aériens lents et sombres d'une maison isolée dans la forêt brumeuse, accompagnés d'une musique angoissante. Ce contraste visuel fort avec les vidéos habituelles de Michou capte la curiosité et annonce d'emblée une production à gros budget.",
-   "format_rythme": "Vidéo très longue (environ 1 h 14 min) sous forme de jeu de rôle / escape game grandeur nature. Le rythme alterne entre séquences cinématiques 3D très soignées, vlogs caméra à l'épaule dynamiques et moments de tension collective, le tout soutenu par un sound design immersif et des sous-titres stylisés.",
-   "sujet_emotion": "Escape game d'horreur IRL entre amis influents. L'émotion oscille constamment entre l'humour bon enfant de la bande de potes et la peur ou le suspense générés par l'univers angoissant.",
-   "titre_promesse": "Le titre « UNE NUIT POUR SURVIVRE » promet un défi de survie nocturne à haute tension avec un casting cinq étoiles. La promesse est respectée grâce au concept interactif façon Until Dawn, où chaque dilemme met en jeu la survie des participants.",
-   "explication": "Le succès s'explique d'abord par un casting exceptionnel réunissant certains des plus gros créateurs francophones (Inoxtag, Mastu, Michou), créant un puissant effet d'attraction croisée. Ensuite, le concept adapte un genre vidéoludique très populaire (Until Dawn) dans un format réel avec des moyens techniques dignes du cinéma (animations 3D, mise en scène, bande-son). Enfin, la dynamique naturelle et complice du groupe désamorce l'horreur par le rire, ce qui rend le visionnage captivant et accessible à un très large public pendant plus d'une heure.",
+   "duree_s": 4463,
+   "methode": "tranches-10min",
+   "moy_format": null,
+   "nb_format": null,
+   "mot_format": null,
+   "rapport_format": null,
+   "resume": "Michou et un groupe de sept invités, dont Inox et Mastu, passent une nuit d'angoisse dans un chalet isolé en participant à un jeu de survie immersif inspiré du jeu Until Dawn. Entre dilemmes cornéliens, missions effrayantes en forêt et courses-poursuites contre des créatures, ils doivent faire des choix cruciaux pour espérer survivre jusqu'au matin.",
+   "accroche": "La vidéo démarre de nuit avec l'arrivée du groupe dans un grand chalet isolé et la découverte d'une inscription sanglante sur une porte. Cela retient l'attention grâce à une ambiance immédiatement mystérieuse et un générique cinématique soigné.",
+   "format_rythme": "Il s'agit d'une vidéo longue de 1 h 14 min (4463 secondes). Le montage alterne entre des phases de calme, des discussions stratégiques, des moments d'humour et des pics de tension très rythmés lors des courses-poursuites. L'ambiance est soutenue par des musiques anxiogènes et des bruitages oppressants.",
+   "sujet_emotion": "Le sujet est une expérience de survie horrifique en grandeur nature. L'émotion visée mélange le suspense, la peur, l'angoisse et l'humour, grâce au contraste entre les réactions paniquées des invités et les blagues entre amis.",
+   "titre_promesse": "Le titre « UNE NUIT POUR SURVIVRE » promet une immersion totale dans un huis clos horrifique nocturne. La vidéo tient cette promesse en proposant un jeu de rôle grandeur nature structuré par des chapitres et des choix de survie.",
+   "explication": "Cette vidéo cartonne car elle s'appuie sur un concept ultra-immersif et cinématographique très populaire, tout en réunissant un casting de créateurs reconnus comme Inox et Mastu. La tension narrative fonctionne bien grâce à des rebondissements constants, des missions en extérieur et des dilemmes psychologiques imposés aux participants. Malgré quelques longueurs et répétitions inhérentes au format long, l'alternance entre peur et camaraderie maintient l'intérêt du spectateur du début à la fin.",
    "a_retenir": [
-    "Adapter un concept fort issu du jeu vidéo en version réelle (IRL) apporte une structure narrative claire et engageante.",
-    "Mélanger casting XXL et complicité naturelle maintient l'attention sur un format très long.",
-    "Investir dans un univers visuel soigné (cinématiques, éclairages, ambiance sonore) crédibilise immédiatement l'enjeu auprès de l'audience."
+    "Soigner l'introduction cinématique et visuelle pour poser immédiatement une ambiance forte.",
+    "Miser sur des concepts interactifs ou des dilemmes psychologiques pour impliquer le public et les participants.",
+    "Créer un casting fort avec des personnalités complémentaires pour alterner entre humour et tension."
    ],
-   "script_60s": "Pourquoi la dernière vidéo de Michou cartonne-t-elle autant ? En seulement sept jours, ce format a accumulé plus de 7 millions de vues pour se hisser à la deuxième place des tendances en France. La recette ? Transformer le célèbre jeu d'horreur Until Dawn en un escape game géant dans un chalet perdu au milieu des bois. Mais surtout, Michou n'est pas venu seul : il a réuni autour de lui Inoxtag, Mastu et plusieurs amies créatrices pour un casting XXL. Entre jump scares, appels téléphoniques flippants et blagues incessantes, la vidéo joue parfaitement sur le double registre de la frousse et du divertissement convivial. Ajoutez à ça une réalisation soignée avec des cinématiques narratives, et vous obtenez un véritable film YouTube d'une heure et quart que le public dévore d'une traite.",
-   "incertitudes": "La date de publication indiquée dans les métadonnées (2026-12-12) est manifestement une date fictive ou future issue de la commande, mais l'analyse se base strictement sur les chiffres et images fournis.",
-   "modele": "gemini-flash-latest"
+   "script_60s": "Salut à tous ! Cette semaine, c'est Michou qui s'empare de la deuxième place du classement VyouPulse avec une vidéo hors norme : « UNE Nuit pour survivre », inspirée du jeu Until Dawn. Pendant plus d'une heure, il enferme sept créateurs, dont Inox et Mastu, dans un chalet isolé en pleine nuit. Entre appels téléphoniques mystérieux, missions terrifiantes en forêt et choix cornéliens par SMS, le groupe vit un véritable cauchemar éveillé. Ce qui fait le succès de cette vidéo, c'est son format ultra-cinématographique, son casting populaire et un savant mélange de vraie panique et de moments de camaraderie. Bref, une grosse production immersive qui prouve que YouTube n'a plus rien à envier au cinéma d'horreur. Abonnez-vous pour ne rien rater des prochaines tendances !",
+   "incertitudes": [],
+   "modele": "gemini-flash-lite-latest",
+   "vue": "Vidéo regardée en entier, en 8 tranches de 10 minutes",
+   "tranches": [
+    {
+     "debut": 0,
+     "fin": 600,
+     "resume": "Michou et ses sept invités arrivent de nuit dans un grand chalet isolé et découvrent l'inscription sanglante « UNTIL DAWN IRL » sur une porte (01:20). L'introduction cinématique pose ensuite le concept du jeu immersif : des choix cruciaux via une application mobile détermineront leur survie jusqu'au matin (01:25 - 02:35). Après une phase de découverte décontractée des lieux et de blagues entre amis, le groupe commande des pizzas (05:00) puis s'installe dans le salon. L'ambiance bascule brusquement lorsque le vieux téléphone à cadran sonne (07:55) : une voix mystérieuse leur annonce qu'ils sont en grand danger, que certains ne survivront peut-être pas, et qu'ils doivent garder les portes closes et l'électricité allumée (08:15 - 09:20).",
+     "ce_qui_marche": "L'accroche visuelle et le générique cinématique soigné plongent directement dans l'ambiance horrifique inspirée du jeu Until Dawn. Le contraste fonctionne bien entre les moments de camaraderie/humour naturel entre streamers et les ruptures de ton anxiogènes (l'appel téléphonique glaçant, les bruitages oppressants). Les enjeux narratifs et interactifs sont posés clairement et attisent immédiatement la curiosité.",
+     "ce_qui_marche_moins": "L'intégration sponsorisée avec le livreur de pizzas (05:12 à 07:22) casse momentanément l'immersion et ralentit la montée de la tension dramatique tout juste installée."
+    },
+    {
+     "debut": 600,
+     "fin": 1200,
+     "resume": "À 10:00, les participants découvrent de nouveaux indices dans un livre et s'organisent en sécurité. À 12:00, un appel mystérieux désigne Fanny pour une mission : aller réinitialiser le générateur électrique à l'extérieur. À 15:37, Fanny et Mastu partent en forêt affronter les dangers et les bruits suspects pour rétablir le courant, tandis que les autres attendent au chalet. À 17:04, après de fausses alertes, ils découvrent de nouvelles affiches sur le Wendigo, et d'autres candidats se préparent à leur tour pour de nouvelles missions à haut risque.",
+     "ce_qui_marche": "Le suspense grandissant, les interactions spontanées entre les participants, la musique anxiogène et les rebondissements inattendus liés aux appels téléphoniques et aux missions.",
+     "ce_qui_marche_moins": "Quelques répétitions dans les discussions de groupe avant les prises de décision et des transitions un peu longues entre les différentes pièces du chalet."
+    },
+    {
+     "debut": 1200,
+     "fin": 1800,
+     "resume": "À 20:03, le groupe découvre que le courant est coupé. À 22:09, Michou et son équipe cherchent à rétablir l'électricité tout en fuyant une menace mystérieuse dans la forêt. À 28:00, un dilemme cornélien se présente : faut-il partir sauver Mastu et Fanny ou rester à l'abri dans le chalet ?",
+     "ce_qui_marche": "Le rythme haletant, l'angoisse palpable des participants, les moments de panique et la tension constante liée à la menace des Wendigos.",
+     "ce_qui_marche_moins": "Quelques scènes de course dans les bois peuvent paraître répétitives et les dialogues parfois redondants."
+    },
+    {
+     "debut": 1800,
+     "fin": 2400,
+     "resume": "À 30:00, le groupe cherche des clés et craint qu'un rôdeur n'entre. À 31:38, ils paniquent en croyant croiser le wendigo, ce qui crée une fausse alerte pleine d'humour. À 34:30, la vidéo bascule au chapitre 5 (« Violence ») avec un homme âgé qui raconte comment le chasseur les aide. Enfin, à 35:36, un monstre armé pénètre dans le chalet et capture Inox à 37:00, relançant la tension.",
+     "ce_qui_marche": "L'alternance entre les moments de panique intense, les fausses alertes humoristiques (comme lorsque l'on découvre que le « wendigo » n'est qu'un complice) et l'interlude narratif calme du vieil homme crée un rythme dynamique. L'utilisation de la caméra subjective (POV) renforce l'immersion et l'angoisse des participants.",
+     "ce_qui_marche_moins": "Quelques répétitions dans les scènes de recherche et de panique en groupe (courir, crier, se cacher sous les lits) peuvent donner une impression de redondance et alourdir légèrement le milieu de la tranche avant l'attaque finale."
+    },
+    {
+     "debut": 2400,
+     "fin": 3000,
+     "resume": "Dans cette tranche (40:00 - 50:00), les participants sont confrontés à des choix cornéliens via leur téléphone, dictés par le tueur. À 40:41, Michou doit choisir de sacrifier Cocotte pour sauver le groupe. À 44:17, un autre choix décisif est imposé : partir seule avec Michou ou emmener quelqu'un d'autre en danger. Enfin, à 47:33, les participants découvrent un corps dans une cabane, relançant la tension et la peur.",
+     "ce_qui_marche": "La tension narrative est maintenue grâce aux dilemmes psychologiques imposés aux candidats (choix de sacrifice, choix d'accompagnement), aux mouvements de caméra immersifs et à la musique anxiogène qui renforce le suspense.",
+     "ce_qui_marche_moins": "Quelques répétitions dans les discussions des candidats sur les choix à faire et les moments d'hésitation prolongés peuvent légèrement ralentir le rythme."
+    },
+    {
+     "debut": 3000,
+     "fin": 3600,
+     "resume": "À 50:00, le groupe fait le choix difficile de sacrifier Cocotte pour éloigner le tueur, ce qui déclenche une course-poursuite angoissante dans les bois où Inox subit une attaque. À 54:47, le chapitre 8 « Décodage » commence et les survivants tentent de déchiffrer un message en morse à l'aide d'un carnet pour appeler les secours depuis la cabane du chasseur. À 59:00, après avoir décodé le message « feu de détresse chambre », ils découvrent une nouvelle menace alors qu'ils se retrouvent encerclés par les créatures à 59:47.",
+     "ce_qui_marche": "La tension narrative est constante grâce aux choix cornéliens, aux courses-poursuites en caméra subjective et à l'ambiance sonore anxiogène (bruits de morse, grognements des Wendigos).",
+     "ce_qui_marche_moins": "Quelques scènes de transition dans la cabane pour décoder le message peuvent ralentir légèrement le rythme de l'action par rapport à l'intensité des séquences de course dans la forêt."
+    },
+    {
+     "debut": 3600,
+     "fin": 4200,
+     "resume": "Dans cette septième partie, les participants continuent leur nuit de survie dans les bois et au chalet, confrontés à des créatures menaçantes (les Wendigos) et à des dilemmes moraux où des choix de sacrifice sont imposés par téléphone (01:04). À la minute 63:31, Cocotte est attaquée et tuée après un choix fatal. Puis à 67:08, Anyme est également sacrifiée suite à une nouvelle décision déchirante, tandis que les survivants tentent désespérément de se cacher et d'attirer les monstres.",
+     "ce_qui_marche": "Le rythme est haletant et oppressant, soutenu par la menace constante des créatures et les choix cornéliens sur smartphone qui font monter la pression. L'urgence des situations, les courses-poursuites et la détresse des participants renforcent l'immersion et l'angoisse.",
+     "ce_qui_marche_moins": "Certaines scènes de cache-cache dans le noir ou les couloirs peuvent paraître redondantes, et les hurlements répétés risquent de lasser sur la durée."
+    },
+    {
+     "debut": 4200,
+     "fin": 4463,
+     "resume": "À 70:00, le joueur cherche désespérément une fusée de détresse pour sauver Kaatsup, retrouvée morte à 70:02. Après un choix cornélien à 70:15, il récupère l'objet à 70:32, remonte sur le toit à 71:11, et tire la fusée rouge à 71:34, provoquant l'arrivée d'une ambulance (72:50). La scène finale dévoile un débriefing de fin de jeu (72:07) et les traditionnels crédits du film interactif.",
+     "ce_qui_marche": "Le rythme s'accélère fortement lors de la course contre la montre pour trouver la fusée de détresse, créant une tension palpable. La cinématique finale sur le toit avec la fusée fumigène apporte un visuel spectaculaire et émotionnel fort, bien renforcé par la mise en scène et la musique.",
+     "ce_qui_marche_moins": "La séquence de débriefing en costume-cravate face caméra (72:07 à 72:44) marque une rupture de ton assez abrupte et peut paraître un peu longuette pour les spectateurs venus chercher uniquement l'immersion narrative en jeu."
+    }
+   ]
   },
   {
    "video_id": "ioqIa5sTcUg",
@@ -62,52 +185,111 @@
    "chaine": "JOYCA",
    "rubrique": "Humour et divertissement",
    "format": "Vidéo longue",
-   "vues": 6381772,
-   "gain_semaine": 6381772,
-   "mult": 1.4453150836710218,
+   "vues": 6404631,
+   "gain_semaine": 6404631,
+   "mult": 1.4502722445778453,
    "rang": 3,
    "date": "2026-12-19",
-   "resume": "Dans ce road trip en Allemagne, Joyca et ses acolytes Mathieu et Hibz partent tester les pires adresses et services notés une étoile du pays. Dès le début de l'aventure, le trio loue une voiture au hasard, s'arrête dans une boulangerie très mal notée et achète des boîtes mystères dans un distributeur automatique, enchaînant dégustations douteuses et fous rires.",
-   "accroche": "Dès les premières secondes, Joyca s'exclame « Bienvenue en Allemagne ! » au milieu d'un marché traditionnel, énumérant les clichés du pays avant de casser l'ambiance touristique : ils ne sont pas là pour profiter, mais pour vivre le pire voyage possible. Ce contre-pied immédiat et énergique pose l'enjeu avec humour et capte tout de suite l'attention.",
-   "format_rythme": "Bien qu'il s'agisse d'un format très long (près d'1h47 au total), le montage est extrêmement dynamique, rythmé par des coupes fréquentes, des zooms comiques, des bruitages immersifs et des incrustations graphiques des avis Google. L'ambiance sonore alterne musiques légères, jingles cartoonesques et sous-titres partiels qui soulignent les répliques cultes et les réactions spontanées du groupe.",
-   "sujet_emotion": "Le sujet repose sur le concept éprouvé du test d'établissements 1 étoile appliqué à l'étranger dans un format road trip entre potes. L'émotion principale visée est le rire franc, renforcé par la complicité du trio, la curiosité face aux produits bizarres et le soulagement comique quand une mauvaise expérience s'avère finalement drôle ou inattendue.",
-   "titre_promesse": "Le titre promet de tester des lieux notés 1 étoile en Allemagne, et la promesse est respectée à la lettre dès les premières minutes avec la recherche du loueur, les avis accablants lus à voix haute et le test de la boulangerie notée 1,4 étoile.",
-   "explication": "Cette vidéo cartonne d'abord grâce à la popularité d'un concept culte de la chaîne (« Pire note » / « 1 étoile »), cette fois décliné en version road trip international, ce qui renouvelle l'intérêt. La dynamique naturelle et hilarante entre Joyca, Hibz et Mathieu transforme chaque micro-péripétie (une boîte mystère décevante, un café imbuvable, un trou dans un petit pain) en sketch mémorable. De plus, la durée généreuse offre une sensation d'émission télévisée ou de mini-série conviviale, parfaite pour le binge-watching de fin d'année. Enfin, la promesse de mésaventures à l'étranger stimule la curiosité tout en garantissant un divertissement familial et décomplexé.",
+   "duree_s": 6448,
+   "methode": "tranches-10min",
+   "moy_format": null,
+   "nb_format": null,
+   "mot_format": null,
+   "rapport_format": null,
+   "resume": "JOYCA et son équipe partent en road trip en Allemagne pour tester des commerces, hôtels et restaurants notés une seule étoile sur Internet. Entre surprises loufoques, faux décors, blagues entre amis et découvertes parfois répugnantes, ils jugent la réalité de ces notes.",
+   "accroche": "Dans les premières secondes, Joyca pose le décor du road trip au cœur d'un marché de Noël en Allemagne en annonçant un concept intriguant. Cela retient l'attention car la promesse d'une aventure décalée et pleine de galères est immédiate.",
+   "format_rythme": "Il s'agit d'une vidéo longue de plus de 1 h 47 min au rythme soutenu, porté par un montage dynamique, des musiques entraînantes, des transitions en voiture et des sous-titres adaptés pour souligner les moments humoristiques.",
+   "sujet_emotion": "Le sujet est l'exploration de lieux mal notés à l'étranger. L'émotion principale est l'humour, mêlé à de la surprise, du dégoût temporaire face à la saleté et beaucoup de complicité amicale.",
+   "titre_promesse": "Le titre annonce clairement le test de lieux notés une étoile en Allemagne. La vidéo tient parfaitement sa promesse enchaînant les visites d'établissements aux notes désastreuses.",
+   "explication": "Cette vidéo cartonne car elle s'appuie sur une formule ultra-populaire de road trip humoristique portée par un créateur très influent. Le format long permet une immersion totale dans les péripéties du groupe, malgré quelques longueurs passagères dans les transitions en voiture. L'authenticité des réactions face aux commerçants et la complicité des participants maintiennent l'intérêt du spectateur du début à la fin. De plus, le sujet touche à la curiosité naturelle et au divertissement pur, idéal pour ce type de performance sur YouTube.",
    "a_retenir": [
-    "Exporter un concept phare dans un nouveau contexte (ici un road trip à l'étranger) permet de renouveler une formule déjà plébiscitée sans perdre sa communauté.",
-    "Miser sur une alchimie de groupe forte transforme les temps morts et les petits détails du quotidien en moments de comédie pure.",
-    "Intégrer des mini-défis secondaires (comme les distributeurs de pochettes mystères) enrichit le fil conducteur et relance constamment le rythme."
+    "Proposer un concept clair dès le titre et les premières secondes",
+    "Miser sur la spontanéité et la dynamique de groupe pour porter un format long",
+    "Alterner entre exploration visuelle, interactions imprévues et touches d'humour"
    ],
-   "script_60s": "Prendre un concept classique de YouTube et l'emmener sur la route : voilà la recette du carton de Joyca cette semaine. En partant tester les lieux notés une étoile en Allemagne, il ne se contente pas d'enchaîner des mauvaises notes, il propose un véritable road trip de divertissement avec Hibz et Mathieu. Dès les premières minutes, le ton est donné : une boulangerie notée 1,4 sur Google, des gâteaux suspects trempés dans le sucre, et des boîtes mystères achetées dans un distributeur qui ne rapportent que des pinceaux de maquillage. Ce qui fait exploser les vues, au-delà de la curiosité pour les pires avis, c'est l'alchimie du groupe. Les gars se marrent, le montage ne laisse aucun répit, et un format de presque deux heures se regarde comme un film de vacances complètement barré. Pour réussir un concept éprouvé, la clé n'est pas de tout réinventer, mais de lui donner une échelle supérieure avec des acolytes qui portent le rire à chaque scène.",
+   "script_60s": "Salut à tous, c'est VyouPulse ! Cette semaine, le créateur JOYCA frappe fort avec une vidéo longue de près de deux heures où il teste des lieux notés 1 étoile en Allemagne. Avec déjà plus de 6 millions de vues au compteur et une troisième place bien méritée dans le classement français, la recette fonctionne à plein régime. Pourquoi ça marche ? D'abord, le concept est ultra-efficace et immédiatement compréhensible. Ensuite, le format long permet de s'attacher aux péripéties du groupe, entre fous rires, galères de traduction et décors insolites. Même si certaines scènes s'étirent en voiture, l'énergie communicative de l'équipe et l'authenticité des situations captivent le public du début à la fin. Une belle leçon de divertissement à l'allemande !",
    "incertitudes": "",
-   "modele": "gemini-flash-latest"
-  },
-  {
-   "video_id": "1YVsuoYpXe0",
-   "cas": "marche pas",
-   "titre": "Chez vous c’est qui le patron ? #chat #chats #cat #cats",
-   "chaine": "Norman",
-   "rubrique": "Humour et divertissement",
-   "format": "Short",
-   "vues": 46500,
-   "gain_semaine": null,
-   "mult": 0.00446540514037464,
-   "rang": 812,
-   "date": "2026-12-19",
-   "resume": "Norman entre dans son bureau avec une tasse de café et constate que son chat dort paisiblement sur son fauteuil. Au lieu de le faire bouger, il choisit de s'asseoir péniblement sur le bord extrême du siège pour continuer sa journée.",
-   "accroche": "Durant les cinq premières secondes, le texte « Seuls les propriétaires de chat peuvent comprendre » s'affiche pendant que Norman hésite devant son chat endormi. L'accroche repose sur une situation vue et revue sur le web, ce qui crée une identification rapide mais peu d'intrigue ou de surprise pour retenir l'attention.",
-   "format_rythme": "Short vertical de 10 secondes composé de deux plans simples sans parole, accompagné d'une musique légère et d'un texte d'accroche fixe à l'écran. Le rythme est posé et minimaliste, sans montage dynamique.",
-   "sujet_emotion": "Le sujet traite avec autodérision du rapport de soumission affectueuse entre les maîtres et leurs chats. L'émotion recherchée est le sourire complice et le sentiment de déjà-vu attendrissant.",
-   "titre_promesse": "Le titre « Chez vous c’est qui le patron ? » promet d'illustrer la domination du chat sur son propriétaire. La vidéo répond exactement à cette promesse au premier degré, sans surprise supplémentaire.",
-   "explication": "La chaîne de Norman est habituée à des sketches très travaillés, incarnés et scénarisés, qui ont bâti une moyenne de vues historique colossale. En comparaison, ce Short propose un mème animalier extrêmement générique et recyclé des milliers de fois sur TikTok et Instagram. Sans punchline verbale, sans twist narratif et sans valeur de production particulière, la vidéo n'incite ni au re-visionnage ni au partage massif. Les spectateurs habitués à son humour plus personnel ou élaboré ne s'y arrêtent pas, limitant la portée algorithmique du contenu.",
-   "a_retenir": [
-    "Éviter les concepts trop universels et éculés sans leur apporter un angle nouveau ou inattendu.",
-    "Conserver les forces créatives qui ont fait l'identité de sa chaîne (écriture, dialogue, jeu), même sur un format court.",
-    "Prévoir une chute surprenante plutôt qu'une conclusion téléphonée dès les premières secondes."
-   ],
-   "script_60s": "Pourquoi ce Short de Norman plafonne à moins de cinquante mille vues alors que sa chaîne compte des millions d'abonnés ? En regardant la vidéo, on comprend vite : Norman entre avec son café et s'assoit sur le coin de sa chaise pour ne pas déranger son chat endormi. C'est mignon, mais c'est littéralement l'une des vidéos les plus réchauffées d'Internet. L'audience de Norman attend une écriture, un jeu d'acteur ou une observation du quotidien avec son ton bien à lui. Ici, il n'y a pas de dialogue, pas de second degré, et la chute est prévisible dès la première seconde. Sur les formats courts, la simplicité fonctionne si elle surprend ou si elle captive. Face à un gag vu des centaines de fois ailleurs, les utilisateurs continuent simplement de swiper, et l'algorithme coupe court à la diffusion.",
-   "incertitudes": "Les statistiques d'évolution à 24 heures et à 7 jours ne sont pas renseignées.",
-   "modele": "gemini-flash-latest"
+   "modele": "gemini-flash-lite-latest",
+   "vue": "Vidéo regardée en entier, en 11 tranches de 10 minutes",
+   "tranches": [
+    {
+     "debut": 0,
+     "fin": 600,
+     "resume": "Dans cette première partie de la vidéo, Joyca et son équipe entament leur road trip en Allemagne pour tester des lieux notés une étoile. À 0:00, ils présentent le concept de l'aventure à travers un marché de Noël à Francfort. À 0:36, ils découvrent une première boulangerie-restaurant à Berlin affichant une note désastreuse de 1,4 étoile, où ils goûtent des pâtisseries jugées dures et rassis. Enfin, à 3:27, ils achètent des \"Mystery Boxes\" dans un supermarché, ce qui donne lieu à des déballages souvent décevants mais humoristiques.",
+     "ce_qui_marche": "L'humour absurde, le contraste culturel avec l'Allemagne, le dynamisme du montage et les réactions spontanées face aux notes et aux produits décevants.",
+     "ce_qui_marche_moins": "Quelques longueurs lors de la lecture intégrale des avis négatifs des clients sur les applications de cartographie."
+    },
+    {
+     "debut": 600,
+     "fin": 1200,
+     "resume": "Dans cette partie, les créateurs continuent leur périple en Allemagne en visitant des commerces notés une étoile à Berlin, d'abord une boutique de souvenirs (à 11:11) où la propriétaire se montre abrupte, puis une fleuriste (à 15:17) qui applique des méthodes de calcul et de tarification lunaires. Les interactions burlesques avec les commerçantes et les quiproquos linguistiques rythment la visite, débouchant sur des notes finales de 3 sur 5 de la part des vidéastes.",
+     "ce_qui_marche": "L'humour absurde et spontané né des interactions avec la vendeuse de fleurs, les réactions hilares des trois amis face au calcul rocambolesque et aux prix gonflés, ainsi que le montage dynamique qui alterne entre les scènes en voiture et les caméras cachées.",
+     "ce_qui_marche_moins": "Quelques longueurs lors des négociations répétitives chez la fleuriste, qui s'étirent un peu en longueur avant la chute finale."
+    },
+    {
+     "debut": 1200,
+     "fin": 1800,
+     "resume": "Dans cette tranche, l'équipe se dirige vers un restaurant noté 1,9 étoile à Berlin pour tester sa nourriture, suite à de nombreux avis négatifs désastreux (à 21:11). Sur place, ils commandent et découvrent des plats dont la qualité et les saveurs laissent à désirer, confirmant les critiques (à 23:25). À 26:00, l'un d'eux avoue qu'il s'agit d'une blague orchestrée (une fausse souris a été placée), ce qui déclenche l'hilarité et la frustration des autres.",
+     "ce_qui_marche": "L'humour constant, les réactions exagérées face à la découverte des avis hilarants et incongrus, et la surprise de la blague de la fausse souris qui relance l'énergie du groupe.",
+     "ce_qui_marche_moins": "Quelques répétitions dans la lecture des avis négatifs qui peuvent alourdir légèrement le rythme par moments."
+    },
+    {
+     "debut": 1800,
+     "fin": 2400,
+     "resume": "Dans cette tranche, Joyca et ses amis se rendent dans un magasin d'articles d'occasion à Berlin noté 2,3 étoiles, célèbre pour ses conditions insalubres et son odeur pestilentielle. Sur place, ils découvrent un espace chaotique rempli de vinyles et d'objets insolites, tout en ironisant sur l'ambiance horrifique des lieux. L'un des temps forts survient à 37:46 lorsqu'ils interagissent avec une poupée particulièrement flippante. Enfin, le groupe achète un caméscope pour 45 euros (38:05) dans l'espoir de visionner une mystérieuse cassette cachée à l'intérieur.",
+     "ce_qui_marche": "L'humour absurde du trio, le contraste entre l'ambiance glauque du magasin et leurs réactions amusées, ainsi que la découverte d'objets insolites (comme la poupée ou le caméscope).",
+     "ce_qui_marche_moins": "Quelques longueurs lors de la déambulation dans les rayons du magasin avant de trouver des articles dignes d'intérêt."
+    },
+    {
+     "debut": 2400,
+     "fin": 3000,
+     "resume": "Dans cette tranche, JOYCA et son équipe testent d'abord un restaurant kebab à Berlin noté 1,7 étoile, dont l'ambiance et la nourriture s'avèrent repoussantes (04:11). Ensuite, ils se rendent dans un hôtel à Hanovre noté 1,8 étoile, où les conditions de séjour sont catastrophiques et infestées de prétendus cafards (42:26). Enfin, l'équipe découvre qu'il s'agit d'une mise en scène pleine d'humour avec de faux insectes et des surprises loufoques (47:41).",
+     "ce_qui_marche": "L'humour constant entre les membres de l'équipe, la surprise et la dérision face aux situations absurdes et répugnantes, ainsi que le rythme dynamique des transitions entre les lieux.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 3000,
+     "fin": 3600,
+     "resume": "Dans cette partie, l'équipe poursuit son test de logements mal notés en Allemagne, explorant plusieurs chambres d'hôtel remplies de blattes et d'insectes. À 51:18, une blague inattendue fait sursauter Joyca, créant une forte tension humoristique. À 54:06, un nouveau logement révèle une infestation similaire, provoquant dégoût et éclats de rire. Enfin, à 57:15, le bilan financier et les notes des différents lieux sont passés en revue avant le départ.",
+     "ce_qui_marche": "L'humour absurde, les réactions exagérées face aux insectes, et le montage dynamique maintiennent l'attention du spectateur du début à la fin.",
+     "ce_qui_marche_moins": "Quelques répétitions dans la découverte des nuisibles d'une chambre à l'autre pourraient lasser certains spectateurs."
+    },
+    {
+     "debut": 3600,
+     "fin": 4200,
+     "resume": "Dans cette septième partie, l'équipe se rend dans une friperie à Düsseldorf, notée une étoile, pour y évaluer l'accueil et les articles. Dès leur arrivée, ils font face à une vendeuse jugée désagréable et à une situation pour le moins surprenante, l'entrée étant initialement verrouillée. À l'intérieur, les prix exorbitants et l'ambiance particulière renforcent leur avis très négatif sur le lieu. Enfin, le vidéaste tente à plusieurs reprises de faire une imitation de Michael Jackson pour détendre l'atmosphère, en vain, ce qui conduit à une note finale très basse attribuée par l'équipe.",
+     "ce_qui_marche": "L'humour absurde et les interactions décalées avec la vendeuse, notamment les tentatives répétées d'imitation de Michael Jackson, créent un dynamisme comique fort. La surprise face à l'attitude de la gérante et l'ambiance insolite de la boutique retiennent l'attention du spectateur.",
+     "ce_qui_marche_moins": "Quelques longueurs se font sentir lors des discussions en voiture sur l'évaluation de la boutique, ainsi que dans les répétitions des blagues autour de la visite de la friperie."
+    },
+    {
+     "debut": 4200,
+     "fin": 4800,
+     "resume": "Dans cette partie, l'équipe se rend dans un restaurant mal noté (1,6/5) à Cologne, où l'expérience client est particulièrement chaotique. Dès 72:30, la communication avec le gérant est lunaire, les commandes sont mal prises et l'ambiance est tendue. S'ensuit une dégustation critique des plats entre incompréhension et éclats de rire à partir de 74:00. Enfin, à 78:00, le groupe visite un disquaire où le propriétaire, bien que rustre, leur fait une surprise inattendue.",
+     "ce_qui_marche": "Les interactions authentiques et surréalistes avec le personnel mal aimable, l'humour absurde issu de la barrière de la langue, et les réactions spontanées du groupe face à la médiocrité des services.",
+     "ce_qui_marche_moins": "Quelques longueurs lors des phases de transition en voiture et des répétitions dans les commentaires sur le comportement des gérants."
+    },
+    {
+     "debut": 4800,
+     "fin": 5400,
+     "resume": "Dans ce neuvième segment, les trois compères se rendent à Cochem en Allemagne après une première tentative ratée. À 88:19, ils découvrent le restaurant \"Wirtshaus zum Dudelsack\" et décident d'y entrer malgré ses mauvaises notes, séduits par son ambiance chaleureuse et sa décoration pittoresque. À 89:03, ils s'installent à une table et commencent à évaluer la carte tout en partageant leurs impressions sur l'endroit.",
+     "ce_qui_marche": "Le contraste persistant entre les mauvaises notes en ligne des établissements et l'expérience réelle des créateurs crée un ressort comique efficace. L'humour repose également sur les réactions spontanées du groupe face à l'absurdité des situations, notamment la surprise de trouver un restaurant ouvert malgré les avis négatifs. La musique et les transitions rythmées dynamisent la visite de la ville et l'arrivée au restaurant.",
+     "ce_qui_marche_moins": "Quelques longueurs peuvent se faire sentir lors des discussions à l'intérieur du véhicule avant l'arrivée au restaurant, ainsi que durant le feuilletage prolongé du menu, ce qui ralentit légèrement le rythme de la vidéo."
+    },
+    {
+     "debut": 5400,
+     "fin": 6000,
+     "resume": "À 90:00, le groupe se rend dans un nouveau lieu, un hôtel, avec une ambiance et des conditions surprenantes. À 91:40, ils constatent des désagréments dès l'entrée et dans la chambre. À 99:08, une découverte inattendue retient leur attention, renforçant le ton humoristique de la vidéo.",
+     "ce_qui_marche": "L'humour spontané et les réactions exagérées du groupe, notamment face aux surprises de l'hôtel (comme les insectes et l'ambiance générale), maintiennent l'intérêt et l'amusement du spectateur.",
+     "ce_qui_marche_moins": "Quelques longueurs lors des déplacements en voiture et des discussions répétitives sur les prix et les notes des hôtels."
+    },
+    {
+     "debut": 6000,
+     "fin": 6448,
+     "resume": "Dans cette dernière partie, les créateurs font le bilan de leur nuit cauchemardesque dans le logement d'Allemagne noté 1 étoile, confirmant la présence de saleté et d'insectes. À 101:10, la découverte d'insectes dans la salle de bains accentue l'ambiance peu ragoutante. Enfin, à 107:08, ils restituent la voiture de location sans encombre, concluant cette aventure sur une note positive.",
+     "ce_qui_marche": "Le rythme dynamique, l'humour face à la saleté, et la conclusion satisfaisante de l'aventure.",
+     "ce_qui_marche_moins": ""
+    }
+   ]
   },
   {
    "video_id": "5VVerQWYWRM",
@@ -116,53 +298,93 @@
    "chaine": "Amixem",
    "rubrique": "Humour et divertissement",
    "format": "Short",
-   "vues": 21004,
+   "vues": 21015,
    "gain_semaine": null,
-   "mult": 0.006503736019630485,
-   "rang": 841,
+   "mult": 0.0065061606145174556,
+   "rang": 840,
    "date": "2026-12-19",
-   "resume": "Cette vidéo propose un récapitulatif de la première « Watch Party » organisée dans le restaurant Starsmash d'Amixem à Lyon. On y voit des abonnés regarder une vidéo sur grand écran, déguster des burgers et partager leurs impressions positives au micro.",
-   "accroche": "Les cinq premières secondes montrent un écran de projection affichant le logo Starsmash, la foule faisant la queue et des goodies sur une chaise. Ce début ressemble à une vidéo institutionnelle ou promotionnelle d'entreprise et ne propose aucun enjeu narratif ni gag percutant pour stopper le scroll.",
-   "format_rythme": "Il s'agit d'un Short de 59 secondes au format vertical, rythmé par une musique de fond entraînante et des sous-titres dynamiques au centre. Le montage alterne plans d'ambiance, extraits de la vidéo projetée et micro-trottoirs de spectateurs satisfaits.",
-   "sujet_emotion": "Le sujet est un retour d'événement promotionnel (aftermovie) centré sur un restaurant de smash burgers. L'émotion visée est la convivialité et la sympathie communautaire, mais sans tension ni rire franc.",
-   "titre_promesse": "Le titre annonce clairement un retour en images sur la première Watch Party à Starsmash Lyon, promesse tenue à la lettre puisque l'on assiste au déroulé complet de la soirée.",
-   "explication": "Le public d'Amixem vient chercher du divertissement pur, des concepts spectaculaires, de l'humour ou des défis en groupe. Ici, la vidéo adopte les codes d'un aftermovie commercial et d'une opération de communication locale pour un restaurant physique. En l'absence d'Amixem en personne sur place (il n'apparaît que par vidéo préenregistrée) et sans véritable ressort comique, le contenu intéresse peu l'audience globale. Le format micro-trottoir promotionnel génère généralement un taux de rétention et d'interaction bien plus faible sur le flux Shorts qu'un sketch ou un moment fort de tournage.",
+   "duree_s": 59,
+   "methode": "tranches-10min",
+   "moy_format": 642214,
+   "nb_format": 37,
+   "mot_format": "Shorts",
+   "rapport_format": 0.03272273728071951,
+   "resume": "La vidéo montre un récapitulatif en images de la toute première \"Watch Party\" organisée par la chaîne d'Amixem au restaurant Starsmash de Lyon Cordeliers. On y voit des fans réunis pour regarder une vidéo sur grand écran, déguster des burgers, recevoir des goodies et partager un moment convivial.",
+   "accroche": "Les 5 premières secondes montrent des images rapides d'un écran géant affichant \"STARSMASH\" avec des burgers, suivies d'une foule souriante dans un restaurant. Cette introduction visuelle pose directement le thème de l'événement et capte l'attention des spectateurs habitués à l'univers d'Amixem.",
+   "format_rythme": "Il s'agit d'un Short de 59 secondes au format vertical, avec un montage très dynamique, de nombreux cuts et des plans variés (public, plats, ambiance). La vidéo est rythmée par une musique entraînante et des sous-titres incrustés qui soulignent les interventions.",
+   "sujet_emotion": "Le sujet est un événement IRL (in real life) avec la communauté autour de la marque Starsmash. L'émotion visée est la convivialité, la joie, le partage et la proximité entre les créateurs et leur public.",
+   "titre_promesse": "Le titre promet un retour en images sur la première Watch Party chez Starsmash à Lyon. La promesse est totalement tenue puisque la vidéo montre l'ambiance, les réactions du public et le déroulement de la soirée.",
+   "explication": "Cette vidéo fait beaucoup moins de vues que la médiane habituelle de la chaîne (environ 31 fois moins) car il s'agit d'un contenu promotionnel axé sur une marque et un événement local (Starsmash Lyon). Ce type de format événementiel et partenarial suscite généralement moins l'intérêt immédiat de l'audience globale que les divertissements phares et habituels d'Amixem. De plus, le public de YouTube Shorts recherche souvent du divertissement pur ou de l'humour rapide plutôt qu'un compte-rendu d'événement publicitaire. Enfin, le caractère très local (\"Lyon\") peut freiner l'engagement d'une grande partie de la communauté abonnée dans d'autres régions.",
    "a_retenir": [
-    "Éviter les codes de l'aftermovie corporate ou promotionnel sur un flux Shorts grand public.",
-    "Privilégier un angle narratif ou une anecdote forte plutôt qu'une succession de témoignages élogieux.",
-    "La présence active et incarnée du créateur principal reste essentielle pour mobiliser sa communauté sur un événement physique."
+    "Les contenus promotionnels ou événementiels locaux génèrent souvent moins d'engagement global sur les Shorts.",
+    "Un rythme dynamique et des sous-titres restent essentiels pour maintenir l'attention sur toute la durée du Short.",
+    "Mettre en avant la communauté et l'émotion collective renforce le lien, même sur des formats orientés marque."
    ],
-   "script_60s": "Pourquoi ce Short d'Amixem plafonne-t-il à seulement vingt-et-mille vues alors que sa chaîne tourne à plus de trois millions en moyenne ? La réponse saute aux yeux dès les premières secondes : ce n'est pas une vidéo de divertissement, c'est un aftermovie promotionnel. On y suit la première Watch Party organisée dans son restaurant Starsmash à Lyon. Les abonnés regardent un épisode sur grand écran, mangent des burgers et livrent des avis polis face caméra. Le problème, c'est que l'audience d'Amixem attend du rire, des défis ou de l'imprévu, pas une vidéo d'entreprise locale avec des goodies et des micro-trottoirs promotionnels. De plus, Amixem n'est même pas physiquement présent sur place, il n'apparaît qu'à travers un message vidéo. Sur le flux Shorts, ce type de format publicitaire ne retient pas l'attention et se fait immédiatement balayer par l'algorithme.",
-   "incertitudes": "",
-   "modele": "gemini-flash-latest",
-   "partielle": ""
+   "script_60s": "Salut à tous, c'est l'analyse VyouPulse du jour. Aujourd'hui, on s'intéresse au Short d'Amixem qui revient sur la première Watch Party Starsmash à Lyon. Avec un peu plus de 21 000 vues, ce format fait nettement moins que la médiane habituelle de la chaîne, située à plus de 640 000 vues. Pourquoi un tel écart ? D'abord, il s'agit d'un contenu à forte coloration promotionnelle pour une marque de burgers, ce qui déroute parfois les spectateurs en quête de divertissement pur. Ensuite, le sujet est très ancré localement à Lyon, ce qui parle moins à la grande majorité des abonnés de toute la francophonie. Enfin, le format récapitulatif d'événement IRL se prête moins à la viralité instantanée des Shorts que les sketchs ou concepts habituels. C'est un excellent rappel que les contenus événementiels demandent un angle universel pour cartonner en organique. À bientôt pour une prochaine analyse !",
+   "incertitudes": [
+    "Impossible de savoir si une campagne publicitaire payante ou un autre canal a pu orienter le trafic vers ce Short."
+   ],
+   "modele": "gemini-flash-lite-latest",
+   "vue": "Vidéo regardée en entier, d'un seul tenant",
+   "tranches": []
   },
   {
-   "video_id": "e0kPvMekQws",
+   "video_id": "Ejt3dyzRa2s",
    "cas": "marche pas",
-   "titre": "Squeezie a ENFIN invité Sylvain 🙏",
-   "chaine": "SQUEEZIE",
-   "rubrique": "Humour et divertissement",
+   "titre": "Un abonné doit trouver les cadeaux cachés dans les ballons !",
+   "chaine": "FastGoodCuisine",
+   "rubrique": "Vie pratique",
    "format": "Short",
-   "vues": 65192,
+   "vues": 38375,
    "gain_semaine": null,
-   "mult": 0.010176942589467395,
-   "rang": 805,
+   "mult": 0.013094577794379341,
+   "rang": 835,
    "date": "2026-12-19",
-   "resume": "Dans cet extrait, Squeezie accueille ses invités pour un nouvel épisode du concept de « l'objet piégé » et officialise avec humour la présence de Sylvain. Les participants échangent quelques plaisanteries autour de la table avant que les règles du jeu ne soient rapidement rappelées.",
-   "accroche": "Dès les premières secondes, Squeezie lance son introduction habituelle face caméra autour d'une table avec ses invités. Le début ressemble à une introduction classique de longue vidéo, sans action immédiate ni temps fort percutant capable de retenir instantanément l'attention sur un format court.",
-   "format_rythme": "Il s'agit d'un Short vertical de 52 secondes au montage dynamique avec des coupes rapides entre les intervenants et des sous-titres animés au centre. Le rythme repose principalement sur la discussion et l'explication des règles, sans musique de fond marquante ni tension dramatique.",
-   "sujet_emotion": "Le sujet est un moment de coulisses et de présentation d'invités autour d'un jeu de divertissement. L'émotion visée est l'amusement et la complicité amicale, mais l'échange reste au stade des préliminaires sans éclat de rire majeur.",
-   "titre_promesse": "Le titre promet de mettre en avant l'arrivée très attendue de Sylvain sur le plateau. La promesse est tenue puisqu'on le voit interagir et plaisanter avec l'équipe, mais le format se contente de planter le décor sans montrer le déroulement ou les moments forts du jeu.",
-   "explication": "Le contenu proposé est essentiellement une longue introduction de vidéo au lieu d'un moment fort ou d'un gag autonome. Même si la présence de Sylvain est un événement, le Short s'arrête pile au moment où l'action et le jeu allaient débuter, laissant le spectateur sur sa faim. De plus, les blagues reposent sur des références internes ou des discussions de mise en place qui n'ont pas la force virale d'un extrait de jeu spectaculaire. Enfin, sur un compte de cette envergure habitué à des millions de vues, un simple extrait promotionnel sans point culminant peine à générer un fort taux de complétion.",
+   "duree_s": 52,
+   "methode": "tranches-10min",
+   "moy_format": 1172452,
+   "nb_format": 40,
+   "mot_format": "Shorts",
+   "rapport_format": 0.032730551016161,
+   "erreur": "Analyse non publiée : la vidéo n'a pas pu être regardée en entier. Gemini (gemini-flash-lite-latest) a répondu par une erreur 503 : {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+   "video_id": "sPbfJOr8XlI",
+   "cas": "marche pas",
+   "titre": "Mélenchon - UN GRAND COUP DE BALAI (REMIX)",
+   "chaine": "Khaled Freak",
+   "rubrique": "Clips et musique",
+   "format": "Short",
+   "vues": 58570,
+   "gain_semaine": 11125,
+   "mult": 0.02300241282708955,
+   "rang": 627,
+   "date": "2026-12-19",
+   "duree_s": 127,
+   "methode": "tranches-10min",
+   "moy_format": 1017571,
+   "nb_format": 42,
+   "mot_format": "Shorts",
+   "rapport_format": 0.057558637186004714,
+   "resume": "Ce Short présente un remix musical et parodique du discours de Jean-Luc Mélenchon au Havre, sur fond d'antenne télé brouillée et de fiction politique. On y voit aussi le personnage politique au cœur d'une fausse altercation de couloir mise en scène.",
+   "accroche": "Les 5 premières secondes montrent un écran noir avec un faux signal perdu de BFMTV avant l'apparition rapide du personnage et un début de remix musical entraînant, ce qui intrigue mais reste un peu austère pour retenir immédiatement l'attention du grand public.",
+   "format_rythme": "Il s'agit d'un Short de 127 secondes, soit une durée inhabituellement longue pour ce format, avec un montage rythmé enchaînant des extraits de discours et des fausses images d'altercation sur un rythme musical répétitif et dansant, sans sous-titres permanents.",
+   "sujet_emotion": "Le sujet traite d'un remix politique parodique et fictionnel visant à faire rire ou surprendre grâce au décalage entre la gravité d'un JT de crise et la légèreté d'un morceau musical humoristique.",
+   "titre_promesse": "Le titre \"Mélenchon - UN GRAND COUP DE BALAI (REMIX)\" promet un contenu musical rythmée axé sur le personnage, une promesse tenue par la structure de la vidéo et les paroles répétées du remix.",
+   "explication": "Cette vidéo totalise près de 58 570 vues, ce qui est près de 17 fois inférieur à la médiane habituelle de la chaîne. Cette baisse de performance s'explique en partie par une durée de 127 secondes, anormalement longue pour un Short, ce qui nuit à la rétention des spectateurs habitués à des formats plus percutants. De plus, le sujet politique et le format de remix humoristique un peu long peuvent toucher un public plus restreint que les tubes habituels du créateur. Enfin, l'absence de sous-titres ou d'accroche visuelle forte dès les premières secondes n'a pas aidé à capter l'attention de nouveaux spectateurs en flux continu.",
    "a_retenir": [
-    "Éviter de publier une simple phase d'introduction : un Short doit avoir son propre arc narratif ou une chute claire.",
-    "Montrer l'action plutôt que les explications de règles pour capter immédiatement l'attention.",
-    "Capitaliser sur un invité vedette en montrant directement sa réaction la plus drôle ou spectaculaire."
+    "Respecter les formats courts habituels pour maximiser la rétention sur les Shorts.",
+    "Soigner les toutes premières secondes pour accrocher instantanément le spectateur en scroll.",
+    "Utiliser des sous-titres dynamiques pour dynamiser les contenus musicaux ou parlés."
    ],
-   "script_60s": "Pourquoi ce Short de Squeezie avec Sylvain n'a pas explosé les compteurs habituels de la chaîne ? Sur le papier, réunir Sylvain, Billy et Djilsi sur le concept de l'objet piégé, c'est la formule parfaite. Pourtant, la vidéo cumule à peine plus de 65 000 vues, bien loin des millions habituels. La raison principale saute aux yeux : cet extrait se contente de diffuser l'introduction du tournage. On y voit les présentations, quelques vannes de mise en route et l'explication des règles. Mais le problème, c'est que la vidéo coupe pile au moment où la manche allait démarrer ! Sur un format court, les spectateurs ne veulent pas un teaser de règles, ils veulent le piège, le rire ou le raté en direct. En isolant seulement l'échauffement plutôt qu'un moment fort du jeu, le Short perd son intensité et l'algorithme ne le pousse pas.",
-   "incertitudes": "La date de publication indiquée (décembre 2026) semble être une anomalie de métadonnée ou une date fictive issue des données fournies.",
-   "modele": "gemini-flash-latest"
+   "script_60s": "Salut à tous les abonnés de VyouPulse ! Aujourd'hui, on s'intéresse au dernier Short de Khaled Freak intitulé \"Mélenchon - UN GRAND COUP DE BALAI (REMIX)\". Avec un peu plus de 58 000 vues au compteur, on est loin des scores habituels de la chaîne, qui dépassent souvent le million de vues. Pourquoi ce décalage ? D'abord, le format : avec 127 secondes, c'est beaucoup trop long pour un Short, ce qui fait chuter la rétention. Ensuite, le choix du sujet politique sur un format aussi étiré demande un effort d'attention plus important de la part du public. Enfin, l'entrée en matière avec un faux écran noir de panne TV est originale, mais manque peut-être de punch immédiat. Bref, même Khaled Freak peut parfois faire un pas de côté ! Dites-moi en commentaires ce que vous en pensez, et abonnez-vous pour plus d'analyses !",
+   "incertitudes": [
+    "La date de publication exacte (16 décembre 2026) mentionnée dans le prompt relève d'une projection future, mais les chiffres fournis sont pris comme référence.",
+    "Il est difficile de savoir si la durée inhabituelle de la vidéo était un choix artistique assumé ou une contrainte liée au remix."
+   ],
+   "modele": "gemini-flash-lite-latest",
+   "vue": "Vidéo regardée en entier, d'un seul tenant",
+   "tranches": []
   }
  ]
 }

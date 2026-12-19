@@ -325,6 +325,10 @@ a.kpi-lien:hover{border-color:var(--accent);text-decoration:none;transform:trans
 .flop-piste{height:6px;background:var(--fond);border-radius:3px;overflow:hidden}
 .flop-barre{display:block;height:100%;border-radius:0 3px 3px 0}.flop-barre.video{background:var(--descend)}.flop-barre.habitude{background:var(--s-autres)}
 @media (max-width:600px){.flop{grid-template-columns:96px minmax(0,1fr)}.flop img{width:96px}}
+.an-duree{font-size:13px;color:var(--doux);margin-top:4px}.an-duree b{color:var(--monte);font-weight:700}
+.an-tranches{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.an-tranche{background:var(--fond);border-radius:10px;padding:10px 12px;font-size:14px}.an-script .an-tranche p{margin:4px 0 0;padding:0;background:none}
+.an-plus{color:var(--monte)}.an-moins{color:var(--descend)}
 .an-partielle{margin:0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--descend) 12%,transparent);color:var(--descend);font-weight:600;font-size:13px}
 .kpis-3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.kpis-3{grid-template-columns:1fr}}
 .rs-ligne{grid-template-columns:28px minmax(0,1fr) 90px}
