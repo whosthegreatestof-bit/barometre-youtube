@@ -10,7 +10,7 @@
 <body>
 <header class="haut"><div class="dedans">
 <a class="logo" href="../index.html">Baromètre <span>YouTube</span></a>
-<nav class="menu"><a href="../index.html" class="">Aujourd'hui</a><a href="../pays/FR.html" class="">Pays</a><a href="../accelerations.html" class="">Accélérations</a><a href="../archives/index.html" class="actif">Archives</a></nav>
+<nav class="menu"><a href="../index.html" class="">Aujourd'hui</a><a href="../tableau-de-bord.html" class="">Tableau de bord</a><a href="../pays/FR.html" class="">Pays</a><a href="../accelerations.html" class="">Accélérations</a><a href="../archives/index.html" class="actif">Archives</a></nav>
 <span class="doux petit">Mis à jour le 19/12/2026</span>
 </div></header>
 <main>
@@ -21,14 +21,13 @@ dans chaque pays, filtrées par langue. Les vues sont des vues mondiales. "×N" 
 à la moyenne de sa chaîne (vues totales divisées par le nombre de vidéos) : c'est une estimation.</footer>
 <script>
 document.querySelectorAll('.liste[data-filtrable]').forEach(function (liste) {
-  var bloc = liste.parentNode, filtre = '', tout = false;
+  var bloc = liste.closest('.bloc'), choix = {rubrique: '', format: ''}, tout = false;
   var max = parseInt(liste.dataset.visibles || '0', 10);
-  var puces = bloc.querySelectorAll('.filtres .puce');
   var plus = bloc.querySelector('.plus');
   function maj() {
     var n = 0;
     liste.querySelectorAll('.rangee:not(.entete)').forEach(function (r) {
-      var garde = !filtre || r.dataset.rubrique === filtre;
+      var garde = (!choix.rubrique || r.dataset.rubrique === choix.rubrique) && (!choix.format || r.dataset.format === choix.format);
       if (garde) n++;
       r.hidden = !garde || (max && !tout && n > max);
       if (garde) r.querySelector('.rang').textContent = n;
@@ -37,15 +36,27 @@ document.querySelectorAll('.liste[data-filtrable]').forEach(function (liste) {
     var rien = bloc.querySelector('.rien');
     if (rien) rien.hidden = n > 0;
   }
-  puces.forEach(function (p) {
-    p.addEventListener('click', function () {
-      filtre = p.dataset.filtre;
-      puces.forEach(function (q) { q.classList.toggle('actif', q === p); });
-      maj();
+  bloc.querySelectorAll('.filtres').forEach(function (groupe) {
+    var puces = groupe.querySelectorAll('.puce');
+    puces.forEach(function (p) {
+      p.addEventListener('click', function () {
+        choix[groupe.dataset.type] = p.dataset.filtre;
+        puces.forEach(function (q) { q.classList.toggle('actif', q === p); });
+        maj();
+      });
     });
   });
   if (plus) plus.addEventListener('click', function () { tout = true; maj(); });
   maj();
+});
+document.querySelectorAll('[data-onglets]').forEach(function (zone) {
+  var boutons = zone.querySelectorAll('[data-onglet]');
+  boutons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      boutons.forEach(function (x) { x.classList.toggle('actif', x === b); });
+      document.querySelectorAll('[data-panneau]').forEach(function (p) { p.hidden = p.dataset.panneau !== b.dataset.onglet; });
+    });
+  });
 });
 </script>
 </body>
