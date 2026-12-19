@@ -41,6 +41,11 @@ button.puce{font:inherit;cursor:pointer;color:var(--texte)}
 .stat-table td.n,.stat-table th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .barre{display:inline-block;height:8px;border-radius:0 4px 4px 0;background:var(--accent);vertical-align:middle;margin-right:6px;min-width:2px}
 .tableau-defile{overflow-x:auto}
+.rangee.periode{grid-template-columns:44px 128px minmax(0,1fr) 96px 96px 90px 92px}
+@media (max-width:900px){.rangee.periode{grid-template-columns:34px minmax(0,1fr) auto}.rangee.periode .n{grid-column:2 / 4}}
+.statut{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.statut.fini{background:#14804a;color:#fff}.statut.encours{background:var(--surligne);color:var(--accent);border:1px solid var(--accent)}
+.surtitre-clair{text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:var(--doux);margin:0}
 .tdb{--tdb-fond:#0f1020;--tdb-carte:#181a30;--tdb-ligne:#2a2d4a;--tdb-texte:#f3f3fb;--tdb-doux:#a5a8c8}
 .tdb{background:var(--tdb-fond);color:var(--tdb-texte);border-radius:20px;padding:22px 18px 26px;margin:0 -4px}
 .tdb .doux,.tdb .petit.doux{color:var(--tdb-doux)}
