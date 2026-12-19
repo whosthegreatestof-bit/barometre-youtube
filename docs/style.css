@@ -41,6 +41,48 @@ button.puce{font:inherit;cursor:pointer;color:var(--texte)}
 .stat-table td.n,.stat-table th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .barre{display:inline-block;height:8px;border-radius:0 4px 4px 0;background:var(--accent);vertical-align:middle;margin-right:6px;min-width:2px}
 .tableau-defile{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:14px 16px;border-top:3px solid var(--accent)}
+.kpi-libelle{font-size:12px;color:var(--doux);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kpi-valeur{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.kpi-delta{font-size:12px;font-weight:600}.kpi-delta.hausse{color:var(--monte)}.kpi-delta.baisse{color:var(--descend)}.kpi-delta.neutre{color:var(--doux);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media (max-width:900px){.duo{grid-template-columns:1fr}}
+.rapport-carte{background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:16px 18px;margin:14px 0;min-width:0}
+.duo .rapport-carte,.mouvements .rapport-carte{margin:0}
+.rapport-carte h3{margin:0;font-size:17px;letter-spacing:-.01em}
+.rc-entete{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.rc-entete p{margin:2px 0 0;color:var(--doux);font-size:13px}
+.rc-lien{font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap}
+.rt-liste{list-style:none;margin:0;padding:0}
+.rt-ligne{display:grid;grid-template-columns:28px 96px minmax(0,1fr) 72px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--ligne)}
+.rt-ligne:first-child{border-top:0}
+.rt-rang{font-weight:800;font-size:16px;color:var(--doux);text-align:center}.rt-ligne:nth-child(-n+3) .rt-rang{color:var(--accent)}
+.rt-vignette img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block;background:var(--ligne)}
+.rt-texte{display:flex;flex-direction:column;min-width:0;gap:2px}
+.rt-titre{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-meta{font-size:12px;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-barre{height:5px;background:var(--ligne);border-radius:3px;overflow:hidden;margin-top:3px}.rt-barre span{display:block;height:100%;background:var(--accent);border-radius:0 3px 3px 0}
+.rt-valeur{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+@media (max-width:600px){.rt-ligne{grid-template-columns:24px minmax(0,1fr) 64px}.rt-vignette{display:none}}
+.repartition{display:flex;flex-direction:column;gap:8px}
+.rep-ligne{display:grid;grid-template-columns:210px minmax(0,1fr) 48px 110px;gap:12px;align-items:center;font-size:14px}
+.rep-nom{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rep-piste{height:12px;background:var(--fond);border-radius:4px}
+.rep-barre{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+.rep-part{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}.rep-moy{color:var(--doux);text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.rep-ligne{grid-template-columns:120px minmax(0,1fr) 42px}.rep-moy{display:none}}
+.mouvements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+@media (max-width:900px){.mouvements{grid-template-columns:1fr}}
+.mouvements h3{margin-bottom:8px}
+.mv-liste{margin:0;padding:0;list-style:none;font-size:14px}
+.rapport-carte .monde{border:0;border-radius:0;background:transparent}.rapport-carte .monde li{padding-left:0;padding-right:0}
+.mv-liste li{padding:5px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px}
+.mv-liste a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.mv-chaine{grid-column:1;font-size:12px;color:var(--doux)}.mv-valeur{grid-column:2;grid-row:1;font-weight:800;font-variant-numeric:tabular-nums}
+.nav-cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+
 .accueil-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;background:#0f1020;color:#f3f3fb;border-radius:22px;padding:30px 28px;margin:4px 0 8px}
 .accueil-hero .surtitre{color:#a5a8c8}
 .accueil-hero h1{font-size:34px;line-height:1.15;margin:8px 0 12px;letter-spacing:-.025em}
