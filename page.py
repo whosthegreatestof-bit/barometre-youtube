@@ -21,7 +21,7 @@ DOSSIER = os.path.dirname(os.path.abspath(__file__))
 FICHIER_SUIVI = os.path.join(DOSSIER, "data", "suivi.csv")
 FICHIER_VUES = os.path.join(DOSSIER, "data", "vues.csv")                  # ancien fichier unique
 FICHIER_CLASSEMENTS = os.path.join(DOSSIER, "data", "classements.csv")    # ancien fichier unique
-MOIS_CHARGES = 2            # on lit les 2 derniers mois de chiffres (assez pour 7 + 30 jours)
+MOIS_CHARGES = 3            # on lit les 3 derniers mois de chiffres (assez pour le mois précédent complet)
 FICHIER_CHAINES = os.path.join(DOSSIER, "data", "chaines.csv")
 DOSSIER_SITE = os.path.join(DOSSIER, "docs")
 TOP = 35                    # taille du classement mis en avant sur chaque page pays
@@ -382,6 +382,59 @@ class Donnees:
                 r["total"] += l["gain_semaine"]
         return res
 
+    def gain_periode(self, video_id, debut, fin):
+        """Vues gagnées entre le début et la fin d'une période (dates "AAAA-MM-JJ" incluses).
+        Exact si on a un relevé juste avant la période, ou si la vidéo est sortie pendant la période
+        (elle avait alors 0 vue au départ). Sinon, estimé à partir du premier relevé de la période."""
+        par_jour = self.vues.get(video_id, {})
+        dans = [x for x in sorted(par_jour) if debut <= x <= fin]
+        if not dans:
+            return None, False
+        valeur_fin = par_jour[dans[-1]]
+        avant = [x for x in sorted(par_jour) if x < debut]
+        publiee = self.suivi.get(video_id, {}).get("publiee_le", "")[:10]
+        if avant:
+            return valeur_fin - par_jour[avant[-1]], False
+        if publiee and publiee >= debut:
+            return valeur_fin, False
+        if len(dans) < 2:
+            return None, False
+        return valeur_fin - par_jour[dans[0]], True
+
+    def vues_j7(self, video_id):
+        """Les vues 7 jours après la sortie. Renvoie (vues, âge en jours, définitif ?)
+        ou None si on ne peut pas le savoir (vidéo repérée trop tard)."""
+        par_jour = self.vues.get(video_id, {})
+        publiee = self.suivi.get(video_id, {}).get("publiee_le", "")[:10]
+        if not par_jour or not publiee:
+            return None
+        p = date.fromisoformat(publiee)
+        cible, limite = (p + timedelta(days=7)).isoformat(), (p + timedelta(days=9)).isoformat()
+        apres = [x for x in sorted(par_jour) if cible <= x <= limite]
+        if apres:
+            return par_jour[apres[0]], 7, True
+        dernier = max(par_jour)
+        if dernier < cible:
+            return par_jour[dernier], (date.fromisoformat(dernier) - p).days, False
+        return None
+
+    def candidats_periode(self, code, debut, fin):
+        """Les vidéos du pays repérées avant la fin de la période, avec au moins un relevé dedans."""
+        return [v for v, premier in self.entrees[code].items()
+                if premier <= fin and any(debut <= x <= fin for x in self.vues.get(v, {}))
+                and dans_la_langue(self.info(v), code)]
+
+    def ligne_periode(self, video_id, debut, fin):
+        l = self.info(video_id)
+        par_jour = self.vues.get(video_id, {})
+        dans = [x for x in sorted(par_jour) if debut <= x <= fin]
+        l["vues"] = par_jour[dans[-1]] if dans else None
+        l["gain_periode"], l["periode_estime"] = self.gain_periode(video_id, debut, fin)
+        l["j7"] = self.vues_j7(video_id)
+        dernier = max((x for x in self.dates if x <= fin), default=fin)
+        l["mult"] = self.multiplicateur(video_id, dernier)
+        return l
+
     def courbe(self, video_id):
         """Les vues de la vidéo jour après jour (dates triées)."""
         par_jour = self.vues.get(video_id, {})
@@ -453,6 +506,11 @@ button.puce{font:inherit;cursor:pointer;color:var(--texte)}
 .stat-table td.n,.stat-table th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .barre{display:inline-block;height:8px;border-radius:0 4px 4px 0;background:var(--accent);vertical-align:middle;margin-right:6px;min-width:2px}
 .tableau-defile{overflow-x:auto}
+.rangee.periode{grid-template-columns:44px 128px minmax(0,1fr) 96px 96px 90px 92px}
+@media (max-width:900px){.rangee.periode{grid-template-columns:34px minmax(0,1fr) auto}.rangee.periode .n{grid-column:2 / 4}}
+.statut{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.statut.fini{background:#14804a;color:#fff}.statut.encours{background:var(--surligne);color:var(--accent);border:1px solid var(--accent)}
+.surtitre-clair{text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:var(--doux);margin:0}
 .tdb{--tdb-fond:#0f1020;--tdb-carte:#181a30;--tdb-ligne:#2a2d4a;--tdb-texte:#f3f3fb;--tdb-doux:#a5a8c8}
 .tdb{background:var(--tdb-fond);color:var(--tdb-texte);border-radius:20px;padding:22px 18px 26px;margin:0 -4px}
 .tdb .doux,.tdb .petit.doux{color:var(--tdb-doux)}
@@ -518,7 +576,8 @@ footer{max-width:1120px;margin:0 auto;padding:24px 16px 40px;color:var(--doux);f
 
 
 def gabarit(titre, corps, racine, actif, date_maj):
-    menu = [("index.html", "Aujourd'hui", "accueil"), ("tableau-de-bord.html", "Tableau de bord", "tdb"), ("pays/FR.html", "Pays", "pays"),
+    menu = [("index.html", "Aujourd'hui", "accueil"), ("tableau-de-bord.html", "Tableau de bord", "tdb"),
+            ("semaine/index.html", "Semaine", "semaine"), ("mois/index.html", "Mois", "mois"), ("pays/FR.html", "Pays", "pays"),
             ("accelerations.html", "Accélérations", "accelerations"), ("archives/index.html", "Archives", "archives")]
     liens = "".join(f'<a href="{racine}{h}" class="{"actif" if c == actif else ""}">{t}</a>' for h, t, c in menu)
     return f"""<!doctype html>
@@ -578,9 +637,11 @@ ENTETE = """<div class="rangee entete">
 FORMATS = ["Vidéo longue", "Short", "Direct"]
 
 
-def liste(lignes, filtrable=False, visibles=None):
+def liste(lignes, filtrable=False, visibles=None, entete=None, fonction=None):
+    entete = entete or ENTETE
+    fonction = fonction or rangee
     attributs = f' data-filtrable="1" data-visibles="{visibles or 0}"' if filtrable else ""
-    contenu = '<div class="liste"' + attributs + ">" + ENTETE + "".join(rangee(l) for l in lignes) + "</div>"
+    contenu = '<div class="liste"' + attributs + ">" + entete + "".join(fonction(l) for l in lignes) + "</div>"
     if not filtrable:
         return contenu
     rubriques = RUBRIQUES + RUBRIQUES_EXCLUES
@@ -765,6 +826,7 @@ def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui"
         corps.append('<h2>Top Shorts France</h2><p class="soustitre">Les vidéos de 3 minutes ou moins qui ont gagné le plus de vues ces 7 derniers jours (repérage d\'après la durée).</p>'
                      '<div class="cartes">' + "".join(carte(l, f'Short n°{n}') for n, l in enumerate(shorts, start=1)) + "</div>")
     if not archive:
+        corps.append(f'<p class="info">Les classements officiels : <a href="{racine}semaine/index.html"><b>le classement de la semaine</b></a> (du lundi au dimanche, figé ensuite) et <a href="{racine}mois/index.html"><b>le classement du mois</b></a>, avec les meilleures sorties comparées sur leurs 7 premiers jours.</p>')
         corps.append(f'<p class="info">Envie de la vue d\'ensemble ? <a href="{racine}tableau-de-bord.html"><b>Ouvre le tableau de bord</b></a> : la météo des rubriques, les fusées de la semaine, Shorts contre vidéos longues, et la comparaison des 5 pays.</p>')
     acc = accelerations(dn, d, ["FR"], 8)
     if acc:
@@ -925,6 +987,189 @@ def page_tableau_de_bord(dn, d):
     ecrire("tableau-de-bord.html", gabarit("Baromètre YouTube - Tableau de bord", corps, "", "tdb", d))
 
 
+ENTETE_PERIODE = """<div class="rangee entete periode">
+<div>Place</div><div></div><div>Vidéo</div>
+<div class="n">Vues au total<br>en fin de période</div><div class="n">Vues gagnées<br>sur la période ▼</div>
+<div class="n">Vues 7 jours<br>après la sortie</div><div class="n">Par rapport à<br>la moyenne de la chaîne</div>
+</div>"""
+
+ENTETE_SORTIES = """<div class="rangee entete periode">
+<div>Place</div><div></div><div>Vidéo</div>
+<div class="n">Mise en ligne</div><div class="n">Vues 7 jours<br>après la sortie ▼</div>
+<div class="n">Vues au total<br>aujourd'hui</div><div class="n">Par rapport à<br>la moyenne de la chaîne</div>
+</div>"""
+
+
+def texte_j7(j7):
+    if not j7:
+        return "-"
+    vues, age, definitif = j7
+    return court(vues) if definitif else f'{court(vues)}<br><span class="petit">à J+{age}</span>'
+
+
+def texte_mult(l):
+    if l["mult"] and l["mult"] >= SEUIL_ACCELERATION:
+        return f'<span class="fois">×{l["mult"]:.0f}</span>'
+    return f'×{l["mult"]:.1f}'.replace(".", ",") if l["mult"] else "-"
+
+
+def debut_rangee(l):
+    lien = lien_video(l["id"])
+    badge_format = f'<span class="etiquette format-{"short" if l["format"] == "Short" else "direct"}">{html.escape(l["format"])}</span>' if l["format"] in ("Short", "Direct") else ""
+    return f"""<div class="rangee periode" data-rubrique="{html.escape(l["rubrique"])}" data-format="{html.escape(l["format"])}">
+<div class="rang">{l["rang"]}</div>
+<a class="vignette" href="{lien}" target="_blank" rel="noopener"><img src="{miniature(l["id"])}" alt="" loading="lazy" width="128" height="72"></a>
+<div><a class="titre" href="{lien}" target="_blank" rel="noopener">{html.escape(l["titre"])}</a>
+<div class="meta">{html.escape(l["chaine"])} · mise en ligne le {date_fr(l["publiee"])}</div>
+<div class="meta"><span class="etiquette">{html.escape(l["rubrique"])}</span>{badge_format}</div></div>"""
+
+
+def rangee_periode(l):
+    gain = ("≈" if l["periode_estime"] and l["gain_periode"] is not None else "") + signe(l["gain_periode"])
+    return debut_rangee(l) + f"""
+<div class="n"><b>{court(l["vues"])}</b><span class="lib"> au total</span></div>
+<div class="n"><b>{gain}</b><span class="lib"> sur la période</span>{'<br><span class="petit">classée au total</span>' if l["gain_periode"] is None else ""}</div>
+<div class="n">{texte_j7(l["j7"])}<span class="lib"> 7 jours après la sortie</span></div>
+<div class="n">{texte_mult(l)}<span class="lib"> sa moyenne</span></div>
+</div>"""
+
+
+def rangee_sortie(l):
+    return debut_rangee(l) + f"""
+<div class="n">{date_fr(l["publiee"])}</div>
+<div class="n"><b>{texte_j7(l["j7"])}</b><span class="lib"> 7 jours après la sortie</span></div>
+<div class="n">{court(l["vues"])}<span class="lib"> au total</span></div>
+<div class="n">{texte_mult(l)}<span class="lib"> sa moyenne</span></div>
+</div>"""
+
+
+MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+           "septembre", "octobre", "novembre", "décembre"]
+
+
+def jour_mois(d):
+    return f"{d.day} {MOIS_FR[d.month - 1]}"
+
+
+def semaines(dn):
+    """Toutes les semaines (lundi au dimanche) couvertes par les relevés."""
+    vus = []
+    for j in dn.dates:
+        d = date.fromisoformat(j)
+        lundi = d - timedelta(days=d.weekday())
+        if lundi not in vus:
+            vus.append(lundi)
+    res = []
+    for lundi in vus:
+        dimanche = lundi + timedelta(days=6)
+        annee, num, _ = lundi.isocalendar()
+        res.append({"cle": f"{annee}-S{num:02d}", "debut": lundi.isoformat(), "fin": dimanche.isoformat(),
+                    "titre": f"Semaine {num} · du {jour_mois(lundi)} au {jour_mois(dimanche)} {dimanche.year}",
+                    "court": f"S{num} · {lundi.day:02d}/{lundi.month:02d}"})
+    return res
+
+
+def mois_couverts(dn):
+    res = []
+    for j in dn.dates:
+        cle = j[:7]
+        if any(m["cle"] == cle for m in res):
+            continue
+        a, m = int(cle[:4]), int(cle[5:])
+        premier = date(a, m, 1)
+        dernier = (date(a + (m == 12), m % 12 + 1, 1) - timedelta(days=1))
+        res.append({"cle": cle, "debut": premier.isoformat(), "fin": dernier.isoformat(),
+                    "titre": f"{MOIS_FR[m - 1].capitalize()} {a}", "court": f"{MOIS_FR[m - 1][:4]}. {a}"})
+    return res
+
+
+def page_periode(dn, periode, type_periode, toutes):
+    """Une page de classement figé (semaine ou mois), avec un onglet par pays."""
+    dossier = "semaine" if type_periode == "semaine" else "mois"
+    chemin = os.path.join(DOSSIER_SITE, dossier, periode["cle"] + ".html")
+    dernier = dn.dates[-1]
+    complet = dernier > periode["fin"]
+    fin_sorties = (date.fromisoformat(periode["fin"]) + timedelta(days=9)).isoformat()
+    definitif = dernier > fin_sorties
+    if definitif and os.path.exists(chemin):
+        with open(chemin, encoding="utf-8") as f:
+            if 'data-statut="definitif"' in f.read():
+                return False
+    nom_periode = "de la semaine" if type_periode == "semaine" else "du mois"
+    if complet:
+        statut = f'<span class="statut fini">Classement définitif</span>'
+    else:
+        statut = f'<span class="statut encours">En cours · mis à jour le {date_fr(dernier)}</span>'
+    onglets = '<div class="puces" data-onglets>' + "".join(
+        f'<button type="button" class="puce{" actif" if n == 0 else ""}" data-onglet="{c}">{html.escape(nom)}</button>'
+        for n, (c, _, nom) in enumerate(PAYS)) + "</div>"
+    panneaux = []
+    for numero, (code, nom_long, nom) in enumerate(PAYS):
+        ids = dn.candidats_periode(code, periode["debut"], periode["fin"])
+        lignes = [dn.ligne_periode(v, periode["debut"], periode["fin"]) for v in ids]
+        lignes.sort(key=lambda l: (l["gain_periode"] is not None, l["gain_periode"] or 0, l["vues"] or 0), reverse=True)
+        for n, l in enumerate(lignes, start=1):
+            l["rang"] = n
+        sorties = [dict(l) for l in lignes if periode["debut"] <= l["publiee"][:10] <= periode["fin"] and l["j7"]]
+        sorties.sort(key=lambda l: l["j7"][0], reverse=True)
+        for n, l in enumerate(sorties, start=1):
+            l["rang"] = n
+        attente = sum(1 for l in sorties if not l["j7"][2])
+        note_sorties = (f'{attente} vidéo{"s" if attente > 1 else ""} n\'{"ont" if attente > 1 else "a"} pas encore 7 jours : '
+                        f'leur chiffre est provisoire (indiqué "à J+n"). Classement des sorties définitif le {date_fr(fin_sorties)}.') if attente else "Toutes les vidéos ont passé leurs 7 premiers jours : ce classement est définitif."
+        langue = "français" if code == "FR" else LANGUE_PAR_PAYS[code]["nom"]
+        panneaux.append(f"""<section data-panneau="{code}"{"" if numero == 0 else " hidden"}>
+<h2>Top {nom_periode} {html.escape(nom_long)}</h2>
+<p class="soustitre">Les vidéos en {langue} qui ont gagné le plus de vues {nom_periode}, du {date_fr(periode["debut"])} au {date_fr(periode["fin"])}.</p>
+{liste(lignes, filtrable=True, visibles=50, entete=ENTETE_PERIODE, fonction=rangee_periode) if lignes else '<p class="doux">Pas encore de vidéos pour ce pays.</p>'}
+<h2>Les meilleures sorties {nom_periode}</h2>
+<p class="soustitre">Les vidéos <b>sorties {nom_periode}</b>, comparées à âge égal : leurs vues 7 jours après la sortie. Une vidéo sortie le dimanche est ainsi jugée comme une vidéo sortie le lundi.</p>
+<p class="doux petit">{note_sorties}</p>
+{liste(sorties, filtrable=True, visibles=20, entete=ENTETE_SORTIES, fonction=rangee_sortie) if sorties else '<p class="doux">Aucune sortie de cette période n’a été repérée assez tôt pour connaître ses 7 premiers jours.</p>'}
+</section>""")
+    autres = " ".join(
+        f'<a class="puce{" actif" if p["cle"] == periode["cle"] else ""}" href="{p["cle"]}.html">{html.escape(p["court"])}</a>' for p in reversed(toutes))
+    corps = f"""<p class="surtitre-clair">Classement {nom_periode}</p>
+<h1>{html.escape(periode["titre"])}</h1>
+<p>{statut}</p>
+<details class="aide"><summary>Comment marche ce classement ?</summary>
+<p><b>Un classement figé</b> : il couvre une période fixe ({"du lundi au dimanche" if type_periode == "semaine" else "du 1er au dernier jour du mois"}).
+Pendant la période, il est "en cours" et bouge chaque jour. Une fois la période finie, il devient définitif et ne change plus : on peut le citer et le partager.</p>
+<p><b>Vues gagnées sur la période</b> : la différence entre le dernier relevé de la période et le relevé juste avant.
+Pour une vidéo sortie pendant la période, ce sont toutes ses vues. Le signe ≈ veut dire "estimé" (pas de relevé avant la période).</p>
+<p><b>Les meilleures sorties</b> : seules les vidéos sorties pendant la période, comparées sur leurs 7 premiers jours.
+C'est le classement le plus juste pour dire "la meilleure vidéo de la {"semaine" if type_periode == "semaine" else "période"}".</p>
+</details>
+{onglets}
+{"".join(panneaux)}
+<h2>Les autres {"semaines" if type_periode == "semaine" else "mois"}</h2>
+<div class="puces">{autres}</div>"""
+    contenu = gabarit(f"Baromètre YouTube - {periode['titre']}", corps, "../", dossier, dernier)
+    if definitif:
+        contenu = contenu.replace("<main>", '<main data-statut="definitif">', 1)
+    ecrire(f"{dossier}/{periode['cle']}.html", contenu)
+    return True
+
+
+def pages_periodes(dn):
+    for type_periode, liste_p in (("semaine", semaines(dn)), ("mois", mois_couverts(dn))):
+        dossier = "semaine" if type_periode == "semaine" else "mois"
+        # les périodes plus anciennes, déjà figées, restent dans la liste
+        existants = [os.path.basename(f)[:-5] for f in glob.glob(os.path.join(DOSSIER_SITE, dossier, "*.html"))
+                     if not f.endswith("index.html")]
+        connus = {p["cle"] for p in liste_p}
+        anciens = [{"cle": c, "court": c, "titre": c} for c in sorted(existants) if c not in connus]
+        toutes = anciens + liste_p
+        for p in liste_p:
+            page_periode(dn, p, type_periode, toutes)
+        # index = la période la plus récente
+        dernier = os.path.join(DOSSIER_SITE, dossier, liste_p[-1]["cle"] + ".html")
+        with open(dernier, encoding="utf-8") as f:
+            contenu = f.read()
+        contenu = re.sub(r'href="(\d{4}-(?:S\d{2}|\d{2}))\.html"', r'href="\1.html"', contenu)
+        ecrire(f"{dossier}/index.html", contenu)
+
+
 def page_accelerations(dn, d):
     corps = [f"<h1>Accélérations</h1><p class=\"doux\">Les vidéos qui font au moins {SEUIL_ACCELERATION} fois la moyenne de vues de leur chaîne, le {date_fr(d)}. C'est souvent là qu'un petit créateur perce.</p>"]
     for code, _, nom in PAYS:
@@ -976,6 +1221,7 @@ def main():
         page_pays(dn, d, code, "../", f"pays/{code}.html")
     page_accelerations(dn, d)
     page_tableau_de_bord(dn, d)
+    pages_periodes(dn)
     pages_archives(dn)
     print(f"Site fabriqué pour le {d} : {len(PAYS)} pays, {len(dn.dates)} jour(s) d'archives")
 
