@@ -41,6 +41,50 @@ button.puce{font:inherit;cursor:pointer;color:var(--texte)}
 .stat-table td.n,.stat-table th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .barre{display:inline-block;height:8px;border-radius:0 4px 4px 0;background:var(--accent);vertical-align:middle;margin-right:6px;min-width:2px}
 .tableau-defile{overflow-x:auto}
+.accueil-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;background:#0f1020;color:#f3f3fb;border-radius:22px;padding:30px 28px;margin:4px 0 8px}
+.accueil-hero .surtitre{color:#a5a8c8}
+.accueil-hero h1{font-size:34px;line-height:1.15;margin:8px 0 12px;letter-spacing:-.025em}
+.hero-promesse{color:#c9cbe4;font-size:16px;margin:0;max-width:52ch}
+.hero-jauge{text-align:center;color:#f3f3fb}
+.jauge{width:100%;max-width:280px;display:block;margin:0 auto}
+.jauge-etat{font-size:24px;font-weight:800;margin-top:4px;background:linear-gradient(90deg,#ffb020,#ff4f4f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.jauge-phrase{color:#c9cbe4;font-size:14px}.jauge-detail{color:#a5a8c8;font-size:12px;margin-top:6px}
+@media (max-width:760px){.accueil-hero{grid-template-columns:1fr;padding:22px 18px}.accueil-hero h1{font-size:26px}}
+.titre-section{font-size:22px;margin:40px 0 8px}
+.faits{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.fait{display:block;background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:16px 18px;text-decoration:none}
+a.fait:hover{border-color:var(--accent);text-decoration:none}
+.fait-icone{font-size:22px}.fait-titre{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin-top:6px;font-weight:600}
+.fait-valeur{font-size:24px;font-weight:800;margin:4px 0;letter-spacing:-.02em}
+.fait-texte{font-size:13px;color:var(--doux);line-height:1.35}
+.top-liste{list-style:none;margin:0;padding:0;background:var(--carte);border:1px solid var(--ligne);border-radius:16px;overflow:hidden}
+.top-ligne{display:grid;grid-template-columns:40px 112px minmax(0,1fr) 180px;gap:14px;align-items:center;padding:10px 16px;border-top:1px solid var(--ligne)}
+.top-ligne:first-child{border-top:0}
+.top-rang{font-size:22px;font-weight:800;text-align:center;color:var(--doux)}
+.top-ligne:nth-child(-n+3) .top-rang{color:var(--accent)}
+.top-vignette img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:var(--ligne)}
+.top-texte{display:flex;flex-direction:column;min-width:0}
+.top-titre{font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-meta{font-size:13px;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-mesure{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.top-valeur{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.top-barre{width:100%;height:6px;background:var(--ligne);border-radius:3px;overflow:hidden}
+.top-barre span{display:block;height:100%;background:linear-gradient(90deg,#ffb020,var(--accent));border-radius:0 3px 3px 0}
+@media (max-width:700px){.top-ligne{grid-template-columns:30px minmax(0,1fr) 92px;gap:10px}.top-vignette{display:none}.top-valeur{font-size:14px}}
+.lien-suite{margin-top:10px}
+.meteo-bandeau{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.meteo-case{display:flex;flex-direction:column;gap:2px;background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:12px 14px}
+.meteo-icone{font-size:22px}.meteo-nom{font-size:13px;font-weight:600}.meteo-valeur{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.monde{list-style:none;padding:0;margin:0;background:var(--carte);border:1px solid var(--ligne);border-radius:16px;overflow:hidden}
+.monde li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:14px;padding:11px 16px;border-top:1px solid var(--ligne);align-items:center}
+.monde li:first-child{border-top:0}
+.monde-pays{font-weight:700}.monde-titre{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.monde-valeur{font-weight:800;font-variant-numeric:tabular-nums}
+@media (max-width:600px){.monde li{grid-template-columns:90px minmax(0,1fr)}.monde-valeur{grid-column:2}}
+.nav-cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.nav-carte{display:flex;flex-direction:column;gap:4px;background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:16px 18px;text-decoration:none}
+.nav-carte:hover{border-color:var(--accent);text-decoration:none}
+.nav-titre{font-weight:700;font-size:16px}.nav-texte{font-size:13px;color:var(--doux)}
+
 .rangee.periode{grid-template-columns:44px 128px minmax(0,1fr) 96px 96px 90px 92px}
 @media (max-width:900px){.rangee.periode{grid-template-columns:34px minmax(0,1fr) auto}.rangee.periode .n{grid-column:2 / 4}}
 .statut{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
