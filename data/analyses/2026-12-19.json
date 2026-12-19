@@ -116,12 +116,26 @@
    "chaine": "Amixem",
    "rubrique": "Humour et divertissement",
    "format": "Short",
-   "vues": 21000,
+   "vues": 21004,
    "gain_semaine": null,
-   "mult": 0.006502497448687878,
-   "rang": 822,
+   "mult": 0.006503736019630485,
+   "rang": 841,
    "date": "2026-12-19",
-   "erreur": "Gemini (gemini-2.5-flash) a répondu par une erreur 404 : {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+   "resume": "Cette vidéo propose un récapitulatif de la première « Watch Party » organisée dans le restaurant Starsmash d'Amixem à Lyon. On y voit des abonnés regarder une vidéo sur grand écran, déguster des burgers et partager leurs impressions positives au micro.",
+   "accroche": "Les cinq premières secondes montrent un écran de projection affichant le logo Starsmash, la foule faisant la queue et des goodies sur une chaise. Ce début ressemble à une vidéo institutionnelle ou promotionnelle d'entreprise et ne propose aucun enjeu narratif ni gag percutant pour stopper le scroll.",
+   "format_rythme": "Il s'agit d'un Short de 59 secondes au format vertical, rythmé par une musique de fond entraînante et des sous-titres dynamiques au centre. Le montage alterne plans d'ambiance, extraits de la vidéo projetée et micro-trottoirs de spectateurs satisfaits.",
+   "sujet_emotion": "Le sujet est un retour d'événement promotionnel (aftermovie) centré sur un restaurant de smash burgers. L'émotion visée est la convivialité et la sympathie communautaire, mais sans tension ni rire franc.",
+   "titre_promesse": "Le titre annonce clairement un retour en images sur la première Watch Party à Starsmash Lyon, promesse tenue à la lettre puisque l'on assiste au déroulé complet de la soirée.",
+   "explication": "Le public d'Amixem vient chercher du divertissement pur, des concepts spectaculaires, de l'humour ou des défis en groupe. Ici, la vidéo adopte les codes d'un aftermovie commercial et d'une opération de communication locale pour un restaurant physique. En l'absence d'Amixem en personne sur place (il n'apparaît que par vidéo préenregistrée) et sans véritable ressort comique, le contenu intéresse peu l'audience globale. Le format micro-trottoir promotionnel génère généralement un taux de rétention et d'interaction bien plus faible sur le flux Shorts qu'un sketch ou un moment fort de tournage.",
+   "a_retenir": [
+    "Éviter les codes de l'aftermovie corporate ou promotionnel sur un flux Shorts grand public.",
+    "Privilégier un angle narratif ou une anecdote forte plutôt qu'une succession de témoignages élogieux.",
+    "La présence active et incarnée du créateur principal reste essentielle pour mobiliser sa communauté sur un événement physique."
+   ],
+   "script_60s": "Pourquoi ce Short d'Amixem plafonne-t-il à seulement vingt-et-mille vues alors que sa chaîne tourne à plus de trois millions en moyenne ? La réponse saute aux yeux dès les premières secondes : ce n'est pas une vidéo de divertissement, c'est un aftermovie promotionnel. On y suit la première Watch Party organisée dans son restaurant Starsmash à Lyon. Les abonnés regardent un épisode sur grand écran, mangent des burgers et livrent des avis polis face caméra. Le problème, c'est que l'audience d'Amixem attend du rire, des défis ou de l'imprévu, pas une vidéo d'entreprise locale avec des goodies et des micro-trottoirs promotionnels. De plus, Amixem n'est même pas physiquement présent sur place, il n'apparaît qu'à travers un message vidéo. Sur le flux Shorts, ce type de format publicitaire ne retient pas l'attention et se fait immédiatement balayer par l'algorithme.",
+   "incertitudes": "",
+   "modele": "gemini-flash-latest",
+   "partielle": ""
   },
   {
    "video_id": "e0kPvMekQws",

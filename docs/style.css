@@ -311,6 +311,21 @@ a.kpi-lien:hover{border-color:var(--accent);text-decoration:none;transform:trans
 .an-lecons ul{margin:4px 0 0;padding-left:20px}
 .an-script summary{cursor:pointer;font-weight:600}.an-script p{margin-top:8px;padding:12px;background:var(--fond);border-radius:10px;white-space:pre-line}
 @media (max-width:700px){.an-entete{grid-template-columns:1fr}.an-entete img{width:100%}.an-grille{grid-template-columns:1fr}}
+.flops{display:flex;flex-direction:column;gap:10px}
+.flop{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;color:inherit;text-decoration:none;padding:6px;border-radius:12px}
+.flop:hover{background:var(--fond);text-decoration:none}
+.flop img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--ligne)}
+.flop-texte{display:flex;flex-direction:column;gap:3px;min-width:0}
+.flop-fois{font-size:18px;font-weight:900;color:var(--descend);line-height:1.1}
+.flop-titre{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flop-meta{font-size:12px;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flop-barres{display:flex;flex-direction:column;gap:3px;margin-top:2px}
+.flop-ligne{display:grid;grid-template-columns:76px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:12px}
+.flop-nom{color:var(--doux)}.flop-ligne b{text-align:right;font-variant-numeric:tabular-nums}
+.flop-piste{height:6px;background:var(--fond);border-radius:3px;overflow:hidden}
+.flop-barre{display:block;height:100%;border-radius:0 3px 3px 0}.flop-barre.video{background:var(--descend)}.flop-barre.habitude{background:var(--s-autres)}
+@media (max-width:600px){.flop{grid-template-columns:96px minmax(0,1fr)}.flop img{width:96px}}
+.an-partielle{margin:0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--descend) 12%,transparent);color:var(--descend);font-weight:600;font-size:13px}
 .kpis-3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.kpis-3{grid-template-columns:1fr}}
 .rs-ligne{grid-template-columns:28px minmax(0,1fr) 90px}
 .kpi .statut{font-size:14px}
