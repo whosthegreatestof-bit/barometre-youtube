@@ -4,287 +4,474 @@
  "chaine": "Mister V",
  "duree_s": 3691,
  "modele_ouverture": "3kZYnZX5Yog",
- "ouverture_modele": [
-  {
-   "description": "L'accroche mise sur un effet de type 'bug informatique' ou 'signal brouillé' (glitch) avec des parasites visuels et sonores qui s'estompent pour révéler le logo d'un club de rugby et le titre de la vidéo, créant un sentiment d'urgence et de rupture.",
-   "plans": [
-    {
-     "seconde": 0,
-     "ce_qu_on_voit": "Écran noir parasité par des glitchs numériques et des couleurs saturées, texte et logo floutés et déformés.",
-     "ce_qu_on_entend": "Bruit de grésillement électronique, de distorsion et de signal radio brouillé."
-    },
-    {
-     "seconde": 1,
-     "ce_qu_on_voit": "Flash blanc rapide et stabilisation partielle de l'image, le logo et le texte apparaissent furtivement.",
-     "ce_qu_on_entend": "Son d'impact électrique ou de basculement de signal."
-    },
-    {
-     "seconde": 2,
-     "ce_qu_on_voit": "L'image bascule sur un fond noir avec un effet de points et le logo commence à se stabiliser.",
-     "ce_qu_on_entend": "Bruit de fond numérique en atténuation."
-    },
-    {
-     "seconde": 3,
-     "ce_qu_on_voit": "Apparition nette du logo 'STADE ROCHELAIS' et du texte 'PRÉVENTION ET SÉCURITÉ DANS LE RUGBY' sur fond noir.",
-     "ce_qu_on_entend": "Silence relatif avec une ambiance sonore sobre."
-    },
-    {
-     "seconde": 4,
-     "ce_qu_on_voit": "Stabilité maintenue sur le titre, le logo et le logo de la marque en bas à gauche.",
-     "ce_qu_on_entend": "Ambiance sonore neutre."
-    },
-    {
-     "seconde": 5,
-     "ce_qu_on_voit": "Léger effet de trame de balayage type écran cathodique sur le visuel stable.",
-     "ce_qu_on_entend": "Léger bourdonnement électronique."
-    },
-    {
-     "seconde": 6,
-     "ce_qu_on_voit": "Transition avec apparition de parasites de balayage sur l'écran.",
-     "ce_qu_on_entend": "Bref grésillement sonore."
-    }
-   ],
-   "principe": "Utiliser un effet de brouillage numérique (glitch) et sonore pour attirer instantanément l'attention et signifier une rupture ou une alerte avant de révéler le message."
-  }
- ],
+ "ouverture_modele": {
+  "description": "L'accroche de la vidéo utilise une esthétique de signal télévisé brouillé (glitch) avec des bruits électroniques pour créer une atmosphère d'urgence et d'interruption. Un logo de club de rugby et un titre sur la prévention apparaissent au milieu d'interférences visuelles et sonores intenses.",
+  "plans": [
+   {
+    "seconde": 0,
+    "ce_qu_on_voit": "Écran noir perturbé par des lignes de parasites et des effets de distorsion chromatique RVB, révélant partiellement un logo et du texte.",
+    "ce_qu_on_entend": "Bruit aigu d'interférence électronique, grésillements et distorsion audio."
+   },
+   {
+    "seconde": 1,
+    "ce_qu_on_voit": "Flash blanc avec des barres de parasites et apparition du texte 'PRÉVENTION ET SÉCURITÉ DANS LE RUGBY' avec un logo en haut.",
+    "ce_qu_on_entend": "Son de signal numérique bruyant et impact sourd."
+   },
+   {
+    "seconde": 2,
+    "ce_qu_on_voit": "Effet de matrice de points noirs sur fond sombre avec le logo et le texte.",
+    "ce_qu_on_entend": "Bruit de basse fréquence et transition sonore."
+   },
+   {
+    "seconde": 3,
+    "ce_qu_on_voit": "Stabilisation de l'image sur un fond noir uni, logo jaune et noir 'STADE ROCHELAIS' et texte blanc 'PRÉVENTION ET SÉCURITÉ DANS LE RUGBY'.",
+    "ce_qu_on_entend": "Ambiance sonore électronique plus calme mais tendue."
+   },
+   {
+    "seconde": 4,
+    "ce_qu_on_voit": "Le même écran stable avec le logo du Stade Rochelais.",
+    "ce_qu_on_entend": "Son persistant de fond technique."
+   },
+   {
+    "seconde": 5,
+    "ce_qu_on_voit": "L'écran commence à être recouvert d'un effet de balayage de type TV analogique ancienne.",
+    "ce_qu_on_entend": "Bruit de statique et interférences."
+   },
+   {
+    "seconde": 6,
+    "ce_qu_on_voit": "Brouillage complet de l'écran avec des lignes horizontales de parasites.",
+    "ce_qu_on_entend": "Bruit de grésillement de fin de séquence."
+   }
+  ],
+  "principe": "Utiliser un effet de glitch et de parasites visuels et sonores pour capter l'attention par la surprise et annoncer un sujet sérieux lié à la sécurité."
+ },
  "moments_reperes": [
   {
-   "debut": 25,
-   "fin": 48,
-   "type": "fort",
-   "ce_qui_se_passe": "Discussion sur les mèmes de Florilège et d'autres sujets, puis le premier invité surgit par la porte ronde.",
-   "pourquoi": "L'énergie et les interactions dynamiques créent un effet humoristique fort avec les réactions des invités."
+   "debut": 100,
+   "fin": 140,
+   "ce_qui_se_passe": "Mister V présente les invités Amine et Inoxtag avec des vannes et imite ensuite une danse emblématique de Fortnite.",
+   "pourquoi": "L'ambiance démarre fort avec les taquineries entre youtubeurs et la danse Fortnite hilarante de Mister V."
   },
   {
-   "debut": 305,
-   "fin": 330,
-   "type": "fort",
-   "ce_qui_se_passe": "Un invité arrive pour la première épreuve 'Fast Meme Furious' et suscite des rires sur l'arbitrage.",
-   "pourquoi": "Le rythme s'accélère et la complicité entre les participants et l'animateur fonctionne très bien."
+   "debut": 255,
+   "fin": 290,
+   "ce_qui_se_passe": "Mister V introduit Camille Combal qui improvise une danse ridicule pour créer son propre mème en direct.",
+   "pourquoi": "L'autodérision de Camille Combal et les réactions hilares d'Inoxtag et Amine créent un moment très drôle."
   },
   {
-   "debut": 711,
-   "fin": 745,
-   "type": "fort",
-   "ce_qui_se_passe": "Mister V devine immédiatement Olivier de Carglass, provoquant l'euphorie générale sur le plateau.",
-   "pourquoi": "L'apparition d'un visage aussi culte de la télévision et de la culture internet française crée une réaction spontanée et hilarante des créateurs."
+   "debut": 310,
+   "fin": 348,
+   "ce_qui_se_passe": "Arrivée du premier invité mème avec un énorme bloc de glace posé en équilibre sur la tête.",
+   "pourquoi": "L'absurdité visuelle du personnage et la rapidité avec laquelle Inoxtag le reconnaît déclenchent un fou rire général."
   },
   {
-   "debut": 843,
-   "fin": 877,
-   "type": "faible",
-   "ce_qui_se_passe": "Échanges de transition et digressions entre les participants (vanne sur Guillaume Pley, détails vestimentaires) avant le prochain invité.",
-   "pourquoi": "Un temps mort de bavardage sans enjeu direct de jeu, qui fait retomber l'énergie entre deux apparitions marquantes."
+   "debut": 465,
+   "fin": 515,
+   "ce_qui_se_passe": "David, l'homme au mème du cri, pousse son fameux cri en plateau puis enchaîne sur la chanson du croissant.",
+   "pourquoi": "Une performance lunaire et culte d'Internet reproduite fidèlement en plateau qui fait hurler de rire la table."
   },
   {
-   "debut": 1066,
-   "fin": 1113,
-   "type": "fort",
-   "ce_qui_se_passe": "Franckymo et les youtubeurs reprennent en chœur les paroles de son mème « Merci au client fidèle ».",
-   "pourquoi": "Un moment choral très drôle et communicatif où le plateau s'enflamme sur un gimmick viral bien connu."
+   "debut": 555,
+   "fin": 590,
+   "ce_qui_se_passe": "Amine tente de battre le record du cri le plus long et hurle jusqu'à l'épuisement sous les rires de la régie.",
+   "pourquoi": "L'effort désespéré d'Amine et le montage comique final rendent la scène particulièrement mémorable."
   },
   {
-   "debut": 1127,
-   "fin": 1156,
-   "type": "fort",
-   "ce_qui_se_passe": "Inoxtag reconnaît Jocelyne à la seconde où elle entre et hurle « Macron ! Explosion ! » en sautant de joie.",
-   "pourquoi": "Une fulgurance d'Inoxtag combinée à une célébration survoltée qui offre un pic d'intensité comique."
+   "debut": 710,
+   "fin": 780,
+   "ce_qui_se_passe": "Les invités découvrent l'invité mystère et font des blagues sur sa ressemblance avec le mème.",
+   "pourquoi": "L'ambiance est drôle et les réactions des invités sont spontanées."
   },
   {
-   "debut": 1298,
+   "debut": 840,
+   "fin": 910,
+   "ce_qui_se_passe": "L'invité explique ses anecdotes de mème et fait rire le plateau.",
+   "pourquoi": "Le récit décalé et les interactions amusent beaucoup les chroniqueurs."
+  },
+  {
+   "debut": 1040,
+   "fin": 1110,
+   "ce_qui_se_passe": "Nouvel invité et devinettes des invités sur son identité.",
+   "pourquoi": "Le suspense et les fausses pistes créent de superbes moments de comédie."
+  },
+  {
+   "debut": 1130,
+   "fin": 1200,
+   "ce_qui_se_passe": "L'invité suivant se révèle, provoquant l'hilarité générale sur le plateau.",
+   "pourquoi": "La surprise et le charisme de l'invité font réagir fortement."
+  },
+  {
+   "debut": 1310,
    "fin": 1335,
-   "type": "fort",
-   "ce_qui_se_passe": "Camille Combal rejoue son mème puis tente de s'enfuir mais reste coincé devant les portes du sas.",
-   "pourquoi": "Un gag visuel spontané et hilarant avec Combal tambourinant sur les portes fermées, déclenchant le fou rire du plateau."
+   "ce_qui_se_passe": "Camille Combal tente de quitter le plateau mais la porte coulissante refuse de s'ouvrir, le poussant à crier avec autodérision.",
+   "pourquoi": "L'improvisation de Camille et sa réaction comique face à la porte bloquée déclenchent un gros fou rire chez les invités."
   },
   {
-   "debut": 1368,
-   "fin": 1413,
-   "type": "fort",
-   "ce_qui_se_passe": "Des porteurs font entrer un cercueil pour le jeu « Mème ou mort », ouvrent la bière et Mister V y découvre une fausse carte bancaire.",
-   "pourquoi": "Une mise en scène absurde et surprenante qui joue avec l'humour noir avant de basculer de façon inattendue dans un placement de produit parodique."
+   "debut": 1552,
+   "fin": 1595,
+   "ce_qui_se_passe": "Inoxtag insiste pour que les candidates modifient leur voix et prennent une voix grave pour tester leur rôle d'imposteur.",
+   "pourquoi": "L'absurdité du raisonnement d'Inoxtag et les moqueries immédiates d'Amine et Mister V créent une dynamique très amusante."
   },
   {
-   "debut": 1414,
-   "fin": 1489,
-   "type": "faible",
-   "ce_qui_se_passe": "Mister V présente les fonctionnalités de l'application Revolut face caméra.",
-   "pourquoi": "Le segment promotionnel casse brutalement le rythme dynamique et comique du jeu sur le plateau."
+   "debut": 1665,
+   "fin": 1705,
+   "ce_qui_se_passe": "La candidate numéro 2 raconte une histoire de trajet en train depuis l'école primaire pour justifier sa vidéo de pont.",
+   "pourquoi": "L'explication confuse et invraisemblable fait complètement craquer Inoxtag de rire, qui tape sur la table."
   },
   {
-   "debut": 1718,
-   "fin": 1766,
-   "type": "fort",
-   "ce_qui_se_passe": "La candidate numéro 1 affirme que le mème a été tourné au Cambodge et invente la province de « Katong ».",
-   "pourquoi": "Le mensonge improvisé est tellement flagrant que Mister V, Inoxtag et Amine explosent de rire face à son culot."
+   "debut": 1730,
+   "fin": 1770,
+   "ce_qui_se_passe": "Interrogée sur son prétendu voyage au Cambodge, la candidate 1 affirme que la capitale est « Cambodge-Ville » puis invente la région de « Katong ».",
+   "pourquoi": "Le culot et le ridicule de l'improvisation de la candidate font hurler de rire l'ensemble des juges."
   },
   {
-   "debut": 1821,
-   "fin": 1882,
-   "type": "fort",
-   "ce_qui_se_passe": "Les candidats et le jury découvrent des indices visuels pour deviner le pays de la blague.",
-   "pourquoi": "Le rythme s'accélère avec des réactions spontanées et amusantes, créant une ambiance dynamique."
+   "debut": 1815,
+   "fin": 1865,
+   "ce_qui_se_passe": "Les candidats doivent deviner un pays à partir d'emojis, ce qui amène des suppositions drôles et des réactions amusées des invités.",
+   "pourquoi": "L'ambiance est détendue et les interactions entre les invités et les candidats sont pleines d'humour."
   },
   {
-   "debut": 2113,
-   "fin": 2172,
-   "type": "fort",
-   "ce_qui_se_passe": "Le jury essaie de deviner quel candidat est lié à une vidéo spécifique, ce qui entraîne des quiproquos hilarants.",
-   "pourquoi": "Les interactions entre les jurés et les candidats sont pleines de rebondissements et de fous rires."
+   "debut": 1933,
+   "fin": 1982,
+   "ce_qui_se_passe": "Une candidate explique le contexte de son meme viral, provoquant l'hilarité et la surprise générale sur le plateau.",
+   "pourquoi": "La révélation sur la façon dont le meme a été créé et le parcours de la candidate créent un moment très divertissant."
   },
   {
-   "debut": 2235,
-   "fin": 2305,
-   "type": "faible",
-   "ce_qui_se_passe": "Une discussion un peu longue sur l'âge et la ressemblance entre des jumeaux candidats.",
-   "pourquoi": "Le segment s'étire en longueur avec des hésitations répétitives qui font baisser le rythme de l'émission."
+   "debut": 2134,
+   "fin": 2190,
+   "ce_qui_se_passe": "Les invités découvrent les candidats qui se révèlent être des jumeaux, ce qui sème la confusion et déclenche de grands fous rires.",
+   "pourquoi": "La ressemblance et la confusion totale des invités face aux jumeaux créent une séquence hilarante."
   },
   {
-   "debut": 2330,
-   "fin": 2395,
-   "type": "fort",
-   "ce_qui_se_passe": "Les candidats partagent des anecdotes sur les blagues et les tournages de vidéos virales.",
-   "pourquoi": "C'est un moment très divertissant où l'humour est omniprésent et l'alchimie entre le jury et les invités fonctionne parfaitement."
+   "debut": 2220,
+   "fin": 2280,
+   "ce_qui_se_passe": "Les candidats et les invités débattent pour savoir qui est le plus blagueur, enchaînant les taquineries et les éclats de rire.",
+   "pourquoi": "Le ton taquin et les punchlines fusent, offrant un moment de comédie très spontané."
   },
   {
-   "debut": 2536,
-   "fin": 2582,
-   "type": "fort",
-   "ce_qui_se_passe": "Mac Lesgy présente le quiz avec humour.",
-   "pourquoi": "L'apparition surprise et décalée de Mac Lesgy crée un moment drôle et mémorable."
+   "debut": 2516,
+   "fin": 2560,
+   "ce_qui_se_passe": "Mac Lesggy pose la première question sur une battle d'aura entre un Greedy Six Seven, un Dab ou un Scuba, ce qui fait hurler de rire les candidats.",
+   "pourquoi": "Le contraste entre le sérieux légendaire de Mac Lesggy et les concepts absurdes d'internet crée un décalage hilarant."
   },
   {
-   "debut": 2624,
-   "fin": 2680,
-   "type": "fort",
-   "ce_qui_se_passe": "La première question du quiz et la réaction des participants.",
-   "pourquoi": "Les réponses décalées et l'interaction des invités dynamisent l'émission."
+   "debut": 2663,
+   "fin": 2705,
+   "ce_qui_se_passe": "Mac Lesggy pose une énigme sur Cappuccino de la team Nasdas, Amine trouve la réponse et prend conscience du vide de sa culture.",
+   "pourquoi": "L'autodérision d'Amine qui réalise avec dépit qu'il connaît par cœur la culture internet inutile fait beaucoup rire la table."
   },
   {
-   "debut": 2931,
-   "fin": 2971,
-   "type": "fort",
-   "ce_qui_se_passe": "Discussion animée autour d'une question sur un compte Snapchat.",
-   "pourquoi": "Les réactions spontanées et l'autodérision des participants font rire."
+   "debut": 2795,
+   "fin": 2847,
+   "ce_qui_se_passe": "Mac Lesggy propose une énigme mathématique mêlant prix du bain de Ruby Nikara et mariages de Sarah Fraisou, qu'Inoxtag finit par résoudre après de mauvaises réponses.",
+   "pourquoi": "La complexité improbable du calcul absurde et la célébration euphorique d'Inoxtag en font une séquence très dynamique et drôle."
   },
   {
-   "debut": 3047,
+   "debut": 2970,
+   "fin": 3000,
+   "ce_qui_se_passe": "L'invité mystère de l'épreuve Remember arrive et le quiproquo autour du mot 't'habites' déclenche un fou rire immédiat.",
+   "pourquoi": "Un moment spontané et régressif qui fait exploser de rire Mister V et les invités en plein plateau."
+  },
+  {
+   "debut": 3016,
    "fin": 3115,
-   "type": "fort",
-   "ce_qui_se_passe": "Inox decouvre que l'un des createurs du show est en fait l'Alexis de sa celebre video avec les dons.",
-   "pourquoi": "C'est un moment tres drole, inattendu et emouvant avec de vraies retrouvailles en direct."
+   "ce_qui_se_passe": "Inox devine qu'un des candidats est un donateur avec qui il avait discuté il y a des années.",
+   "pourquoi": "C'est un moment très touchant et surprenant de retrouver quelqu'un qu'on a aidé par le passé."
   },
   {
-   "debut": 3235,
-   "fin": 3310,
-   "type": "fort",
-   "ce_qui_se_passe": "Un invite mystere arrive sur le plateau avec une cagoule et joue le jeu des questions pour deviner son meme.",
-   "pourquoi": "Le mystere et les interactions entre le jury et le candidat creent un vrai moment d'amusement."
+   "debut": 3224,
+   "fin": 3260,
+   "ce_qui_se_passe": "Un candidat entre et fait deviner un mème avec l'aide des indices.",
+   "pourquoi": "Le sketch avec le masque et les questions décalées des invités rend l'échange très drôle."
+  },
+  {
+   "debut": 3403,
+   "fin": 3465,
+   "ce_qui_se_passe": "Le candidat explique l'origine du mème 'FAAAH' et refait le son.",
+   "pourquoi": "L'explication hilarante sur la création du bruit et la réaction des jurys font éclater de rire tout le plateau."
   },
   {
    "debut": 3535,
-   "fin": 3570,
-   "type": "fort",
-   "ce_qui_se_passe": "La revelation du createur du celebre son FAFAHH et les reactions hilarantes du jury.",
-   "pourquoi": "Ce meme est ultra populaire, et decouvrir son auteur avec sa veritable explication est captivant."
+   "fin": 3600,
+   "ce_qui_se_passe": "Un autre candidat entre, enlève son masque et se révèle être l'homme au costume jaune derrière un arbre.",
+   "pourquoi": "La révélation provoque une explosion de joie sur le plateau, les invités le reconnaissent immédiatement."
   },
   {
-   "debut": 3600,
-   "fin": 3633,
-   "type": "fort",
-   "ce_qui_se_passe": "Spice Adams se présente et explique ses projets passés.",
-   "pourquoi": "L'invité dévoile son parcours de manière dynamique avec des images d'archive."
+   "debut": 3602,
+   "fin": 3636,
+   "ce_qui_se_passe": "Spice Adams discute avec Inoxtag, Aminematu et le troisième invité, puis la discussion tourne au quiproquo à cause de la barrière de la langue.",
+   "pourquoi": "La situation de quiproquo où Spice Adams ne comprend pas si les invités disent du bien ou du mal de lui est très amusante."
   },
   {
-   "debut": 3633,
-   "fin": 3665,
-   "type": "fort",
-   "ce_qui_se_passe": "Malentendu linguistique entre les jurés et l'invité.",
-   "pourquoi": "Un échange drôle et spontané né de la barrière de la langue."
+   "debut": 3646,
+   "fin": 3671,
+   "ce_qui_se_passe": "Spice Adams fait son entrée finale sur scène, les invités l'acclament et le remercient chaleureusement.",
+   "pourquoi": "L'ambiance festive, les applaudissements et les éclats de rire collectifs marquent un moment fort de complicité."
+  }
+ ],
+ "moments_verifies": [
+  {
+   "debut": 255,
+   "fin": 290,
+   "ce_qui_se_passe": "Mister V introduit Camille Combal qui improvise une danse ridicule pour créer son propre mème en direct.",
+   "pourquoi": "L'autodérision de Camille Combal et les réactions hilares d'Inoxtag et Amine créent un moment très drôle.",
+   "verif": {
+    "ce_qu_on_voit": "Camille Combal fait une entrée remarquée en dansant et en prenant une pose comique pour créer un mème, illustré à l'écran par un faux tweet viral. Inoxtag le reconnaît avec enthousiasme comme le présentateur de Danse avec les stars, se lève précipitamment de sa chaise et court pour lui faire une grande accolade, sous les rires et les applaudissements de Théodort.",
+    "publicite": false,
+    "note": 8,
+    "pourquoi": "L'arrivée inattendue de Camille Combal et l'explosion de joie très spontanée d'Inoxtag qui se précipite pour le serrer dans ses bras créent un moment chaleureux et très divertissant."
+   },
+   "note": 8.0
   },
   {
-   "debut": 3665,
-   "fin": 3691,
-   "type": "fort",
-   "ce_qui_se_passe": "Conclusion chaleureuse et remerciements.",
-   "pourquoi": "Une fin de vidéo pleine de complicité et d'humour entre les participants."
+   "debut": 310,
+   "fin": 348,
+   "ce_qui_se_passe": "Arrivée du premier invité mème avec un énorme bloc de glace posé en équilibre sur la tête.",
+   "pourquoi": "L'absurdité visuelle du personnage et la rapidité avec laquelle Inoxtag le reconnaît déclenchent un fou rire général.",
+   "verif": {
+    "ce_qu_on_voit": "Un invité arrive sur le plateau avec un énorme bloc de glace posé en équilibre sur sa tête, ce qui fait beaucoup rire le jury.",
+    "publicite": false,
+    "note": 8,
+    "pourquoi": "C'est un moment très surprenant et drôle avec des réactions spontanées et hilarantes du jury."
+   },
+   "note": 8.0
+  },
+  {
+   "debut": 465,
+   "fin": 515,
+   "ce_qui_se_passe": "David, l'homme au mème du cri, pousse son fameux cri en plateau puis enchaîne sur la chanson du croissant.",
+   "pourquoi": "Une performance lunaire et culte d'Internet reproduite fidèlement en plateau qui fait hurler de rire la table.",
+   "verif": {
+    "ce_qu_on_voit": "Des membres du jury s'interrogent et discutent du contenu vidéo d'un invité tout en commentant ses performances humoristiques et ses sketchs de cris et de croissants.",
+    "publicite": false,
+    "note": 8,
+    "pourquoi": "Le moment est très drôle et montre des réactions spontanées et complices entre les jurés et le candidat."
+   },
+   "note": 8.0
+  },
+  {
+   "debut": 555,
+   "fin": 590,
+   "ce_qui_se_passe": "Amine tente de battre le record du cri le plus long et hurle jusqu'à l'épuisement sous les rires de la régie.",
+   "pourquoi": "L'effort désespéré d'Amine et le montage comique final rendent la scène particulièrement mémorable.",
+   "verif": {
+    "ce_qu_on_voit": "Un homme sur scène compte à rebours avant qu'un candidat ne commence une épreuve consistant à crier le plus fort et le plus longtemps possible, déclenchant les rires du jury.",
+    "publicite": false,
+    "note": 8,
+    "pourquoi": "Le contraste entre l'effort absurde du candidat qui crie et les réactions hilares du jury offre un moment très comique et marquant."
+   },
+   "note": 8.0
+  },
+  {
+   "debut": 840,
+   "fin": 910,
+   "ce_qui_se_passe": "L'invité explique ses anecdotes de mème et fait rire le plateau.",
+   "pourquoi": "Le récit décalé et les interactions amusent beaucoup les chroniqueurs.",
+   "verif": {
+    "ce_qu_on_voit": "Le présentateur accueille un nouvel invité sur le plateau. Le candidat et les jurés reconnaissent rapidement l'invité grâce à son expression et sa célèbre phrase 'merci aux fidèles'. S'en suit une discussion amusante sur ses origines normandes.",
+    "publicite": false,
+    "note": 8,
+    "pourquoi": "Le moment de la reconnaissance de l'invité et les rires spontanés du jury créent une ambiance très divertissante."
+   },
+   "note": 8.0
+  },
+  {
+   "debut": 1130,
+   "fin": 1200,
+   "ce_qui_se_passe": "L'invité suivant se révèle, provoquant l'hilarité générale sur le plateau.",
+   "pourquoi": "La surprise et le charisme de l'invité font réagir fortement.",
+   "verif": {
+    "ce_qu_on_voit": "La candidate arrive sur scène et explique que la vidéo virale a été tournée à Paris lors d'une manifestation de gilets jaunes, où elle s'en est prise aux forces de l'ordre en criant.",
+    "publicite": false,
+    "note": 7,
+    "pourquoi": "L'explication de la scène donne le contexte de la vidéo virale avec humour."
+   },
+   "note": 7.0
+  },
+  {
+   "debut": 1665,
+   "fin": 1705,
+   "ce_qui_se_passe": "La candidate numéro 2 raconte une histoire de trajet en train depuis l'école primaire pour justifier sa vidéo de pont.",
+   "pourquoi": "L'explication confuse et invraisemblable fait complètement craquer Inoxtag de rire, qui tape sur la table.",
+   "verif": {
+    "ce_qu_on_voit": "Dans cet extrait, une candidate raconte une anecdote amusante sur sa peur du brouillard et son trajet pour arriver, provoquant les rires et les taquineries des jurés et du public.",
+    "publicite": false,
+    "note": 7,
+    "pourquoi": "L'échange entre les candidats et le jury est spontané, plein d'humour et offre un bon moment de complicité."
+   },
+   "note": 7.0
+  },
+  {
+   "debut": 1815,
+   "fin": 1865,
+   "ce_qui_se_passe": "Les candidats doivent deviner un pays à partir d'emojis, ce qui amène des suppositions drôles et des réactions amusées des invités.",
+   "pourquoi": "L'ambiance est détendue et les interactions entre les invités et les candidats sont pleines d'humour.",
+   "verif": {
+    "ce_qu_on_voit": "Un présentateur montre un panneau avec des émojis représentant la Russie et demande aux candidates si elles sont en Russie, provoquant des rires sur le plateau.",
+    "publicite": false,
+    "note": 7,
+    "pourquoi": "L'interaction entre les animateurs et les candidates crée un moment drôle et spontané."
+   },
+   "note": 7.0
+  },
+  {
+   "debut": 2220,
+   "fin": 2280,
+   "ce_qui_se_passe": "Les candidats et les invités débattent pour savoir qui est le plus blagueur, enchaînant les taquineries et les éclats de rire.",
+   "pourquoi": "Le ton taquin et les punchlines fusent, offrant un moment de comédie très spontané.",
+   "verif": {
+    "ce_qu_on_voit": "Trois candidats numérotés se tiennent sur une scène devant un jury. Le jury, composé de trois hommes, tente de deviner quel candidat a fait une blague ratée plus tôt dans l'émission. Après quelques taquineries et des votes unanimes sur le candidat numéro 2, ce dernier révèle sa blague absurde ('Qu'est-ce qui est jaune et qui attend ? Jonathan !'), provoquant l'hilarité générale du jury.",
+    "publicite": false,
+    "note": 8,
+    "pourquoi": "Le moment est particulièrement drôle grâce à la chute absurde de la blague et aux réactions hilares et spontanées du jury."
+   },
+   "note": 8.0
+  },
+  {
+   "debut": 2516,
+   "fin": 2560,
+   "ce_qui_se_passe": "Mac Lesggy pose la première question sur une battle d'aura entre un Greedy Six Seven, un Dab ou un Scuba, ce qui fait hurler de rire les candidats.",
+   "pourquoi": "Le contraste entre le sérieux légendaire de Mac Lesggy et les concepts absurdes d'internet crée un décalage hilarant.",
+   "verif": {
+    "ce_qu_on_voit": "Un présentateur pose une question à des candidats sur une 'battle d'aura' et les options de réponse (Un Greedy Six Seven, Un Dab, Un Scuba). Les candidats essaient de deviner, se trompent, et réagissent avec humour et autodérision face aux explications décalées du présentateur.",
+    "publicite": false,
+    "note": 7,
+    "pourquoi": "La séquence montre des réactions spontanées et amusantes des candidats face à une question absurde."
+   },
+   "note": 7.0
+  },
+  {
+   "debut": 2795,
+   "fin": 2847,
+   "ce_qui_se_passe": "Mac Lesggy propose une énigme mathématique mêlant prix du bain de Ruby Nikara et mariages de Sarah Fraisou, qu'Inoxtag finit par résoudre après de mauvaises réponses.",
+   "pourquoi": "La complexité improbable du calcul absurde et la célébration euphorique d'Inoxtag en font une séquence très dynamique et drôle.",
+   "verif": {
+    "ce_qu_on_voit": "Un présentateur pose une devinette mathématique et pop-culture complexe à trois candidats, provoquant confusion, rires et finalement une bonne réponse de l'un des candidats qui célèbre sa victoire.",
+    "publicite": false,
+    "note": 8,
+    "pourquoi": "Le contraste entre la question absurde et les réactions amusées des candidats crée un moment très divertissant et spontané."
+   },
+   "note": 8.0
+  },
+  {
+   "debut": 3016,
+   "fin": 3115,
+   "ce_qui_se_passe": "Inox devine qu'un des candidats est un donateur avec qui il avait discuté il y a des années.",
+   "pourquoi": "C'est un moment très touchant et surprenant de retrouver quelqu'un qu'on a aidé par le passé.",
+   "verif": {
+    "ce_qu_on_voit": "Un invité enlève ses lunettes et son masque pour révéler l'identité d'un donateur de la première heure d'Inoxtag, provoquant une immense surprise et un câlin chaleureux.",
+    "publicite": false,
+    "note": 9,
+    "pourquoi": "C'est un moment fort, émouvant et plein de surprise qui montre une belle complicité entre créateurs et fans."
+   },
+   "note": 9.0
+  },
+  {
+   "debut": 3403,
+   "fin": 3465,
+   "ce_qui_se_passe": "Le candidat explique l'origine du mème 'FAAAH' et refait le son.",
+   "pourquoi": "L'explication hilarante sur la création du bruit et la réaction des jurys font éclater de rire tout le plateau.",
+   "verif": {
+    "ce_qu_on_voit": "Un invité masqué arrive sur le plateau, provoquant l'amusement des jurés qui lui posent des questions sur son mème.",
+    "publicite": false,
+    "note": 7,
+    "pourquoi": "L'arrivée mystérieuse de l'invité masqué crée un moment drôle et intrigant."
+   },
+   "note": 7.0
+  },
+  {
+   "debut": 3535,
+   "fin": 3600,
+   "ce_qui_se_passe": "Un autre candidat entre, enlève son masque et se révèle être l'homme au costume jaune derrière un arbre.",
+   "pourquoi": "La révélation provoque une explosion de joie sur le plateau, les invités le reconnaissent immédiatement.",
+   "verif": {
+    "ce_qu_on_voit": "Un invité en costume jaune raconte avec humour l'histoire de la photo de famille qu'il a prise dans cette tenue, mimant sa gestuelle, ce qui fait beaucoup rire les jurés et le public.",
+    "publicite": false,
+    "note": 8,
+    "pourquoi": "L'anecdote est drôle et l'énergie du conteur combinée aux réactions du public rend le moment très divertissant."
+   },
+   "note": 8.0
   }
  ],
  "plan": {
-  "titre_montage": "Pourquoi la vidéo mèmes de Mister V cartonne (et ce qui coince)",
   "ouverture": {
-   "principe": "Utiliser un effet de brouillage numérique (glitch) et sonore pour attirer instantanément l'attention et signifier une rupture ou une alerte avant de révéler le message.",
-   "plans": [
-    {
-     "debut": 0,
-     "fin": 1,
-     "texte_ecran": "ATTENTION"
-    },
-    {
-     "debut": 1,
-     "fin": 3,
-     "texte_ecran": "BUG DANS LE MATRIX"
-    },
-    {
-     "debut": 3,
-     "fin": 7,
-     "texte_ecran": "VYOUPULSE : ANALYSE DU MÉGACLIP"
-    }
-   ],
-   "voix": "Salut la compagnie ! Aujourd'hui, on décortique le dernier gros banger de Mister V avec Inox et Amine. Y a du lourd, mais y a aussi quelques petits moments de flottement. Accrochez-vous, on regarde tout ça."
+   "voix": "Salut la commu, aujourd'hui on décortique le gros carton de Mister V sur YouTube. Installez-vous bien, on regarde tout de suite ce qui fait le vrai succès de cette vidéo."
   },
   "sequences": [
    {
-    "debut": 25,
-    "fin": 48,
+    "debut": 255,
+    "fin": 290,
     "type": "fort",
-    "titre": "L'entrée fracassante",
-    "commentaire": "Regardez l'énergie dès le début. L'arrivée du premier invité par la porte ronde, ça met tout le monde dedans direct. Les réactions des gars font un effet bœuf."
+    "titre": "L'arrivée folle de Camille Combal",
+    "commentaire": "Regardez ça, Camille Combal débarque en dansant pour créer un mème direct. Inoxtag le calcule à peine qu'il se lève en trombe pour lui sauter dans les bras, c'est totalement spontané et ça fait plaisir à voir.",
+    "ce_qu_on_voit": "Camille Combal fait une entrée remarquée en dansant et en prenant une pose comique pour créer un mème, illustré à l'écran par un faux tweet viral. Inoxtag le reconnaît avec enthousiasme comme le présentateur de Danse avec les stars, se lève précipitamment de sa chaise et court pour lui faire une grande accolade, sous les rires et les applaudissements de Théodort.",
+    "note": 8.0
    },
    {
-    "debut": 1151,
-    "fin": 1225,
+    "debut": 310,
+    "fin": 348,
     "type": "fort",
-    "titre": "Le boss de Carglass",
-    "commentaire": "Là, c'est masterclass. Mister V capte direct que c'est Olivier de Carglass. La tête des invités, c'est purement spontané et hyper jouissif à voir."
+    "titre": "Le bloc de glace sur la tête",
+    "commentaire": "Là, un invité arrive avec un énorme bloc de glace en équilibre sur le crâne. Évidemment, le jury explose de rire, c'est absurde mais ça marche à tous les coups.",
+    "ce_qu_on_voit": "Un invité arrive sur le plateau avec un énorme bloc de glace posé en équilibre sur sa tête, ce qui fait beaucoup rire le jury.",
+    "note": 8.0
    },
    {
-    "debut": 1403,
-    "fin": 1437,
-    "type": "faible",
-    "titre": "Le moment creux",
-    "commentaire": "Bon, là par contre, ça souffle un peu. La discussion s'étire sur les sapes et Guillaume Pley, ça casse net le rythme du jeu. On s'ennuie deux minutes."
-   },
-   {
-    "debut": 1847,
-    "fin": 1916,
+    "debut": 555,
+    "fin": 590,
     "type": "fort",
-    "titre": "Inoxtag en fusion",
-    "commentaire": "Matez Inox ! Il capte Jocelyne à la milli-seconde et part en live total. C'est le genre de pic d'intensité comique qu'on adore sur ce genre de plateau."
+    "titre": "Le concours de cris",
+    "commentaire": "Un candidat s'apprête à crier le plus fort possible, et le compte à rebours lance les hostilités. Le contraste entre l'effort absurde du mec et les barres du jury, c'est purement collector.",
+    "ce_qu_on_voit": "Un homme sur scène compte à rebours avant qu'un candidat ne commence une épreuve consistant à crier le plus fort et le plus longtemps possible, déclenchant les rires du jury.",
+    "note": 8.0
    },
    {
-    "debut": 2288,
-    "fin": 2333,
+    "debut": 840,
+    "fin": 910,
     "type": "fort",
-    "titre": "Le cercueil et la CB",
-    "commentaire": "Une mise en scène complètement absurde avec le cercueil. On se demande où ils vont chercher ça, avant de basculer sur un placement de produit bien parodique."
+    "titre": "Merci aux fidèles",
+    "commentaire": "Le gars débarque et tout le jury capte direct qui c'est grâce à sa fameuse phrase 'merci aux fidèles'. S'en suit un fou rire général sur ses origines normandes, l'ambiance est au top.",
+    "ce_qu_on_voit": "Le présentateur accueille un nouvel invité sur le plateau. Le candidat et les jurés reconnaissent rapidement l'invité grâce à son expression et sa célèbre phrase 'merci aux fidèles'. S'en suit une discussion amusante sur ses origines normandes.",
+    "note": 8.0
    },
    {
-    "debut": 2334,
-    "fin": 2449,
-    "type": "faible",
-    "titre": "La pause pub qui pique",
-    "commentaire": "Et voilà le gros point noir. La minute pub en plein milieu, ça stoppe net l'ambiance. Même si c'est bien fait, le public décroche forcément."
-   },
-   {
-    "debut": 3021,
-    "fin": 3122,
+    "debut": 2220,
+    "fin": 2280,
     "type": "fort",
-    "titre": "Devine le pays",
-    "commentaire": "Ici, le rythme revient fort. Les indices s'enchaînent, tout le monde cherche et les vannes fusent dans tous les sens. C'est du bon divertissement."
+    "titre": "La pire blague du monde",
+    "commentaire": "Le jury essaie de deviner quel candidat a lâché la blague nulle de la soirée. Quand le numéro 2 balance sa chute 'Qu'est-ce qui est jaune et qui attend ? Jonathan !', tout le plateau est en tailleur.",
+    "ce_qu_on_voit": "Trois candidats numérotés se tiennent sur une scène devant un jury. Le jury, composé de trois hommes, tente de deviner quel candidat a fait une blague ratée plus tôt dans l'émission. Après quelques taquineries et des votes unanimes sur le candidat numéro 2, ce dernier révèle sa blague absurde ('Qu'est-ce qui est jaune et qui attend ? Jonathan !'), provoquant l'hilarité générale du jury.",
+    "note": 8.0
+   },
+   {
+    "debut": 2795,
+    "fin": 2847,
+    "type": "fort",
+    "titre": "La devinette math-pop culture",
+    "commentaire": "Une énigme bien tordue est posée aux candidats, et ça part direct en grand n'importe quoi. Quand l'un d'eux trouve enfin la bonne réponse, il célèbre ça comme s'il avait gagné la Coupe du Monde.",
+    "ce_qu_on_voit": "Un présentateur pose une devinette mathématique et pop-culture complexe à trois candidats, provoquant confusion, rires et finalement une bonne réponse de l'un des candidats qui célèbre sa victoire.",
+    "note": 8.0
+   },
+   {
+    "debut": 3016,
+    "fin": 3115,
+    "type": "fort",
+    "titre": "L'émotion avec le donateur",
+    "commentaire": "C'est clairement le moment le plus fort de la vidéo : un invité tombe le masque et révèle qu'il est le tout premier donateur d'Inoxtag. L'émotion est palpable et le gros câlin qui suit fait trop du bien.",
+    "ce_qu_on_voit": "Un invité enlève ses lunettes et son masque pour révéler l'identité d'un donateur de la première heure d'Inoxtag, provoquant une immense surprise et un câlin chaleureux.",
+    "note": 9.0
+   },
+   {
+    "debut": 3535,
+    "fin": 3600,
+    "type": "fort",
+    "titre": "Le costume jaune légendaire",
+    "commentaire": "Un invité sapé en jaune vif nous refait l'histoire de sa photo de famille avec une gestuelle incroyable. Il a une énergie de ouf, le public et le jury sont pliés en deux du début à la fin.",
+    "ce_qu_on_voit": "Un invité en costume jaune raconte avec humour l'histoire de la photo de famille qu'il a prise dans cette tenue, mimant sa gestuelle, ce qui fait beaucoup rire les jurés et le public.",
+    "note": 8.0
    }
   ],
-  "conclusion": "Voilà, vous l'avez vu, malgré quelques petits temps morts de discussion, Mister V signe un format solide bourré d'énergie et de ref' bien senties. N'oubliez pas de lâcher un pouce bleu si ça vous a plu, et dites-moi en commentaire quel est votre mème pref. Allez, ciao !"
+  "conclusion": "Voilà pourquoi cette vidéo cartonne autant, c'est le mix parfait entre nostalgie, invités de folie et moments ultra-spontanés. Dites-moi en commentaire quel est votre mème préféré dans le lot, et abonnez-vous à VyouPulse pour ne rien rater des prochaines analyses !"
  },
  "modele_ia": "gemini-flash-lite-latest"
 }
