@@ -598,8 +598,8 @@ def gabarit(titre, corps, racine, actif, date_maj):
 <main>
 {corps}
 </main>
-<footer>Données : API YouTube Data, relevées une fois par jour. Les vidéos viennent des listes "populaires" de YouTube
-dans chaque pays, filtrées par langue. Les vues sont des vues mondiales. "×N" compare les vues de la vidéo
+<footer><a href="{racine}chaines-suivies.html"><b>Chaînes suivies</b></a> · Données : API YouTube Data, relevées une fois par jour. Les vidéos viennent des listes "populaires" de YouTube
+dans chaque pays et de la liste des chaînes suivies, filtrées par langue. Les vues sont des vues mondiales. "×N" compare les vues de la vidéo
 à la moyenne de sa chaîne (vues totales divisées par le nombre de vidéos) : c'est une estimation.</footer>
 {SCRIPT}
 </body>
@@ -1170,6 +1170,41 @@ def pages_periodes(dn):
         ecrire(f"{dossier}/index.html", contenu)
 
 
+def page_chaines_suivies(d):
+    """La page de contrôle des chaînes incontournables : on y voit si chaque chaîne a bien été
+    retrouvée, si elle publie encore, et quand elle a sorti sa dernière vidéo."""
+    chaines = lire_csv(os.path.join(DOSSIER, "data", "chaines_suivies.csv"))
+    if not chaines:
+        return
+    def ordre(c):
+        st = c.get("statut", "")
+        return (0 if st == "active" else 1 if st.startswith("inactive") else 2, c.get("nom", ""))
+    lignes = []
+    for c in sorted(chaines, key=ordre):
+        st = c.get("statut") or "en attente"
+        classe = "fini" if st == "active" else "encours"
+        trouvee = (f'<a href="https://www.youtube.com/channel/{html.escape(c["chaine_id"])}" target="_blank" rel="noopener">{html.escape(c.get("titre_youtube") or c["chaine_id"])}</a>'
+                   if c.get("chaine_id") else '<span class="doux">pas encore retrouvée</span>')
+        try:
+            abonnes = court(int(c.get("abonnes") or ""))
+        except ValueError:
+            abonnes = "-"
+        lignes.append(f'<tr><td>{html.escape(c.get("nom", ""))}</td><td>{trouvee}</td><td class="n">{abonnes}</td>'
+                      f'<td class="n">{date_fr(c.get("derniere_video", ""))}</td><td><span class="statut {classe}">{html.escape(st)}</span></td></tr>')
+    actives = sum(1 for c in chaines if c.get("statut") == "active")
+    corps = f"""<h1>Chaînes suivies</h1>
+<p class="doux">{len(chaines)} chaînes incontournables, dont {actives} actives. Le programme regarde chaque jour leurs dernières vidéos :
+une chaîne qui publie rarement est repérée dès le lendemain de sa sortie. Les autres vidéos viennent des listes "populaires" de YouTube.</p>
+<details class="aide"><summary>Comment ajouter ou retirer une chaîne ?</summary>
+<p>Sur GitHub, ouvre le fichier <b>data/chaines_suivies.csv</b> et ajoute une ligne avec le nom de la chaîne et le pays (par exemple <code>Squeezie,FR</code>).
+Le programme la retrouve tout seul le lendemain. Si la chaîne trouvée n'est pas la bonne, colle son identifiant (il commence par UC) dans la colonne chaine_id.</p>
+<p>Une chaîne "inactive" (aucune vidéo depuis plus de 90 jours) ne fausse pas le classement : elle n'apporte simplement aucune vidéo. On peut la garder pour ne pas rater son retour.</p>
+</details>
+<div class="tableau-defile"><table class="stat-table"><thead><tr><th>Nom demandé</th><th>Chaîne trouvée sur YouTube</th><th class="n">Abonnés</th><th class="n">Dernière vidéo</th><th>Statut</th></tr></thead>
+<tbody>{"".join(lignes)}</tbody></table></div>"""
+    ecrire("chaines-suivies.html", gabarit("Baromètre YouTube - Chaînes suivies", corps, "", "chaines", d))
+
+
 def page_accelerations(dn, d):
     corps = [f"<h1>Accélérations</h1><p class=\"doux\">Les vidéos qui font au moins {SEUIL_ACCELERATION} fois la moyenne de vues de leur chaîne, le {date_fr(d)}. C'est souvent là qu'un petit créateur perce.</p>"]
     for code, _, nom in PAYS:
@@ -1222,6 +1257,7 @@ def main():
     page_accelerations(dn, d)
     page_tableau_de_bord(dn, d)
     pages_periodes(dn)
+    page_chaines_suivies(d)
     pages_archives(dn)
     print(f"Site fabriqué pour le {d} : {len(PAYS)} pays, {len(dn.dates)} jour(s) d'archives")
 

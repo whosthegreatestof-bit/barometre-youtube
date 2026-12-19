@@ -80,6 +80,16 @@ FICHIER_CHAINES = os.path.join(DOSSIER, "chaines.csv")
 COLONNES_CHAINES = ["chaine_id", "vues_totales", "nb_videos", "abonnes", "maj_le"]
 
 ADRESSE_API = "https://www.googleapis.com/youtube/v3/videos"
+ADRESSE_RECHERCHE = "https://www.googleapis.com/youtube/v3/search"
+ADRESSE_PLAYLIST = "https://www.googleapis.com/youtube/v3/playlistItems"
+
+# Les chaînes incontournables : un fichier simple, modifiable directement sur GitHub.
+# Il suffit d'ajouter une ligne avec le nom de la chaîne et le pays ; le programme la retrouve tout seul.
+FICHIER_CHAINES_SUIVIES = os.path.join(DOSSIER, "chaines_suivies.csv")
+COLONNES_CHAINES_SUIVIES = ["nom", "pays", "chaine_id", "titre_youtube", "playlist_videos", "abonnes",
+                            "derniere_video", "statut", "verifiee_le"]
+RECHERCHES_MAX_PAR_JOUR = 50   # une recherche coûte 100 points : on en limite le nombre
+JOURS_INACTIVE = 90            # sans vidéo depuis 90 jours, la chaîne est signalée "inactive"
 
 
 class ErreurYouTube(Exception):
@@ -273,6 +283,94 @@ def completer_langues(suivi, langues_connues, categories_connues, cle):
         l["francophone"], l["raison"] = classer(langue, pays_chaine, l["titre"])
 
 
+def suivre_chaines(cle, aujourdhui):
+    """Les chaînes incontournables : on les retrouve sur YouTube (une seule fois), puis on regarde
+    chaque jour leurs dernières vidéos. Peu importe qu'une chaîne publie souvent ou rarement :
+    sa nouvelle vidéo est repérée dès le lendemain de sa sortie.
+    Renvoie les paires (pays, vidéo) des vidéos sorties depuis moins de 30 jours."""
+    chaines = lire_csv(FICHIER_CHAINES_SUIVIES)
+    if not chaines:
+        return []
+    # 1. retrouver les chaînes qui n'ont pas encore d'identifiant (recherche par nom)
+    recherches = 0
+    for c in chaines:
+        if c.get("chaine_id") or recherches >= RECHERCHES_MAX_PAR_JOUR:
+            continue
+        recherches += 1
+        try:
+            reponse = demander_a_youtube({"part": "snippet", "type": "channel", "q": c["nom"], "maxResults": 1,
+                                          "regionCode": c.get("pays") or "FR", "relevanceLanguage": "fr",
+                                          "fields": "items(snippet(channelId,channelTitle))"}, cle, ADRESSE_RECHERCHE)
+        except ErreurYouTube as erreur:
+            print(f"  Recherche impossible pour {c['nom']} : {erreur}")
+            continue
+        items = reponse.get("items", [])
+        if items:
+            c["chaine_id"] = items[0]["snippet"]["channelId"]
+            c["titre_youtube"] = items[0]["snippet"]["channelTitle"]
+        else:
+            c["statut"] = "introuvable"
+    # 2. récupérer la liste des vidéos et les chiffres de chaque chaîne (1 point pour 50 chaînes)
+    ids = [c["chaine_id"] for c in chaines if c.get("chaine_id")]
+    infos = {}
+    for debut in range(0, len(ids), 50):
+        reponse = demander_a_youtube({"part": "snippet,contentDetails,statistics", "id": ",".join(ids[debut:debut + 50]),
+                                      "fields": "items(id,snippet/title,contentDetails/relatedPlaylists/uploads,statistics/subscriberCount)"},
+                                     cle, ADRESSE_CHAINES)
+        for item in reponse.get("items", []):
+            infos[item["id"]] = item
+    # 3. les dernières vidéos de chaque chaîne (1 point par chaîne)
+    limite = (aujourdhui - timedelta(days=JOURS_DE_SUIVI)).isoformat()
+    nouvelles_ids = {}
+    for c in chaines:
+        item = infos.get(c.get("chaine_id", ""))
+        if not item:
+            if c.get("chaine_id"):
+                c["statut"] = "introuvable"
+            continue
+        c["titre_youtube"] = item.get("snippet", {}).get("title", c.get("titre_youtube", ""))
+        c["playlist_videos"] = item.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads", "")
+        c["abonnes"] = item.get("statistics", {}).get("subscriberCount", "")
+        c["verifiee_le"] = aujourdhui.isoformat()
+        if not c["playlist_videos"]:
+            continue
+        try:
+            reponse = demander_a_youtube({"part": "contentDetails", "playlistId": c["playlist_videos"], "maxResults": 10,
+                                          "fields": "items(contentDetails(videoId,videoPublishedAt))"}, cle, ADRESSE_PLAYLIST)
+        except ErreurYouTube:
+            c["statut"] = "liste de vidéos inaccessible"
+            continue
+        dates = []
+        for v in reponse.get("items", []):
+            cd = v.get("contentDetails", {})
+            publiee = cd.get("videoPublishedAt", "")[:10]
+            if publiee:
+                dates.append(publiee)
+            if publiee and publiee > limite:
+                nouvelles_ids[cd["videoId"]] = c.get("pays") or "FR"
+        if dates:
+            c["derniere_video"] = max(dates)
+            jours = (aujourdhui - date.fromisoformat(c["derniere_video"])).days
+            c["statut"] = "active" if jours <= JOURS_INACTIVE else f"inactive depuis {jours} jours"
+        else:
+            c["statut"] = "aucune vidéo"
+    ecrire_csv(FICHIER_CHAINES_SUIVIES, COLONNES_CHAINES_SUIVIES, chaines)
+    # 4. les informations complètes des vidéos récentes (1 point pour 50 vidéos)
+    resultat = []
+    liste_ids = list(nouvelles_ids)
+    for debut in range(0, len(liste_ids), 50):
+        reponse = demander_a_youtube({
+            "part": "snippet,statistics,contentDetails,status,liveStreamingDetails",
+            "id": ",".join(liste_ids[debut:debut + 50]),
+            "fields": "items(id,snippet(title,channelTitle,channelId,publishedAt,defaultLanguage,defaultAudioLanguage,categoryId,liveBroadcastContent),statistics/viewCount,contentDetails/duration,status/madeForKids,liveStreamingDetails/actualStartTime)",
+        }, cle)
+        for item in reponse.get("items", []):
+            resultat.append((nouvelles_ids[item["id"]], item))
+    actives = sum(1 for c in chaines if c.get("statut") == "active")
+    print(f"Chaînes suivies : {len(chaines)} ({actives} actives), {len(resultat)} vidéos récentes")
+    return resultat
+
+
 def completer_formats(suivi, formats_connus, cle):
     """Remplit durée, direct et enfants pour les vidéos du carnet qui n'en ont pas."""
     for l in suivi:
@@ -359,6 +457,12 @@ def travail():
                 continue
             print(f"  {pays} - {nom_cat} : {len(liste)}")
             noter(pays, "cat" + code_cat, liste)
+    # Les chaînes incontournables, quelle que soit leur fréquence de publication
+    par_pays = {}
+    for pays, video in suivre_chaines(cle, aujourdhui):
+        par_pays.setdefault(pays, []).append(video)
+    for pays, videos in par_pays.items():
+        noter(pays, "chaine", videos)
     chemin = fichier_classements(aujourdhui_texte)
     anciens = [l for l in lire_csv(chemin) if l["date"] != aujourdhui_texte]
     ecrire_csv(chemin, COLONNES_CLASSEMENTS, anciens + classements_du_jour)
