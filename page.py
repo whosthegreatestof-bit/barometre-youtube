@@ -761,6 +761,9 @@ a.kpi-lien:hover{border-color:var(--accent);text-decoration:none;transform:trans
 .ph-libelle{color:#c9cbe4;font-size:14px;margin-top:8px}.ph-detail{color:#a5a8c8;font-size:12px;margin-top:4px}
 @media (max-width:760px){.page-hero{grid-template-columns:1fr;padding:22px 18px}.page-hero h1{font-size:25px}.ph-droite{text-align:left}.ph-chiffre{font-size:38px}}
 .onglets-page{margin:18px 0 4px}
+.kpis-3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.kpis-3{grid-template-columns:1fr}}
+.rs-ligne{grid-template-columns:28px minmax(0,1fr) 90px}
+.kpi .statut{font-size:14px}
 .duo .anneau-zone{grid-template-columns:1fr;gap:16px}.duo .anneau{max-width:200px;margin:0 auto}
 .duo .leg-lien{grid-template-columns:14px minmax(0,1fr) 46px 100px 14px}.duo .leg-nb{display:none}
 .jour-carte{margin:0;display:flex;flex-direction:column;gap:4px}.jour-titre{font-weight:800;font-size:17px}
@@ -800,7 +803,8 @@ VERSION_STYLE = hashlib.md5(STYLE.encode("utf-8")).hexdigest()[:8]
 def gabarit(titre, corps, racine, actif, date_maj):
     menu = [("index.html", "Aujourd'hui", "accueil"), ("tableau-de-bord.html", "Tableau de bord", "tdb"),
             ("semaine/index.html", "Semaine", "semaine"), ("mois/index.html", "Mois", "mois"), ("pays/FR.html", "Pays", "pays"),
-            ("accelerations.html", "Accélérations", "accelerations"), ("archives/index.html", "Archives", "archives")]
+            ("accelerations.html", "Accélérations", "accelerations"), ("reseaux.html", "TikTok & Instagram", "reseaux"),
+            ("archives/index.html", "Archives", "archives")]
     liens = "".join(f'<a href="{racine}{h}" class="{"actif" if c == actif else ""}">{t}</a>' for h, t, c in menu)
     return f"""<!doctype html>
 <html lang="fr">
@@ -1912,6 +1916,110 @@ def pages_periodes(dn):
         ecrire(f"{dossier}/index.html", contenu)
 
 
+def page_reseaux(d):
+    """La page TikTok et Instagram : l'état de chaque plateforme, les comptes suivis
+    et, dès que les clés sont là, le classement des vidéos qui gagnent le plus de vues."""
+    etats = {e["plateforme"]: e for e in lire_csv(os.path.join(DOSSIER, "data", "reseaux_etat.csv"))}
+    comptes = lire_csv(os.path.join(DOSSIER, "data", "comptes_reseaux.csv"))
+    releves = []
+    for chemin in sorted(glob.glob(os.path.join(DOSSIER, "data", "reseaux", "*.csv"))):
+        releves.extend(lire_csv(chemin))
+    # vues de chaque vidéo, jour par jour
+    histoire = {}
+    infos = {}
+    for r in releves:
+        cle = (r["plateforme"], r["video_id"])
+        try:
+            histoire.setdefault(cle, {})[r["date"]] = int(r["vues"])
+        except (ValueError, KeyError):
+            continue
+        infos[cle] = r
+    panneaux = []
+    total_comptes = 0
+    for numero, plateforme in enumerate(["TikTok", "Instagram"]):
+        e = etats.get(plateforme, {})
+        etat = e.get("etat") or "en attente d'accès"
+        liste_comptes = [c for c in comptes if c.get("plateforme", "").strip().lower() == plateforme.lower()]
+        total_comptes += len(liste_comptes)
+        lignes = []
+        for (pf, vid), jours in histoire.items():
+            if pf != plateforme or not jours:
+                continue
+            dernier_jour = max(jours)
+            vues = jours[dernier_jour]
+            avant = [j for j in jours if j < dernier_jour]
+            veille = max(avant) if avant else None
+            gain_24 = vues - jours[veille] if veille else None
+            limite = (date.fromisoformat(dernier_jour) - timedelta(days=7)).isoformat()
+            anciens = [j for j in jours if limite <= j < dernier_jour]
+            info = infos[(pf, vid)]
+            if anciens:
+                gain_7, estime = vues - jours[min(anciens)], False
+            elif info.get("publiee_le", "") >= limite:
+                gain_7, estime = vues, True
+            else:
+                gain_7, estime = None, False
+            lignes.append({"info": info, "vues": vues, "gain_24": gain_24, "gain_7": gain_7, "estime": estime})
+        lignes.sort(key=lambda l: (l["gain_7"] is not None, l["gain_7"] or 0, l["vues"]), reverse=True)
+        maxi = max((l["gain_7"] or 0 for l in lignes[:20]), default=0) or 1
+        rangs = []
+        for i, l in enumerate(lignes[:20], start=1):
+            info = l["info"]
+            valeur = ("≈" if l["estime"] else "") + (signe(l["gain_7"]) if l["gain_7"] is not None else court(l["vues"]))
+            sous = (signe(l["gain_24"]) + " en 24 h · " if l["gain_24"] is not None else "") + court(l["vues"]) + " au total"
+            texte = html.escape(info.get("texte") or "(sans texte)")
+            rangs.append(f"""<li class="rt-ligne rs-ligne"><span class="rt-rang">{i}</span>
+<span class="rt-texte"><a class="rt-titre" href="{html.escape(info.get("lien", ""))}" target="_blank" rel="noopener">{texte}</a>
+<span class="rt-meta">@{html.escape(info.get("identifiant", ""))} · publiée le {date_fr(info.get("publiee_le", ""))} · {sous}</span>
+<span class="rt-barre"><span style="width:{max(2, int(100 * max(0, l["gain_7"] or 0) / maxi))}%"></span></span></span>
+<span class="rt-valeur">{valeur}<small class="rt-sous">en 7 jours</small></span></li>""")
+        if rangs:
+            classement = f'<ol class="rt-liste">{"".join(rangs)}</ol>'
+        elif etat == "en attente d'accès":
+            classement = (f'<p class="vide-bloc">En attente des clés {plateforme}. Le programme est prêt : dès que les clés seront dans le coffre-fort de GitHub, '
+                          "le premier relevé remplira ce classement le lendemain matin. Les vues gagnées apparaissent à partir du 2e relevé.</p>")
+        elif etat == "erreur":
+            classement = f'<p class="vide-bloc">Le dernier relevé {plateforme} a échoué : {html.escape(e.get("detail", ""))}</p>'
+        else:
+            classement = f'<p class="vide-bloc">Pas encore de vidéos {plateforme} relevées.</p>'
+        lignes_comptes = "".join(
+            f'<tr><td>{html.escape(c.get("nom", ""))}</td><td>@{html.escape(c.get("identifiant", "").lstrip("@"))}</td><td>{html.escape(c.get("pays", ""))}</td>'
+            f'<td>{html.escape(c.get("rubrique", ""))}</td><td class="n">{court(int(c["abonnes"])) if (c.get("abonnes") or "").isdigit() else "-"}</td>'
+            f'<td>{html.escape(c.get("statut") or "en attente d\u2019accès")}</td></tr>' for c in liste_comptes)
+        tableau_comptes = ('<div class="tableau-defile"><table class="stat-table"><thead><tr><th>Nom</th><th>Compte</th><th>Pays</th><th>Rubrique</th>'
+                           f'<th class="n">Abonnés</th><th>Statut</th></tr></thead><tbody>{lignes_comptes}</tbody></table></div>') if liste_comptes else \
+            f'<p class="vide-bloc">Aucun compte {plateforme} dans la liste pour l\u2019instant.</p>'
+        classe_etat = "fini" if etat == "actif" else "encours"
+        panneaux.append(f"""<section data-panneau="{plateforme}"{"" if numero == 0 else " hidden"}>
+<section class="kpis kpis-3">
+{kpi(f'<span class="statut {classe_etat}">{html.escape(etat)}</span>', "État du relevé", f'<span class="kpi-delta neutre">{html.escape(e.get("detail") or "les clés ne sont pas encore dans le coffre-fort de GitHub")}</span>')}
+{kpi(str(len(liste_comptes)), "Comptes suivis", '<span class="kpi-delta neutre">liste : data/comptes_reseaux.csv</span>')}
+{kpi(str(len(lignes)) if lignes else "-", "Vidéos relevées", f'<span class="kpi-delta neutre">{"dernier relevé le " + date_fr(e["maj_le"]) if e.get("maj_le") else "aucun relevé"}</span>')}
+</section>
+<section class="rapport-carte"><div class="rc-entete"><div><h3>Les vidéos {plateforme} qui gagnent le plus de vues</h3><p>Vues gagnées sur 7 jours, puis en 24 h</p></div></div>{classement}</section>
+<section class="rapport-carte"><div class="rc-entete"><div><h3>Les comptes {plateforme} suivis</h3><p>La liste se remplit dans le fichier data/comptes_reseaux.csv</p></div></div>{tableau_comptes}</section>
+</section>""")
+    onglets = '<div class="puces onglets-page" data-onglets>' + "".join(
+        f'<button type="button" class="puce{" actif" if n == 0 else ""}" data-onglet="{p}">{p}</button>' for n, p in enumerate(["TikTok", "Instagram"])) + "</div>"
+    corps = bandeau("TikTok & Instagram", "Les tendances au-delà de YouTube",
+                    "Le relevé TikTok et Instagram est prêt et attend ses clés. Dès qu'elles seront dans le coffre-fort de GitHub, "
+                    "les vidéos des comptes suivis seront relevées chaque matin et classées par vues gagnées, comme pour YouTube.",
+                    chiffre_bandeau(str(total_comptes), "comptes suivis", "TikTok et Instagram"))
+    corps += f"""
+{onglets}
+{"".join(panneaux)}
+<details class="aide"><summary>Comment ajouter des comptes et les clés ?</summary>
+<p><b>Les comptes</b> : sur GitHub, ouvre le fichier <b>data/comptes_reseaux.csv</b> et ajoute une ligne par compte :
+<code>plateforme,nom,identifiant,pays,rubrique</code>, par exemple <code>Instagram,Squeezie,squeezie,FR,Humour et divertissement</code>.
+Les colonnes statut, abonnes et verifie_le se remplissent toutes seules.</p>
+<p><b>Les clés</b> : dans GitHub, Settings, puis Secrets and variables, puis Actions. Instagram : <code>INSTAGRAM_TOKEN</code> et <code>INSTAGRAM_USER_ID</code>.
+TikTok : <code>TIKTOK_CLIENT_KEY</code> et <code>TIKTOK_CLIENT_SECRET</code>.</p>
+<p><b>Limites connues</b> : Instagram ne donne les chiffres que des comptes professionnels (Créateur ou Entreprise), et ses vues comptent aussi la publicité.
+TikTok prévient que ses chiffres peuvent avoir plusieurs jours de retard.</p>
+</details>"""
+    ecrire("reseaux.html", gabarit("VyouPulse - TikTok & Instagram", corps, "", "reseaux", d))
+
+
 def page_chaines_suivies(d):
     """La page de contrôle des chaînes incontournables : on y voit si chaque chaîne a bien été
     retrouvée, si elle publie encore, et quand elle a sorti sa dernière vidéo."""
@@ -2015,6 +2123,7 @@ def main():
     page_tableau_de_bord(dn, d)
     pages_periodes(dn)
     page_chaines_suivies(d)
+    page_reseaux(d)
     pages_archives(dn)
     print(f"Site fabriqué pour le {d} : {len(PAYS)} pays, {len(dn.dates)} jour(s) d'archives")
 
