@@ -11,6 +11,7 @@ GitHub Pages publie ensuite ce dossier sur internet.
 """
 
 import csv
+import json
 import glob
 import urllib.parse
 import html
@@ -761,6 +762,22 @@ a.kpi-lien:hover{border-color:var(--accent);text-decoration:none;transform:trans
 .ph-libelle{color:#c9cbe4;font-size:14px;margin-top:8px}.ph-detail{color:#a5a8c8;font-size:12px;margin-top:4px}
 @media (max-width:760px){.page-hero{grid-template-columns:1fr;padding:22px 18px}.page-hero h1{font-size:25px}.ph-droite{text-align:left}.ph-chiffre{font-size:38px}}
 .onglets-page{margin:18px 0 4px}
+.an-fiche{display:flex;flex-direction:column;gap:12px}
+.an-entete{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
+.an-entete img{width:200px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;background:var(--ligne)}
+.an-titre{display:block;font-weight:800;font-size:17px;line-height:1.3;margin:6px 0 4px}
+.an-chiffre{font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
+.an-badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.an-oui{background:color-mix(in srgb,var(--monte) 14%,transparent);color:var(--monte)}.an-non{background:color-mix(in srgb,var(--descend) 14%,transparent);color:var(--descend)}
+.an-resume{margin:0;font-size:15px}
+.an-fiche h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--doux)}
+.an-fiche p{margin:0}
+.an-explication{border-left:3px solid var(--texte);padding:4px 0 4px 12px}
+.an-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.an-bloc{background:var(--fond);border-radius:10px;padding:10px 12px;font-size:14px}
+.an-lecons ul{margin:4px 0 0;padding-left:20px}
+.an-script summary{cursor:pointer;font-weight:600}.an-script p{margin-top:8px;padding:12px;background:var(--fond);border-radius:10px;white-space:pre-line}
+@media (max-width:700px){.an-entete{grid-template-columns:1fr}.an-entete img{width:100%}.an-grille{grid-template-columns:1fr}}
 .kpis-3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.kpis-3{grid-template-columns:1fr}}
 .rs-ligne{grid-template-columns:28px minmax(0,1fr) 90px}
 .kpi .statut{font-size:14px}
@@ -803,7 +820,7 @@ VERSION_STYLE = hashlib.md5(STYLE.encode("utf-8")).hexdigest()[:8]
 def gabarit(titre, corps, racine, actif, date_maj):
     menu = [("index.html", "Aujourd'hui", "accueil"), ("tableau-de-bord.html", "Tableau de bord", "tdb"),
             ("semaine/index.html", "Semaine", "semaine"), ("mois/index.html", "Mois", "mois"), ("pays/FR.html", "Pays", "pays"),
-            ("accelerations.html", "Accélérations", "accelerations"), ("reseaux.html", "TikTok & Instagram", "reseaux"),
+            ("accelerations.html", "Accélérations", "accelerations"), ("reseaux.html", "TikTok & Instagram", "reseaux"), ("analyses.html", "Analyses", "analyses"),
             ("archives/index.html", "Archives", "archives")]
     liens = "".join(f'<a href="{racine}{h}" class="{"actif" if c == actif else ""}">{t}</a>' for h, t, c in menu)
     return f"""<!doctype html>
@@ -2020,6 +2037,81 @@ TikTok prévient que ses chiffres peuvent avoir plusieurs jours de retard.</p>
     ecrire("reseaux.html", gabarit("VyouPulse - TikTok & Instagram", corps, "", "reseaux", d))
 
 
+def fiche_analyse(f):
+    """Une fiche d'analyse Gemini, lisible et prête à servir de base pour une vidéo."""
+    marche = f.get("cas") == "marche"
+    lien = lien_video(f["video_id"])
+    badge = '<span class="an-badge an-oui">Ça marche</span>' if marche else '<span class="an-badge an-non">Ça marche moins bien</span>'
+    if marche:
+        chiffre = f'{signe(f["gain_semaine"])} vues en 7 jours' if f.get("gain_semaine") is not None else f'{court(f.get("vues") or 0)} vues'
+        chiffre += f' · n°{f["rang"]} en France' if f.get("rang") else ""
+    else:
+        chiffre = f'{court(f.get("vues") or 0)} vues · {str(round(f["mult"], 2)).replace(".", ",")} fois la moyenne de sa chaîne' if f.get("mult") is not None else ""
+    entete = f"""<div class="an-entete"><a href="{lien}" target="_blank" rel="noopener"><img src="{miniature(f["video_id"])}" alt="" loading="lazy" width="200" height="112"></a>
+<div>{badge}<a class="an-titre" href="{lien}" target="_blank" rel="noopener">{html.escape(f.get("titre", ""))}</a>
+<div class="doux petit">{html.escape(f.get("chaine", ""))} · {html.escape(f.get("rubrique", ""))} · {html.escape(f.get("format", ""))}</div>
+<div class="an-chiffre">{chiffre}</div></div></div>"""
+    if f.get("erreur"):
+        return f'<article class="rapport-carte an-fiche">{entete}<p class="vide-bloc">Analyse impossible : {html.escape(f["erreur"])}</p></article>'
+    def bloc(titre, cle):
+        return f'<div class="an-bloc"><h4>{titre}</h4><p>{html.escape(str(f.get(cle)))}</p></div>' if f.get(cle) else ""
+    lecons = f.get("a_retenir") or []
+    if isinstance(lecons, str):
+        lecons = [lecons]
+    lecons_html = "".join(f"<li>{html.escape(str(x))}</li>" for x in lecons)
+    incertitudes = f'<p class="doux petit">À vérifier : {html.escape(str(f["incertitudes"]))}</p>' if f.get("incertitudes") else ""
+    lecons_bloc = f'<div class="an-lecons"><h4>À retenir</h4><ul>{lecons_html}</ul></div>' if lecons_html else ""
+    script = f'<details class="an-script"><summary>Texte de 60 secondes pour une vidéo VyouPulse</summary><p>{html.escape(str(f["script_60s"]))}</p></details>' if f.get("script_60s") else ""
+    return f"""<article class="rapport-carte an-fiche">{entete}
+<p class="an-resume">{html.escape(str(f.get("resume") or ""))}</p>
+<div class="an-explication"><h4>{"Pourquoi ça marche" if marche else "Pourquoi ça marche moins bien"}</h4><p>{html.escape(str(f.get("explication") or "-"))}</p></div>
+<div class="an-grille">{bloc("Les 5 premières secondes", "accroche")}{bloc("Format et rythme", "format_rythme")}{bloc("Sujet et émotion", "sujet_emotion")}{bloc("Titre et promesse", "titre_promesse")}</div>
+{lecons_bloc}
+{script}
+{incertitudes}
+<p class="doux petit">Analyse générée par l'IA Gemini ({html.escape(f.get("modele", ""))}) le {date_fr(f.get("date", ""))}. À relire avant publication : une IA peut se tromper.</p>
+</article>"""
+
+
+def page_analyses(d):
+    dossier = os.path.join(DOSSIER, "data", "analyses")
+    etat = {}
+    if os.path.exists(os.path.join(dossier, "etat.json")):
+        with open(os.path.join(dossier, "etat.json"), encoding="utf-8") as f:
+            etat = json.load(f)
+    jours = sorted(glob.glob(os.path.join(dossier, "????-??-??.json")), reverse=True)
+    sections = []
+    for n, chemin in enumerate(jours[:7]):
+        with open(chemin, encoding="utf-8") as f:
+            contenu = json.load(f)
+        fiches = contenu.get("fiches", [])
+        marchent = [x for x in fiches if x.get("cas") == "marche"]
+        marchent_pas = [x for x in fiches if x.get("cas") != "marche"]
+        corps_jour = ""
+        if marchent:
+            corps_jour += '<section class="bloc-titre"><h2>Les vidéos qui marchent</h2><p>Le podium France du jour, analysé</p></section>' + "".join(fiche_analyse(x) for x in marchent)
+        if marchent_pas:
+            corps_jour += ('<section class="bloc-titre"><h2>Les vidéos qui marchent moins bien</h2><p>Des vidéos qui font beaucoup moins de vues que la moyenne de leur chaîne, '
+                           'en ligne depuis au moins 3 jours</p></section>' + "".join(fiche_analyse(x) for x in marchent_pas))
+        if n == 0:
+            sections.append(corps_jour)
+        else:
+            sections.append(f'<details class="aide"><summary>Analyses du {date_fr(contenu.get("date", ""))}</summary>{corps_jour}</details>')
+    if not jours:
+        if not etat or etat.get("etat") == "en attente de la clé":
+            sections.append('<p class="vide-bloc">En attente de la clé Gemini. Le programme est prêt : dès que la clé GEMINI_API_KEY sera dans le coffre-fort de GitHub, '
+                            "les 3 vidéos qui marchent et les 3 qui marchent moins bien seront analysées chaque matin, et les fiches apparaîtront ici.</p>")
+        else:
+            sections.append(f'<p class="vide-bloc">Pas encore d’analyse : {html.escape(etat.get("detail", ""))}</p>')
+    classe = "fini" if etat.get("etat") == "actif" else "encours"
+    corps = bandeau("Analyses · " + date_fr(d), "Pourquoi ça marche, pourquoi ça ne marche pas",
+                    "Chaque matin, l'IA Gemini regarde les vidéos du podium France et des vidéos qui déçoivent, puis rédige une fiche : l'accroche, le rythme, "
+                    "le sujet, la promesse du titre, les leçons à retenir et un texte de 60 secondes pour une vidéo VyouPulse.",
+                    f'<span class="statut {classe}">{html.escape(etat.get("etat") or "en attente de la clé")}</span><div class="ph-detail">{html.escape(etat.get("detail") or "")}</div>')
+    corps += "".join(sections)
+    ecrire("analyses.html", gabarit("VyouPulse - Analyses", corps, "", "analyses", d))
+
+
 def page_chaines_suivies(d):
     """La page de contrôle des chaînes incontournables : on y voit si chaque chaîne a bien été
     retrouvée, si elle publie encore, et quand elle a sorti sa dernière vidéo."""
@@ -2124,6 +2216,7 @@ def main():
     pages_periodes(dn)
     page_chaines_suivies(d)
     page_reseaux(d)
+    page_analyses(d)
     pages_archives(dn)
     print(f"Site fabriqué pour le {d} : {len(PAYS)} pays, {len(dn.dates)} jour(s) d'archives")
 
