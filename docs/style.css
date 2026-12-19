@@ -295,6 +295,9 @@ a.kpi-lien:hover{border-color:var(--accent);text-decoration:none;transform:trans
 .ph-libelle{color:#c9cbe4;font-size:14px;margin-top:8px}.ph-detail{color:#a5a8c8;font-size:12px;margin-top:4px}
 @media (max-width:760px){.page-hero{grid-template-columns:1fr;padding:22px 18px}.page-hero h1{font-size:25px}.ph-droite{text-align:left}.ph-chiffre{font-size:38px}}
 .onglets-page{margin:18px 0 4px}
+.kpis-3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.kpis-3{grid-template-columns:1fr}}
+.rs-ligne{grid-template-columns:28px minmax(0,1fr) 90px}
+.kpi .statut{font-size:14px}
 .duo .anneau-zone{grid-template-columns:1fr;gap:16px}.duo .anneau{max-width:200px;margin:0 auto}
 .duo .leg-lien{grid-template-columns:14px minmax(0,1fr) 46px 100px 14px}.duo .leg-nb{display:none}
 .jour-carte{margin:0;display:flex;flex-direction:column;gap:4px}.jour-titre{font-weight:800;font-size:17px}

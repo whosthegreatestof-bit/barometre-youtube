@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>VyouPulse - TikTok &amp; Instagram</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@900&amp;text=VyouPulse&amp;display=swap">
+<link rel="stylesheet" href="style.css?v=ac7cad31">
+</head>
+<body>
+<header class="haut"><div class="dedans">
+<a class="logo" href="index.html" aria-label="VyouPulse, accueil">Vyou<span>Pulse</span></a>
+<nav class="menu"><a href="index.html" class="">Aujourd'hui</a><a href="tableau-de-bord.html" class="">Tableau de bord</a><a href="semaine/index.html" class="">Semaine</a><a href="mois/index.html" class="">Mois</a><a href="pays/FR.html" class="">Pays</a><a href="accelerations.html" class="">Accélérations</a><a href="reseaux.html" class="actif">TikTok & Instagram</a><a href="archives/index.html" class="">Archives</a></nav>
+<span class="doux petit">Mis à jour le 19/12/2026</span>
+</div></header>
+<main>
+<section class="page-hero">
+<div class="ph-texte"><p class="surtitre">TikTok & Instagram</p><h1>Les tendances au-delà de YouTube</h1><p class="hero-promesse">Le relevé TikTok et Instagram est prêt et attend ses clés. Dès qu'elles seront dans le coffre-fort de GitHub, les vidéos des comptes suivis seront relevées chaque matin et classées par vues gagnées, comme pour YouTube.</p></div>
+<div class="ph-droite"><div class="ph-chiffre">0</div><div class="ph-libelle">comptes suivis</div><div class=ph-detail>TikTok et Instagram</div></div>
+</section>
+<div class="puces onglets-page" data-onglets><button type="button" class="puce actif" data-onglet="TikTok">TikTok</button><button type="button" class="puce" data-onglet="Instagram">Instagram</button></div>
+<section data-panneau="TikTok">
+<section class="kpis kpis-3">
+<div class="kpi"><div class="kpi-libelle">État du relevé</div><div class="kpi-valeur"><span class="statut encours">en attente d&#x27;accès</span></div><span class="kpi-delta neutre">les clés ne sont pas encore dans le coffre-fort de GitHub</span></div>
+<div class="kpi"><div class="kpi-libelle">Comptes suivis</div><div class="kpi-valeur">0</div><span class="kpi-delta neutre">liste : data/comptes_reseaux.csv</span></div>
+<div class="kpi"><div class="kpi-libelle">Vidéos relevées</div><div class="kpi-valeur">-</div><span class="kpi-delta neutre">dernier relevé le 19/12/2026</span></div>
+</section>
+<section class="rapport-carte"><div class="rc-entete"><div><h3>Les vidéos TikTok qui gagnent le plus de vues</h3><p>Vues gagnées sur 7 jours, puis en 24 h</p></div></div><p class="vide-bloc">En attente des clés TikTok. Le programme est prêt : dès que les clés seront dans le coffre-fort de GitHub, le premier relevé remplira ce classement le lendemain matin. Les vues gagnées apparaissent à partir du 2e relevé.</p></section>
+<section class="rapport-carte"><div class="rc-entete"><div><h3>Les comptes TikTok suivis</h3><p>La liste se remplit dans le fichier data/comptes_reseaux.csv</p></div></div><p class="vide-bloc">Aucun compte TikTok dans la liste pour l’instant.</p></section>
+</section><section data-panneau="Instagram" hidden>
+<section class="kpis kpis-3">
+<div class="kpi"><div class="kpi-libelle">État du relevé</div><div class="kpi-valeur"><span class="statut encours">en attente d&#x27;accès</span></div><span class="kpi-delta neutre">les clés ne sont pas encore dans le coffre-fort de GitHub</span></div>
+<div class="kpi"><div class="kpi-libelle">Comptes suivis</div><div class="kpi-valeur">0</div><span class="kpi-delta neutre">liste : data/comptes_reseaux.csv</span></div>
+<div class="kpi"><div class="kpi-libelle">Vidéos relevées</div><div class="kpi-valeur">-</div><span class="kpi-delta neutre">dernier relevé le 19/12/2026</span></div>
+</section>
+<section class="rapport-carte"><div class="rc-entete"><div><h3>Les vidéos Instagram qui gagnent le plus de vues</h3><p>Vues gagnées sur 7 jours, puis en 24 h</p></div></div><p class="vide-bloc">En attente des clés Instagram. Le programme est prêt : dès que les clés seront dans le coffre-fort de GitHub, le premier relevé remplira ce classement le lendemain matin. Les vues gagnées apparaissent à partir du 2e relevé.</p></section>
+<section class="rapport-carte"><div class="rc-entete"><div><h3>Les comptes Instagram suivis</h3><p>La liste se remplit dans le fichier data/comptes_reseaux.csv</p></div></div><p class="vide-bloc">Aucun compte Instagram dans la liste pour l’instant.</p></section>
+</section>
+<details class="aide"><summary>Comment ajouter des comptes et les clés ?</summary>
+<p><b>Les comptes</b> : sur GitHub, ouvre le fichier <b>data/comptes_reseaux.csv</b> et ajoute une ligne par compte :
+<code>plateforme,nom,identifiant,pays,rubrique</code>, par exemple <code>Instagram,Squeezie,squeezie,FR,Humour et divertissement</code>.
+Les colonnes statut, abonnes et verifie_le se remplissent toutes seules.</p>
+<p><b>Les clés</b> : dans GitHub, Settings, puis Secrets and variables, puis Actions. Instagram : <code>INSTAGRAM_TOKEN</code> et <code>INSTAGRAM_USER_ID</code>.
+TikTok : <code>TIKTOK_CLIENT_KEY</code> et <code>TIKTOK_CLIENT_SECRET</code>.</p>
+<p><b>Limites connues</b> : Instagram ne donne les chiffres que des comptes professionnels (Créateur ou Entreprise), et ses vues comptent aussi la publicité.
+TikTok prévient que ses chiffres peuvent avoir plusieurs jours de retard.</p>
+</details>
+</main>
+<footer><a href="chaines-suivies.html"><b>Chaînes suivies</b></a> · Données : API YouTube Data, relevées une fois par jour. Les vidéos viennent des listes "populaires" de YouTube
+dans chaque pays et de la liste des chaînes suivies, filtrées par langue. Les vues sont des vues mondiales. "×N" compare les vues de la vidéo
+à la moyenne de sa chaîne (vues totales divisées par le nombre de vidéos) : c'est une estimation. Drapeaux : Twemoji (licence CC-BY 4.0).</footer>
+<script>
+function lireAdresse() { return new URLSearchParams(location.hash.slice(1)); }
+// les onglets par pays : un clic montre le bon panneau ; l'adresse peut en choisir un (#pays=US)
+document.querySelectorAll('[data-onglets]').forEach(function (zone) {
+  var boutons = zone.querySelectorAll('[data-onglet]');
+  function ouvrir(code) {
+    var b = zone.querySelector('[data-onglet="' + code + '"]');
+    if (!b) return;
+    boutons.forEach(function (x) { x.classList.toggle('actif', x === b); });
+    document.querySelectorAll('[data-panneau]').forEach(function (p) { p.hidden = p.dataset.panneau !== code; });
+  }
+  boutons.forEach(function (b) { b.addEventListener('click', function () { ouvrir(b.dataset.onglet); }); });
+  function depuisAdresse() { var code = lireAdresse().get('pays'); if (code) ouvrir(code); }
+  depuisAdresse();
+  window.addEventListener('hashchange', depuisAdresse);
+});
+// les classements filtrables
+var blocs = [];
+document.querySelectorAll('.liste[data-filtrable]').forEach(function (liste) {
+  var bloc = liste.closest('.bloc'), choix = {rubrique: '', format: ''}, tout = false;
+  var max = parseInt(liste.dataset.visibles || '0', 10);
+  var plus = bloc.querySelector('.plus'), plusRub = bloc.querySelector('.plus-rubriques');
+  function maj() {
+    var n = 0;
+    liste.querySelectorAll('.rangee:not(.entete)').forEach(function (r) {
+      var garde = (!choix.rubrique || r.dataset.rubrique === choix.rubrique) && (!choix.format || r.dataset.format === choix.format);
+      if (garde) n++;
+      r.hidden = !garde || (max && !tout && n > max);
+      if (garde) r.querySelector('.rang').textContent = n;
+    });
+    if (plus) plus.hidden = tout || !max || n <= max;
+    var rien = bloc.querySelector('.rien');
+    if (rien) rien.hidden = n > 0;
+  }
+  function montrerRubriques() {
+    bloc.querySelectorAll('.puce-extra').forEach(function (p) { p.hidden = false; });
+    if (plusRub) plusRub.hidden = true;
+  }
+  function choisir(type, valeur) {
+    var groupe = bloc.querySelector('.filtres[data-type="' + type + '"]');
+    if (!groupe) return false;
+    var cible = null;
+    groupe.querySelectorAll('.puce[data-filtre]').forEach(function (p) { if (p.dataset.filtre === valeur) cible = p; });
+    if (!cible) return false;
+    groupe.querySelectorAll('.puce[data-filtre]').forEach(function (q) { q.classList.toggle('actif', q === cible); });
+    if (cible.hidden) montrerRubriques();
+    choix[type] = valeur;
+    return true;
+  }
+  bloc.querySelectorAll('.filtres').forEach(function (groupe) {
+    groupe.querySelectorAll('.puce[data-filtre]').forEach(function (p) {
+      p.addEventListener('click', function () { choisir(groupe.dataset.type, p.dataset.filtre); maj(); });
+    });
+  });
+  if (plus) plus.addEventListener('click', function () { tout = true; maj(); });
+  if (plusRub) plusRub.addEventListener('click', montrerRubriques);
+  function depuisAdresse() {
+    var demande = lireAdresse(), change = false;
+    if (!demande.has('rubrique') && !demande.has('format')) { maj(); return false; }
+    // le filtre que l'adresse ne précise pas revient à "Toutes" / "Tous"
+    ['rubrique', 'format'].forEach(function (type) {
+      if (choisir(type, demande.has(type) ? demande.get(type) : '')) change = true;
+    });
+    maj();
+    return change;
+  }
+  blocs.push({bloc: bloc, depuisAdresse: depuisAdresse});
+});
+// filtre demandé dans l'adresse (par exemple pays/FR.html#rubrique=Sport) : on filtre et on descend jusqu'au classement
+function appliquerAdresse() {
+  var premier = null;
+  blocs.forEach(function (b) {
+    if (b.depuisAdresse() && !premier && !b.bloc.closest('[hidden]')) premier = b.bloc;
+  });
+  if (premier) {
+    var carte = premier.closest('.rapport-carte') || premier;
+    setTimeout(function () { carte.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 50);
+  }
+}
+appliquerAdresse();
+window.addEventListener('hashchange', appliquerAdresse);
+// un lien de filtre recliqué alors que l'adresse n'a pas changé : on refiltre quand même
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a[href^="#"]');
+  if (a && a.getAttribute('href').indexOf('=') > 0 && a.getAttribute('href') === location.hash) { e.preventDefault(); appliquerAdresse(); }
+});
+</script>
+</body>
+</html>
