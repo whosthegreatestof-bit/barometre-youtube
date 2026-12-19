@@ -2,13 +2,16 @@
 Baromètre YouTube - relevé quotidien
 
 Ce programme fait 4 choses, une fois par jour :
-1. Il récupère les 200 vidéos populaires du moment dans 5 pays (4 pages de 50 par pays) :
-   France, États-Unis, Royaume-Uni, Brésil, Inde
+1. Il récupère les vidéos populaires du moment dans 5 pays (France, États-Unis,
+   Royaume-Uni, Brésil, Inde) : la liste générale (200 vidéos) et une liste par
+   catégorie YouTube (sport, conseils et style, science, actualités... 50 vidéos chacune).
+   Pour chaque vidéo, il note aussi sa durée (pour repérer les Shorts), si c'est un direct,
+   et si elle est déclarée "conçue pour les enfants"
 2. Il note chaque nouvelle vidéo dans le carnet de suivi (data/suivi.csv),
    et il décide si elle est francophone (langue déclarée, sinon pays de la chaîne,
    sinon petits mots français dans le titre)
 3. Il relève le nombre de vues de toutes les vidéos suivies depuis moins de 30 jours
-4. Il range les chiffres du jour dans data/vues.csv, avec la date
+4. Il range les chiffres du jour dans data/vues/AAAA-MM.csv (un fichier par mois)
 
 La clé YouTube n'est jamais écrite ici : elle est lue dans le coffre-fort de GitHub
 (le secret YOUTUBE_API_KEY), et elle n'est jamais affichée.
@@ -17,6 +20,7 @@ La clé YouTube n'est jamais écrite ici : elle est lue dans le coffre-fort de G
 import csv
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -25,15 +29,28 @@ from datetime import date, timedelta
 
 # les pays dont on relève la liste des vidéos populaires
 PAYS = ["FR", "US", "GB", "BR", "IN"]
-NB_PAGES_MAX = 4            # 4 pages de 50 = 200 vidéos
+NB_PAGES_MAX = 4            # 4 pages de 50 = 200 vidéos pour la liste générale
+
+# Les catégories YouTube dont on relève aussi la liste "populaires" (50 vidéos chacune).
+# Certaines n'existent pas dans tous les pays : le programme passe alors simplement à la suivante.
+CATEGORIES = {
+    "17": "Sport", "26": "Conseils et style", "28": "Science et technologie", "27": "Éducation",
+    "25": "Actualités et politique", "2": "Auto et véhicules", "22": "Vlogs et personnalités",
+    "23": "Humour", "24": "Divertissement", "15": "Animaux", "19": "Voyages et événements",
+    "10": "Musique", "1": "Film et animation", "20": "Jeux vidéo",
+}
 JOURS_DE_SUIVI = 30         # on arrête de suivre une vidéo 30 jours après l'avoir repérée
 
 DOSSIER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 FICHIER_SUIVI = os.path.join(DOSSIER, "suivi.csv")
-FICHIER_VUES = os.path.join(DOSSIER, "vues.csv")
+FICHIER_VUES_ANCIEN = os.path.join(DOSSIER, "vues.csv")
+
+
+def fichier_vues(jour):
+    return os.path.join(DOSSIER, "vues", jour[:7] + ".csv")
 
 COLONNES_SUIVI = ["video_id", "titre", "chaine", "chaine_id", "publiee_le", "reperee_le",
-                  "langue", "pays_chaine", "francophone", "raison", "pays_listes", "categorie_yt"]
+                  "langue", "pays_chaine", "francophone", "raison", "pays_listes", "categorie_yt", "duree_s", "direct", "enfants"]
 
 # Pays où le français est une langue officielle ou très parlée
 PAYS_FRANCOPHONES = {
@@ -53,17 +70,25 @@ MOTS_FRANCAIS = {
 
 ADRESSE_CHAINES = "https://www.googleapis.com/youtube/v3/channels"
 COLONNES_VUES = ["date", "video_id", "vues"]
-FICHIER_CLASSEMENTS = os.path.join(DOSSIER, "classements.csv")
-COLONNES_CLASSEMENTS = ["date", "pays", "rang", "video_id"]
+FICHIER_CLASSEMENTS_ANCIEN = os.path.join(DOSSIER, "classements.csv")
+COLONNES_CLASSEMENTS = ["date", "pays", "liste", "rang", "video_id"]
+
+
+def fichier_classements(jour):
+    return os.path.join(DOSSIER, "classements", jour[:7] + ".csv")
 FICHIER_CHAINES = os.path.join(DOSSIER, "chaines.csv")
 COLONNES_CHAINES = ["chaine_id", "vues_totales", "nb_videos", "abonnes", "maj_le"]
 
 ADRESSE_API = "https://www.googleapis.com/youtube/v3/videos"
 
 
+class ErreurYouTube(Exception):
+    pass
+
+
 def demander_a_youtube(parametres, cle, guichet=ADRESSE_API):
     """Pose une question au guichet de YouTube et renvoie la réponse.
-    En cas d'erreur, on affiche le message de YouTube, mais jamais l'adresse,
+    En cas d'erreur, on garde le message de YouTube, mais jamais l'adresse,
     parce que l'adresse contient la clé."""
     parametres = dict(parametres, key=cle)
     adresse = guichet + "?" + urllib.parse.urlencode(parametres)
@@ -72,9 +97,30 @@ def demander_a_youtube(parametres, cle, guichet=ADRESSE_API):
             return json.load(reponse)
     except urllib.error.HTTPError as erreur:
         texte = erreur.read().decode("utf-8", "replace")
-        sys.exit(f"YouTube a répondu par une erreur {erreur.code} : {texte}")
+        raise ErreurYouTube(f"YouTube a répondu par une erreur {erreur.code} : {texte[:500]}")
     except urllib.error.URLError as erreur:
-        sys.exit(f"Impossible de joindre YouTube : {erreur.reason}")
+        raise ErreurYouTube(f"Impossible de joindre YouTube : {erreur.reason}")
+
+
+def duree_en_secondes(texte):
+    """PT1H2M3S devient 3723. Renvoie "" si la durée est inconnue."""
+    m = re.fullmatch(r"P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?", texte or "")
+    if not m or not texte:
+        return ""
+    j, h, mi, se = (int(x or 0) for x in m.groups())
+    return str(((j * 24 + h) * 60 + mi) * 60 + se)
+
+
+def infos_format(item):
+    """Durée, direct et enfants à partir d'une réponse de YouTube."""
+    snippet = item.get("snippet", {})
+    direct = "oui" if item.get("liveStreamingDetails") or snippet.get("liveBroadcastContent") in ("live", "upcoming") else "non"
+    enfants = item.get("status", {}).get("madeForKids")
+    return {
+        "duree_s": duree_en_secondes(item.get("contentDetails", {}).get("duration", "")),
+        "direct": direct,
+        "enfants": "" if enfants is None else ("oui" if enfants else "non"),
+    }
 
 
 def lire_csv(chemin):
@@ -92,18 +138,20 @@ def ecrire_csv(chemin, colonnes, lignes):
         ecrivain.writerows(lignes)
 
 
-def recuperer_populaires(cle, pays):
-    """Étape 1 : les vidéos populaires du moment dans un pays, page après page."""
+def recuperer_populaires(cle, pays, categorie=None, pages=NB_PAGES_MAX):
+    """Étape 1 : les vidéos populaires du moment dans un pays (et une catégorie), page après page."""
     videos = []
     marque_page = None
-    for _ in range(NB_PAGES_MAX):
+    for _ in range(pages):
         parametres = {
-            "part": "snippet,statistics",
+            "part": "snippet,statistics,contentDetails,status,liveStreamingDetails",
             "chart": "mostPopular",
             "regionCode": pays,
             "maxResults": 50,
-            "fields": "nextPageToken,items(id,snippet(title,channelTitle,channelId,publishedAt,defaultLanguage,defaultAudioLanguage,categoryId),statistics/viewCount)",
+            "fields": "nextPageToken,items(id,snippet(title,channelTitle,channelId,publishedAt,defaultLanguage,defaultAudioLanguage,categoryId,liveBroadcastContent),statistics/viewCount,contentDetails/duration,status/madeForKids,liveStreamingDetails/actualStartTime)",
         }
+        if categorie:
+            parametres["videoCategoryId"] = categorie
         if marque_page:
             parametres["pageToken"] = marque_page
         reponse = demander_a_youtube(parametres, cle)
@@ -225,7 +273,57 @@ def completer_langues(suivi, langues_connues, categories_connues, cle):
         l["francophone"], l["raison"] = classer(langue, pays_chaine, l["titre"])
 
 
+def completer_formats(suivi, formats_connus, cle):
+    """Remplit durée, direct et enfants pour les vidéos du carnet qui n'en ont pas."""
+    for l in suivi:
+        if not l.get("duree_s") and l["video_id"] in formats_connus:
+            l.update(formats_connus[l["video_id"]])
+    manquants = [l["video_id"] for l in suivi if not l.get("duree_s") and not l.get("direct")]
+    trouves = {}
+    for debut in range(0, len(manquants), 50):
+        reponse = demander_a_youtube({
+            "part": "snippet,contentDetails,status,liveStreamingDetails",
+            "id": ",".join(manquants[debut:debut + 50]),
+            "fields": "items(id,snippet/liveBroadcastContent,contentDetails/duration,status/madeForKids,liveStreamingDetails/actualStartTime)",
+        }, cle)
+        for item in reponse.get("items", []):
+            trouves[item["id"]] = infos_format(item)
+    for l in suivi:
+        if l["video_id"] in trouves:
+            l.update(trouves[l["video_id"]])
+
+
+def migrer_anciens_fichiers():
+    """Range l'ancien gros fichier des vues et des places en un fichier par mois."""
+    if os.path.exists(FICHIER_VUES_ANCIEN):
+        par_mois = {}
+        for l in lire_csv(FICHIER_VUES_ANCIEN):
+            par_mois.setdefault(l["date"][:7], []).append(l)
+        for mois, lignes in par_mois.items():
+            chemin = fichier_vues(mois)
+            deja = lire_csv(chemin)
+            ecrire_csv(chemin, COLONNES_VUES, deja + lignes)
+        os.remove(FICHIER_VUES_ANCIEN)
+    if os.path.exists(FICHIER_CLASSEMENTS_ANCIEN):
+        par_mois = {}
+        for l in lire_csv(FICHIER_CLASSEMENTS_ANCIEN):
+            l["liste"] = "generale"
+            par_mois.setdefault(l["date"][:7], []).append(l)
+        for mois, lignes in par_mois.items():
+            chemin = fichier_classements(mois)
+            deja = lire_csv(chemin)
+            ecrire_csv(chemin, COLONNES_CLASSEMENTS, deja + lignes)
+        os.remove(FICHIER_CLASSEMENTS_ANCIEN)
+
+
 def main():
+    try:
+        travail()
+    except ErreurYouTube as erreur:
+        sys.exit(str(erreur))
+
+
+def travail():
     cle = os.environ.get("YOUTUBE_API_KEY", "").strip()
     if not cle:
         sys.exit("La clé YOUTUBE_API_KEY est introuvable dans le coffre-fort.")
@@ -233,22 +331,37 @@ def main():
     aujourdhui = date.today()
     aujourdhui_texte = aujourdhui.isoformat()
 
-    # Étape 1 : la liste de chaque pays, avec la place de chaque vidéo
+    migrer_anciens_fichiers()
+
+    # Étape 1 : la liste générale et les listes par catégorie de chaque pays
     populaires = []   # paires (pays, vidéo)
     classements_du_jour = []
-    for pays in PAYS:
-        liste = recuperer_populaires(cle, pays)
-        print(f"Vidéos populaires récupérées ({pays}) : {len(liste)}")
+
+    def noter(pays, nom_liste, liste):
         populaires.extend((pays, video) for video in liste)
         vus = set()
         for video in liste:
             if video["id"] in vus:
                 continue
             vus.add(video["id"])
-            classements_du_jour.append({"date": aujourdhui_texte, "pays": pays,
+            classements_du_jour.append({"date": aujourdhui_texte, "pays": pays, "liste": nom_liste,
                                         "rang": len(vus), "video_id": video["id"]})
-    anciens = [l for l in lire_csv(FICHIER_CLASSEMENTS) if l["date"] != aujourdhui_texte]
-    ecrire_csv(FICHIER_CLASSEMENTS, COLONNES_CLASSEMENTS, anciens + classements_du_jour)
+
+    for pays in PAYS:
+        liste = recuperer_populaires(cle, pays)
+        print(f"Vidéos populaires récupérées ({pays}, liste générale) : {len(liste)}")
+        noter(pays, "generale", liste)
+        for code_cat, nom_cat in CATEGORIES.items():
+            try:
+                liste = recuperer_populaires(cle, pays, code_cat, pages=1)
+            except ErreurYouTube:
+                print(f"  {pays} - {nom_cat} : pas de liste disponible")
+                continue
+            print(f"  {pays} - {nom_cat} : {len(liste)}")
+            noter(pays, "cat" + code_cat, liste)
+    chemin = fichier_classements(aujourdhui_texte)
+    anciens = [l for l in lire_csv(chemin) if l["date"] != aujourdhui_texte]
+    ecrire_csv(chemin, COLONNES_CLASSEMENTS, anciens + classements_du_jour)
 
     # Statistiques des chaînes présentes aujourd'hui (pour repérer les accélérations)
     chaines_du_jour = {video.get("snippet", {}).get("channelId", "") for _, video in populaires}
@@ -273,6 +386,7 @@ def main():
     vues_du_jour = {}
     langues_connues = {}
     categories_connues = {}
+    formats_connus = {}
     for pays, video in populaires:
         if video["id"] in par_id:
             listes = par_id[video["id"]]["pays_listes"].split()
@@ -284,6 +398,7 @@ def main():
             vues_du_jour[video["id"]] = nombre
         langues_connues[video["id"]] = langue_de(snippet)
         categories_connues[video["id"]] = snippet.get("categoryId", "")
+        formats_connus[video["id"]] = infos_format(video)
         if video["id"] not in deja_suivies:
             suivi.append({
                 "video_id": video["id"],
@@ -298,6 +413,7 @@ def main():
             deja_suivies.add(video["id"])
             nouvelles += 1
     completer_langues(suivi, langues_connues, categories_connues, cle)
+    completer_formats(suivi, formats_connus, cle)
     ecrire_csv(FICHIER_SUIVI, COLONNES_SUIVI, suivi)
     print(f"Nouvelles vidéos ajoutées au carnet : {nouvelles}")
     print(f"Vidéos francophones dans le carnet : {sum(1 for l in suivi if l['francophone'] == 'oui')} sur {len(suivi)}")
@@ -310,10 +426,11 @@ def main():
     print(f"Vidéos suivies aujourd'hui : {len(a_suivre)}")
 
     # Étape 4 : on remplace les chiffres d'aujourd'hui si le programme tourne deux fois
-    anciennes = [l for l in lire_csv(FICHIER_VUES) if l["date"] != aujourdhui_texte]
+    chemin = fichier_vues(aujourdhui_texte)
+    anciennes = [l for l in lire_csv(chemin) if l["date"] != aujourdhui_texte]
     du_jour = [{"date": aujourdhui_texte, "video_id": v, "vues": vues_du_jour[v]}
                for v in a_suivre if v in vues_du_jour]
-    ecrire_csv(FICHIER_VUES, COLONNES_VUES, anciennes + du_jour)
+    ecrire_csv(chemin, COLONNES_VUES, anciennes + du_jour)
     print(f"Relevés enregistrés pour le {aujourdhui_texte} : {len(du_jour)}")
 
 

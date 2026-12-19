@@ -11,14 +11,17 @@ GitHub Pages publie ensuite ce dossier sur internet.
 """
 
 import csv
+import glob
 import html
 import os
+import re
 from datetime import date, timedelta
 
 DOSSIER = os.path.dirname(os.path.abspath(__file__))
 FICHIER_SUIVI = os.path.join(DOSSIER, "data", "suivi.csv")
-FICHIER_VUES = os.path.join(DOSSIER, "data", "vues.csv")
-FICHIER_CLASSEMENTS = os.path.join(DOSSIER, "data", "classements.csv")
+FICHIER_VUES = os.path.join(DOSSIER, "data", "vues.csv")                  # ancien fichier unique
+FICHIER_CLASSEMENTS = os.path.join(DOSSIER, "data", "classements.csv")    # ancien fichier unique
+MOIS_CHARGES = 2            # on lit les 2 derniers mois de chiffres (assez pour 7 + 30 jours)
 FICHIER_CHAINES = os.path.join(DOSSIER, "data", "chaines.csv")
 DOSSIER_SITE = os.path.join(DOSSIER, "docs")
 TOP = 35                    # taille du classement mis en avant sur chaque page pays
@@ -29,10 +32,10 @@ JOURS_SEMAINE = 7
 RUBRIQUE_PAR_CATEGORIE = {
     "1": "Humour et divertissement",          # Film et animation
     "2": "Auto-moto-mécanique",               # Auto et véhicules
-    "10": "Musique (exclue)",                 # Musique
-    "15": "Vie pratique",                     # Animaux
+    "10": "Clips et musique",                 # Musique
+    "15": "Animaux",                          # Animaux
     "17": "Sport",                            # Sport
-    "19": "Vie pratique",                     # Voyages et événements
+    "19": "Voyages",                          # Voyages et événements
     "20": "Jeux vidéo",                       # Jeux vidéo
     "22": "Humour et divertissement",         # Vlogs et personnalités
     "23": "Humour et divertissement",         # Humour
@@ -44,13 +47,28 @@ RUBRIQUE_PAR_CATEGORIE = {
     "29": "Actualité et société",             # Associations et militantisme
 }
 
-# Les 9 rubriques du baromètre (dans l'ordre du document de concept), puis les exclues
+# Toutes les rubriques, dans l'ordre d'affichage : les 9 du document de concept, puis les nouvelles
 RUBRIQUES = [
     "Humour et divertissement", "Jeux vidéo", "Sport", "Auto-moto-mécanique",
     "Science-technologie-éducation", "Documentaires de créateurs", "Actualité et société",
     "Vie pratique", "Médias",
+    "Clips et musique", "Lives et streams", "Podcasts et interviews", "Réactions",
+    "Défis et expériences", "Cuisine", "Beauté et mode", "Forme et bien-être",
+    "Enfants et famille", "Animaux", "Voyages",
 ]
-RUBRIQUES_EXCLUES = ["Musique (exclue)", "Bande-annonce (exclue)"]
+RUBRIQUES_EXCLUES = ["Bande-annonce (exclue)"]
+
+# Mots qui trahissent une rubrique dans le titre (français, anglais, portugais)
+MOTS_RUBRIQUES = [
+    ("Podcasts et interviews", r"podcast|interview|entretien|entrevista|épisode \d+|ep\.? ?\d+"),
+    ("Réactions", r"réaction|reaction|react|reagindo|je réagis|reacting"),
+    ("Cuisine", r"recette|cuisine|cuisiner|recipe|cooking|receita|cozinha|mukbang|food review|street food"),
+    ("Beauté et mode", r"maquillage|makeup|make-up|skincare|beauté|beauty|fashion|mode homme|mode femme|outfit|tenue|maquiagem|haul"),
+    ("Forme et bien-être", r"fitness|musculation|workout|entraînement|yoga|méditation|meditation|bien-être|wellness|treino|exercices?"),
+]
+MOTS_DEFIS = r"défi|defi|challenge|desafio|24 ?h|48 ?h|100 ?h|j'ai testé|i tried|i survived|j'ai survécu|sobrevivi|pendant \d+ (heures|jours)|for \d+ (hours|days)"
+MOTS_BANDE_ANNONCE = r"bande[ -]annonce|trailer|teaser"
+MOTS_CLIP = r"clip officiel|official video|official music video|official audio|lyric video|visualiser|visualizer|clipe oficial"
 
 # Mots qui trahissent une chaîne de média (télé, radio, journal)
 MOTS_MEDIAS = [
@@ -63,18 +81,45 @@ MOTS_MEDIAS = [
 ]
 
 
-def rubrique_de(categorie, titre, chaine):
-    """Choisit la rubrique du baromètre à partir de la catégorie YouTube, du titre et de la chaîne."""
-    titre_bas = titre.lower()
+def contient(motif, texte):
+    return re.search(r"(?<![\w])(?:" + motif + r")(?![\w])", texte) is not None
+
+
+def rubrique_de(categorie, titre, chaine, enfants="", direct=""):
+    """Choisit la rubrique du baromètre : d'abord les informations sûres de YouTube
+    (enfants, direct, catégorie musique), puis les mots du titre, puis la catégorie YouTube."""
+    titre_bas = titre.lower().replace("’", "'")
     chaine_bas = chaine.lower()
-    if "bande annonce" in titre_bas or "bande-annonce" in titre_bas or "trailer" in titre_bas or "teaser" in titre_bas:
+    if contient(MOTS_BANDE_ANNONCE, titre_bas):
         return "Bande-annonce (exclue)"
-    if chaine_bas.endswith(" - topic") or "clip officiel" in titre_bas or "official video" in titre_bas \
-            or "official music video" in titre_bas or "official audio" in titre_bas:
-        return "Musique (exclue)"
+    if enfants == "oui":
+        return "Enfants et famille"
+    if categorie == "10" or chaine_bas.endswith(" - topic") or contient(MOTS_CLIP, titre_bas):
+        return "Clips et musique"
+    if direct == "oui":
+        return "Lives et streams"
+    for rubrique, motif in MOTS_RUBRIQUES:
+        if contient(motif, titre_bas):
+            return rubrique
+    if categorie not in ("20", "10") and contient(MOTS_DEFIS, titre_bas):
+        return "Défis et expériences"
     if any(mot in chaine_bas for mot in MOTS_MEDIAS):
         return "Médias"
     return RUBRIQUE_PAR_CATEGORIE.get(categorie, "À classer")
+
+
+def format_de(duree_s, direct):
+    """Short (3 minutes ou moins), Direct, ou Vidéo longue. Estimation : YouTube ne dit pas
+    officiellement si une vidéo est un Short."""
+    if direct == "oui":
+        return "Direct"
+    try:
+        d = int(duree_s)
+    except (TypeError, ValueError):
+        return "Inconnu"
+    if 0 < d <= 180:
+        return "Short"
+    return "Vidéo longue"
 
 
 # La langue gardée dans chaque pays : langues déclarées acceptées, pays de chaîne acceptés,
@@ -188,6 +233,14 @@ def court(n):
 JOURS_DE_SUIVI = 30
 
 
+def fichiers_recents(dossier, ancien):
+    """Les fichiers mensuels les plus récents (data/vues/AAAA-MM.csv), plus l'ancien fichier unique s'il existe."""
+    fichiers = sorted(glob.glob(os.path.join(DOSSIER, "data", dossier, "*.csv")))[-MOIS_CHARGES:]
+    if os.path.exists(ancien):
+        fichiers = [ancien] + fichiers
+    return fichiers
+
+
 class Donnees:
     """Toutes les données lues une fois, et les calculs pour une date donnée.
 
@@ -198,12 +251,14 @@ class Donnees:
     def __init__(self):
         self.suivi = {l["video_id"]: l for l in lire_csv(FICHIER_SUIVI)}
         self.vues = {}
-        for l in lire_csv(FICHIER_VUES):
-            self.vues.setdefault(l["video_id"], {})[l["date"]] = int(l["vues"])
+        for chemin in fichiers_recents("vues", FICHIER_VUES):
+            for l in lire_csv(chemin):
+                self.vues.setdefault(l["video_id"], {})[l["date"]] = int(l["vues"])
         self.chaines = {l["chaine_id"]: l for l in lire_csv(FICHIER_CHAINES)}
-        # entrees[pays][vidéo] = premier jour où la vidéo est apparue dans la liste YouTube du pays
+        # entrees[pays][vidéo] = premier jour où la vidéo est apparue dans une liste YouTube du pays
         self.entrees = {code: {} for code, _, _ in PAYS}
-        for l in sorted(lire_csv(FICHIER_CLASSEMENTS), key=lambda l: l["date"]):
+        classements = [l for chemin in fichiers_recents("classements", FICHIER_CLASSEMENTS) for l in lire_csv(chemin)]
+        for l in sorted(classements, key=lambda l: l["date"]):
             if l["pays"] in self.entrees:
                 self.entrees[l["pays"]].setdefault(l["video_id"], l["date"])
         # vidéos repérées avant qu'on enregistre les places : on prend le carnet
@@ -225,7 +280,9 @@ class Donnees:
             "francophone": info.get("francophone", ""),
             "langue": (info.get("langue") or "").lower(),
             "pays_chaine": (info.get("pays_chaine") or "").upper(),
-            "rubrique": rubrique_de(info.get("categorie_yt", ""), info.get("titre", ""), info.get("chaine", "")),
+            "rubrique": rubrique_de(info.get("categorie_yt", ""), info.get("titre", ""), info.get("chaine", ""),
+                                    info.get("enfants", ""), info.get("direct", "")),
+            "format": format_de(info.get("duree_s", ""), info.get("direct", "")),
         }
 
     def vues_a(self, video_id, d):
@@ -287,6 +344,49 @@ class Donnees:
             return None
         return vues / moyenne
 
+    def lignes(self, d, code):
+        cle = ("lignes", d, code)
+        if cle not in self._cache:
+            self._cache[cle] = [self.ligne(i, d, code) for i in self.classement(d, code)]
+        return self._cache[cle]
+
+    def stats_rubriques(self, d, code):
+        """Pour chaque rubrique : nombre de vidéos, vues gagnées en 7 jours (total et moyenne par vidéo),
+        et évolution de la moyenne par rapport au relevé d'il y a 7 jours (s'il existe)."""
+        def calcul(jour):
+            res = {}
+            for l in self.lignes(jour, code):
+                r = res.setdefault(l["rubrique"], {"nb": 0, "avec": 0, "total": 0})
+                r["nb"] += 1
+                if l["gain_semaine"] is not None:
+                    r["avec"] += 1
+                    r["total"] += l["gain_semaine"]
+            for r in res.values():
+                r["moyenne"] = r["total"] / r["avec"] if r["avec"] else None
+            return res
+        actuel = calcul(d)
+        avant_jour = (date.fromisoformat(d) - timedelta(days=7)).isoformat()
+        avant = calcul(avant_jour) if avant_jour in self.dates else {}
+        for nom, r in actuel.items():
+            a = avant.get(nom, {}).get("moyenne")
+            r["evolution"] = (r["moyenne"] - a) / a if a and r["moyenne"] is not None else None
+        return actuel
+
+    def stats_formats(self, d, code):
+        res = {}
+        for l in self.lignes(d, code):
+            r = res.setdefault(l["format"], {"nb": 0, "avec": 0, "total": 0})
+            r["nb"] += 1
+            if l["gain_semaine"] is not None:
+                r["avec"] += 1
+                r["total"] += l["gain_semaine"]
+        return res
+
+    def courbe(self, video_id):
+        """Les vues de la vidéo jour après jour (dates triées)."""
+        par_jour = self.vues.get(video_id, {})
+        return [(j, par_jour[j]) for j in sorted(par_jour)]
+
     def ligne(self, video_id, d, code):
         """Tout ce qu'on affiche pour une vidéo dans un pays à une date."""
         l = self.info(video_id)
@@ -345,6 +445,51 @@ h2{font-size:19px;margin:32px 0 10px;letter-spacing:-.01em}
 button.puce{font:inherit;cursor:pointer;color:var(--texte)}
 .puce .compte{font-size:12px;color:var(--doux);margin-left:2px}.puce.actif .compte{color:#fff}
 .puce.vide-puce{opacity:.55}
+.libelle-filtre{font-size:12px;color:var(--doux);font-weight:600;text-transform:uppercase;letter-spacing:.05em;align-self:center;margin-right:4px;min-width:70px}
+.etiquette.format-short{border-color:#d946ef;color:#c026d3}.etiquette.format-direct{border-color:var(--accent);color:var(--accent)}
+.stat-table{width:100%;border-collapse:collapse;background:var(--carte);border:1px solid var(--ligne);border-radius:14px;overflow:hidden;font-size:14px}
+.stat-table th,.stat-table td{padding:9px 12px;border-bottom:1px solid var(--ligne);text-align:left}
+.stat-table th{font-size:12px;color:var(--doux);font-weight:600}
+.stat-table td.n,.stat-table th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.barre{display:inline-block;height:8px;border-radius:0 4px 4px 0;background:var(--accent);vertical-align:middle;margin-right:6px;min-width:2px}
+.tableau-defile{overflow-x:auto}
+.tdb{--tdb-fond:#0f1020;--tdb-carte:#181a30;--tdb-ligne:#2a2d4a;--tdb-texte:#f3f3fb;--tdb-doux:#a5a8c8}
+.tdb{background:var(--tdb-fond);color:var(--tdb-texte);border-radius:20px;padding:22px 18px 26px;margin:0 -4px}
+.tdb .doux,.tdb .petit.doux{color:var(--tdb-doux)}
+.tdb h2{color:var(--tdb-texte)}
+.entete-tdb h1{font-size:34px;margin:0;background:linear-gradient(90deg,#ff5a4f,#ffb020 50%,#ff4fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.surtitre{text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--tdb-doux);margin:0}
+.tdb .puce{background:var(--tdb-carte);border-color:var(--tdb-ligne);color:var(--tdb-texte)}
+.tdb .puce.actif{background:linear-gradient(90deg,#ff5a4f,#ff4fd8);border-color:transparent}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.tuile{background:var(--tdb-carte,var(--carte));border:1px solid var(--tdb-ligne,var(--ligne));border-radius:16px;padding:14px 16px}
+.tuile .valeur{font-size:32px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tuile .libelle{font-size:13px;color:var(--tdb-doux,var(--doux));margin-top:2px}
+.tuile .detail{font-size:12px;color:var(--tdb-doux,var(--doux));margin-top:6px;opacity:.85}
+.grille-tdb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panneau-tdb{background:var(--tdb-carte);border:1px solid var(--tdb-ligne);border-radius:16px;padding:6px 16px 14px;margin-top:14px;min-width:0}
+.grille-tdb .panneau-tdb{margin-top:0}.panneau-tdb.large{grid-column:1 / -1}
+.panneau-tdb h2{font-size:17px;margin:12px 0 10px}
+@media (max-width:800px){.grille-tdb{grid-template-columns:1fr}}
+.tdb .stat-table{background:transparent;border-color:var(--tdb-ligne);color:var(--tdb-texte)}
+.tdb .stat-table th,.tdb .stat-table td{border-color:var(--tdb-ligne)}.tdb .stat-table th{color:var(--tdb-doux)}
+.tdb .barre{background:linear-gradient(90deg,#ff5a4f,#ff4fd8)}
+.carte-chaleur td.case{background:color-mix(in srgb,#ff5a4f var(--i),transparent)}
+.carte-chaleur td.vide-case{color:var(--tdb-doux)}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tdb .duel .tuile{background:var(--tdb-fond)}
+.partage{display:flex;gap:2px;height:14px;margin:14px 0 8px}
+.partage span{border-radius:4px}.seg-long{background:#ffb020}.seg-short{background:#ff4fd8}
+.legende{display:flex;gap:16px;font-size:13px;color:var(--tdb-doux)}
+.pastille{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}.pastille.long{background:#ffb020}.pastille.short{background:#ff4fd8}
+.ligne-courbe{display:grid;grid-template-columns:22px minmax(0,1fr) 160px 70px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--tdb-ligne)}
+.ligne-courbe:first-of-type{border-top:0}
+.rang-mini{font-weight:800;color:#ffb020}.titre-mini{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spark{color:#ff4fd8;overflow:visible}
+@media (max-width:600px){.ligne-courbe{grid-template-columns:22px minmax(0,1fr) 100px}.ligne-courbe .petit{display:none}.spark{width:100px}}
+.tdb .carte{background:var(--tdb-carte);border-color:var(--tdb-ligne)}.tdb .carte .haut-carte{color:#ffb020}
+.tdb a{color:inherit}
+
 .soustitre{color:var(--doux);font-size:14px;margin:-4px 0 10px}
 .rangee:first-child{border-top:0}
 .rangee .rang{font-weight:800;font-size:18px;text-align:center}
@@ -373,7 +518,7 @@ footer{max-width:1120px;margin:0 auto;padding:24px 16px 40px;color:var(--doux);f
 
 
 def gabarit(titre, corps, racine, actif, date_maj):
-    menu = [("index.html", "Aujourd'hui", "accueil"), ("pays/FR.html", "Pays", "pays"),
+    menu = [("index.html", "Aujourd'hui", "accueil"), ("tableau-de-bord.html", "Tableau de bord", "tdb"), ("pays/FR.html", "Pays", "pays"),
             ("accelerations.html", "Accélérations", "accelerations"), ("archives/index.html", "Archives", "archives")]
     liens = "".join(f'<a href="{racine}{h}" class="{"actif" if c == actif else ""}">{t}</a>' for h, t, c in menu)
     return f"""<!doctype html>
@@ -430,6 +575,9 @@ ENTETE = """<div class="rangee entete">
 </div>"""
 
 
+FORMATS = ["Vidéo longue", "Short", "Direct"]
+
+
 def liste(lignes, filtrable=False, visibles=None):
     attributs = f' data-filtrable="1" data-visibles="{visibles or 0}"' if filtrable else ""
     contenu = '<div class="liste"' + attributs + ">" + ENTETE + "".join(rangee(l) for l in lignes) + "</div>"
@@ -439,24 +587,27 @@ def liste(lignes, filtrable=False, visibles=None):
     if any(l["rubrique"] == "À classer" for l in lignes):
         rubriques = rubriques + ["À classer"]
     compte = {r: sum(1 for l in lignes if l["rubrique"] == r) for r in rubriques}
-    puces = '<div class="puces filtres"><button type="button" class="puce actif" data-filtre="">Toutes les rubriques</button>' + "".join(
+    puces = '<div class="puces filtres" data-type="rubrique"><span class="libelle-filtre">Rubrique</span><button type="button" class="puce actif" data-filtre="">Toutes</button>' + "".join(
         f'<button type="button" class="puce{" vide-puce" if not compte[r] else ""}" data-filtre="{html.escape(r)}">{html.escape(r)} <span class="compte">{compte[r]}</span></button>'
         for r in rubriques) + "</div>"
-    contenu += '<p class="info rien" hidden>Rien cette semaine dans cette rubrique.</p>'
+    compte_f = {f: sum(1 for l in lignes if l["format"] == f) for f in FORMATS}
+    puces += '<div class="puces filtres" data-type="format"><span class="libelle-filtre">Format</span><button type="button" class="puce actif" data-filtre="">Tous</button>' + "".join(
+        f'<button type="button" class="puce{" vide-puce" if not compte_f[f] else ""}" data-filtre="{html.escape(f)}">{ {"Vidéo longue": "Vidéos longues", "Short": "Shorts", "Direct": "Directs"}[f]} <span class="compte">{compte_f[f]}</span></button>'
+        for f in FORMATS) + "</div>"
+    contenu += '<p class="info rien" hidden>Rien cette semaine avec ces filtres.</p>'
     plus = f'<p><button type="button" class="puce plus">Tout afficher</button></p>' if visibles and len(lignes) > visibles else ""
-    return puces + contenu + plus
+    return '<div class="bloc">' + puces + contenu + plus + "</div>"
 
 
 SCRIPT = """<script>
 document.querySelectorAll('.liste[data-filtrable]').forEach(function (liste) {
-  var bloc = liste.parentNode, filtre = '', tout = false;
+  var bloc = liste.closest('.bloc'), choix = {rubrique: '', format: ''}, tout = false;
   var max = parseInt(liste.dataset.visibles || '0', 10);
-  var puces = bloc.querySelectorAll('.filtres .puce');
   var plus = bloc.querySelector('.plus');
   function maj() {
     var n = 0;
     liste.querySelectorAll('.rangee:not(.entete)').forEach(function (r) {
-      var garde = !filtre || r.dataset.rubrique === filtre;
+      var garde = (!choix.rubrique || r.dataset.rubrique === choix.rubrique) && (!choix.format || r.dataset.format === choix.format);
       if (garde) n++;
       r.hidden = !garde || (max && !tout && n > max);
       if (garde) r.querySelector('.rang').textContent = n;
@@ -465,15 +616,27 @@ document.querySelectorAll('.liste[data-filtrable]').forEach(function (liste) {
     var rien = bloc.querySelector('.rien');
     if (rien) rien.hidden = n > 0;
   }
-  puces.forEach(function (p) {
-    p.addEventListener('click', function () {
-      filtre = p.dataset.filtre;
-      puces.forEach(function (q) { q.classList.toggle('actif', q === p); });
-      maj();
+  bloc.querySelectorAll('.filtres').forEach(function (groupe) {
+    var puces = groupe.querySelectorAll('.puce');
+    puces.forEach(function (p) {
+      p.addEventListener('click', function () {
+        choix[groupe.dataset.type] = p.dataset.filtre;
+        puces.forEach(function (q) { q.classList.toggle('actif', q === p); });
+        maj();
+      });
     });
   });
   if (plus) plus.addEventListener('click', function () { tout = true; maj(); });
   maj();
+});
+document.querySelectorAll('[data-onglets]').forEach(function (zone) {
+  var boutons = zone.querySelectorAll('[data-onglet]');
+  boutons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      boutons.forEach(function (x) { x.classList.toggle('actif', x === b); });
+      document.querySelectorAll('[data-panneau]').forEach(function (p) { p.hidden = p.dataset.panneau !== b.dataset.onglet; });
+    });
+  });
 });
 </script>"""
 
@@ -485,13 +648,14 @@ def rangee(l):
         f'×{l["mult"]:.1f}'.replace(".", ",") if l["mult"] else "-")
     jour = ("≈" if l["jour_estime"] and l["gain_jour"] is not None else "") + signe(l["gain_jour"])
     semaine = ("≈" if l["semaine_estime"] and l["gain_semaine"] is not None else "") + signe(l["gain_semaine"])
-    return f"""<div class="rangee" data-rubrique="{html.escape(l["rubrique"])}">
+    badge_format = f'<span class="etiquette format-{"short" if l["format"] == "Short" else "direct" if l["format"] == "Direct" else "long"}">{html.escape(l["format"])}</span>' if l["format"] in ("Short", "Direct") else ""
+    return f"""<div class="rangee" data-rubrique="{html.escape(l["rubrique"])}" data-format="{html.escape(l["format"])}">
 <div class="rang">{l["rang"] or "-"}</div>
 {badge_mouvement(l["mouvement"])}
 <a class="vignette" href="{lien}" target="_blank" rel="noopener"><img src="{miniature(l["id"])}" alt="" loading="lazy" width="128" height="72"></a>
 <div><a class="titre" href="{lien}" target="_blank" rel="noopener">{titre}</a>
 <div class="meta">{html.escape(l["chaine"])} · mise en ligne le {date_fr(l["publiee"])}</div>
-<div class="meta"><span class="etiquette">{html.escape(l["rubrique"])}</span></div></div>
+<div class="meta"><span class="etiquette">{html.escape(l["rubrique"])}</span>{badge_format}</div></div>
 <div class="n"><b>{court(l["vues"])}</b><span class="lib"> au total</span></div>
 <div class="n">{jour}<span class="lib"> en 24 h</span></div>
 <div class="n"><b>{semaine}</b><span class="lib"> en 7 jours</span>{'<br><span class="petit">classée au total</span>' if l["gain_semaine"] is None else ""}</div>
@@ -548,9 +712,40 @@ def accelerations(dn, d, codes, limite):
 
 # ---------- les pages ----------
 
+def meteo(r, rang, total):
+    """Petit pictogramme météo : d'après l'évolution si on la connaît, sinon d'après la place."""
+    if r.get("evolution") is not None:
+        e = r["evolution"]
+        return ("☀️", "en hausse") if e > 0.10 else ("🌧️", "en baisse") if e < -0.10 else ("⛅", "stable")
+    if r.get("moyenne") is None:
+        return ("·", "pas de chiffre")
+    tiers = max(1, total // 3)
+    return ("☀️", "parmi les meilleures") if rang < tiers else ("⛅", "dans la moyenne") if rang < 2 * tiers else ("🌧️", "parmi les plus faibles")
+
+
+def tableau_rubriques(stats):
+    lignes = sorted(stats.items(), key=lambda kv: (kv[1]["moyenne"] is not None, kv[1]["moyenne"] or 0), reverse=True)
+    maxi = max((r["moyenne"] or 0 for _, r in lignes), default=0) or 1
+    avec = [nom for nom, r in lignes if r["moyenne"] is not None]
+    rangees = []
+    for nom, r in lignes:
+        icone, sens = meteo(r, avec.index(nom) if nom in avec else 0, len(avec))
+        largeur = max(0, int(120 * (r["moyenne"] or 0) / maxi))
+        evol = "-" if r["evolution"] is None else f'{"+" if r["evolution"] >= 0 else ""}{r["evolution"] * 100:.0f} %'
+        rangees.append(f'<tr><td title="{sens}">{icone}</td><td>{html.escape(nom)}</td><td class="n">{r["nb"]}</td>'
+                       f'<td class="n"><span class="barre" style="width:{largeur}px" title="{nombre(int(r["moyenne"] or 0))} vues gagnées en moyenne"></span>{court(int(r["moyenne"])) if r["moyenne"] is not None else "-"}</td>'
+                       f'<td class="n">{court(r["total"])}</td><td class="n">{evol}</td></tr>')
+    return ('<div class="tableau-defile"><table class="stat-table"><thead><tr><th>Météo</th><th>Rubrique</th><th class="n">Vidéos</th>'
+            '<th class="n">Vues gagnées en 7 jours<br>en moyenne par vidéo ▼</th><th class="n">Vues gagnées<br>au total</th><th class="n">Évolution<br>sur 7 jours</th></tr></thead><tbody>'
+            + "".join(rangees) + "</tbody></table></div>"
+            '<p class="doux petit">La moyenne par vidéo est le vrai indicateur du meilleur retour : une rubrique avec beaucoup de vidéos gagne forcément plus au total. '
+            "L'évolution apparaîtra quand on aura 7 jours de relevés.</p>")
+
+
 def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui", archive=False):
     fr = dn.classement(d, "FR")
     corps = []
+    dn.lignes(d, "FR")
     if fr:
         n1 = dn.ligne(fr[0], d, "FR")
         autres = len(n1["pays_classes"]) - 1
@@ -564,7 +759,13 @@ def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui"
     corps.append("<h2>Choisir un pays</h2>" + (puces_pays("", "", "") if archive else puces_pays(racine, "")))
     if fr:
         corps.append('<h2>Top 10 France de la semaine</h2><p class="soustitre">Les vidéos en français qui ont gagné le plus de vues ces 7 derniers jours. Choisis une rubrique pour ne voir qu\'une famille.</p>'
-                     + EXPLICATION + liste([dn.ligne(i, d, "FR") for i in fr], filtrable=True, visibles=10))
+                     + EXPLICATION + liste(dn.lignes(d, "FR"), filtrable=True, visibles=10))
+    shorts = [l for l in dn.lignes(d, "FR") if l["format"] == "Short"][:6]
+    if shorts:
+        corps.append('<h2>Top Shorts France</h2><p class="soustitre">Les vidéos de 3 minutes ou moins qui ont gagné le plus de vues ces 7 derniers jours (repérage d\'après la durée).</p>'
+                     '<div class="cartes">' + "".join(carte(l, f'Short n°{n}') for n, l in enumerate(shorts, start=1)) + "</div>")
+    if not archive:
+        corps.append(f'<p class="info">Envie de la vue d\'ensemble ? <a href="{racine}tableau-de-bord.html"><b>Ouvre le tableau de bord</b></a> : la météo des rubriques, les fusées de la semaine, Shorts contre vidéos longues, et la comparaison des 5 pays.</p>')
     acc = accelerations(dn, d, ["FR"], 8)
     if acc:
         corps.append(f'<h2>Accélérations en France</h2><p class="doux petit">Les vidéos qui font au moins {SEUIL_ACCELERATION} fois la moyenne de leur chaîne. <a href="{racine}accelerations.html">Voir tous les pays</a></p>'
@@ -601,7 +802,7 @@ def page_pays(dn, d, code, racine, sortie, archive=False):
     nom_long = dict((c, l) for c, l, _ in PAYS)[code]
     nom = dict((c, n) for c, _, n in PAYS)[code]
     cl = dn.classement(d, code)
-    lignes = [dn.ligne(i, d, code) for i in cl]
+    lignes = dn.lignes(d, code)
     langue = "français" if code == "FR" else LANGUE_PAR_PAYS[code]["nom"]
     corps = [f"<h1>Classement de la semaine {html.escape(nom_long)}</h1>",
              f'<p class="doux">{date_fr(d)} · {len(lignes)} vidéos en {langue} suivies, classées par vues gagnées sur les 7 derniers jours</p>',
@@ -611,9 +812,117 @@ def page_pays(dn, d, code, racine, sortie, archive=False):
     nouvelles = [l for l in lignes if l["mouvement"] == "nouveau"]
     corps.append(f'<h2>Top {TOP}</h2><p class="soustitre">Les vidéos en {langue} qui ont gagné le plus de vues ces 7 derniers jours. Choisis une rubrique pour ne voir qu\'une famille.</p>'
                  + EXPLICATION + liste(lignes, filtrable=True, visibles=TOP))
+    shorts = [l for l in lignes if l["format"] == "Short"][:12]
+    if shorts:
+        corps.append('<h2>Top Shorts</h2><p class="soustitre">Les vidéos de 3 minutes ou moins qui ont gagné le plus de vues ces 7 derniers jours.</p>'
+                     '<div class="cartes">' + "".join(carte(l, f'Short n°{n}') for n, l in enumerate(shorts, start=1)) + "</div>")
+    corps.append('<h2>Retour par rubrique</h2><p class="soustitre">Quelle famille de vidéos rapporte le plus de vues en ce moment.</p>' + tableau_rubriques(dn.stats_rubriques(d, code)))
     if nouvelles:
         corps.append(f'<h2>Nouvelles entrées des dernières 24 h</h2><p class="soustitre">Les vidéos qui sont entrées dans notre classement depuis hier.</p><div class="cartes">' + "".join(carte(l, f'Entrée n°{l["rang"]}') for l in nouvelles[:12]) + "</div>")
     ecrire(sortie, gabarit(f"Baromètre YouTube - {nom}", "\n".join(corps), racine, "pays", d))
+
+
+def sparkline(points, largeur=160, hauteur=40):
+    """Petite courbe SVG des vues jour après jour."""
+    if len(points) < 2:
+        return '<span class="doux petit">courbe dès 2 jours de relevés</span>'
+    valeurs = [v for _, v in points]
+    mini, maxi = min(valeurs), max(valeurs)
+    etendue = (maxi - mini) or 1
+    pas = (largeur - 8) / (len(points) - 1)
+    coords = [(4 + i * pas, hauteur - 4 - (v - mini) / etendue * (hauteur - 8)) for i, v in enumerate(valeurs)]
+    chemin = " ".join(f"{x:.1f},{y:.1f}" for x, y in coords)
+    titres = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="transparent"><title>{date_fr(j)} : {nombre(v)} vues</title></circle>'
+                     for (x, y), (j, v) in zip(coords, points))
+    x, y = coords[-1]
+    return (f'<svg class="spark" viewBox="0 0 {largeur} {hauteur}" width="{largeur}" height="{hauteur}" role="img" aria-label="Évolution des vues">'
+            f'<polyline points="{chemin}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="currentColor"/>{titres}</svg>')
+
+
+def tuile(valeur, libelle, detail=""):
+    return f'<div class="tuile"><div class="valeur">{valeur}</div><div class="libelle">{libelle}</div>{f"<div class=detail>{detail}</div>" if detail else ""}</div>'
+
+
+def page_tableau_de_bord(dn, d):
+    onglets = '<div class="puces onglets-tdb" data-onglets>' + "".join(
+        f'<button type="button" class="puce{" actif" if n == 0 else ""}" data-onglet="{c}">{html.escape(nom)}</button>'
+        for n, (c, _, nom) in enumerate(PAYS)) + "</div>"
+    panneaux = []
+    for numero, (code, nom_long, nom) in enumerate(PAYS):
+        lignes = dn.lignes(d, code)
+        connues = [l for l in lignes if l["gain_semaine"] is not None]
+        total = sum(l["gain_semaine"] for l in connues)
+        nouvelles = sum(1 for l in lignes if l["mouvement"] == "nouveau")
+        acc = accelerations(dn, d, [code], 1)
+        formats = dn.stats_formats(d, code)
+        sh, lo = formats.get("Short", {"nb": 0, "avec": 0, "total": 0}), formats.get("Vidéo longue", {"nb": 0, "avec": 0, "total": 0})
+        part_shorts = sh["total"] / total * 100 if total else 0
+        estime = any(l["semaine_estime"] for l in connues)
+        tuiles = (tuile(("≈" if estime else "") + court(total), "vues gagnées en 7 jours", f"par les {len(connues)} vidéos qui ont un chiffre")
+                  + tuile(str(len(lignes)), "vidéos suivies", "repérées dans les listes YouTube du pays")
+                  + tuile(str(nouvelles) if dn.veille(d) else "-", "nouvelles entrées en 24 h", "" if dn.veille(d) else "dès le 2e jour de relevé")
+                  + tuile(f'×{acc[0]["mult"]:.0f}' if acc else "-", "plus forte accélération", html.escape(acc[0]["chaine"]) if acc else "")
+                  + tuile(f"{part_shorts:.0f} %", "des vues gagnées par des Shorts", f'{sh["nb"]} Shorts suivis'))
+        # fusées : plus fortes vues gagnées en 24 h (vraies), sinon sur 7 jours
+        jour_reel = [l for l in lignes if l["gain_jour"] is not None and not l["jour_estime"]]
+        if jour_reel:
+            fusees = sorted(jour_reel, key=lambda l: l["gain_jour"], reverse=True)[:5]
+            titre_fusees, cle_f = "Les fusées des dernières 24 h", "gain_jour"
+        else:
+            fusees = connues[:5]
+            titre_fusees, cle_f = "Les fusées de la semaine", "gain_semaine"
+        cartes_f = "".join(carte(l, f'🚀 +{court(l[cle_f])}') for l in fusees)
+        # Shorts contre vidéos longues
+        moy_sh = sh["total"] / sh["avec"] if sh["avec"] else 0
+        moy_lo = lo["total"] / lo["avec"] if lo["avec"] else 0
+        part_lo = 100 - part_shorts if total else 0
+        duel = f"""<div class="duel">
+<div class="tuile"><div class="valeur">{court(int(moy_lo))}</div><div class="libelle">vues gagnées en moyenne par vidéo longue</div><div class="detail">{lo["nb"]} vidéos longues</div></div>
+<div class="tuile"><div class="valeur">{court(int(moy_sh))}</div><div class="libelle">vues gagnées en moyenne par Short</div><div class="detail">{sh["nb"]} Shorts</div></div>
+</div>
+<div class="partage" role="img" aria-label="Part des vues gagnées : vidéos longues {part_lo:.0f} %, Shorts {part_shorts:.0f} %">
+<span class="seg-long" style="flex:{max(part_lo, 0.5):.1f}" title="Vidéos longues : {part_lo:.0f} % des vues gagnées"></span><span class="seg-short" style="flex:{max(part_shorts, 0.5):.1f}" title="Shorts : {part_shorts:.0f} % des vues gagnées"></span></div>
+<div class="legende"><span><i class="pastille long"></i>Vidéos longues {part_lo:.0f} %</span><span><i class="pastille short"></i>Shorts {part_shorts:.0f} %</span></div>"""
+        # courbes du top 5
+        courbes = "".join(f'<div class="ligne-courbe"><span class="rang-mini">{n}</span><a href="{lien_video(l["id"])}" target="_blank" rel="noopener" class="titre-mini">{html.escape(l["titre"])}</a>{sparkline(dn.courbe(l["id"]))}<span class="doux petit">{court(l["vues"])} vues</span></div>'
+                          for n, l in enumerate(lignes[:5], start=1))
+        panneaux.append(f"""<section data-panneau="{code}"{"" if numero == 0 else " hidden"}>
+<div class="tuiles">{tuiles}</div>
+<div class="grille-tdb">
+<div class="panneau-tdb large"><h2>La météo des rubriques {html.escape(nom_long)}</h2>{tableau_rubriques(dn.stats_rubriques(d, code))}</div>
+<div class="panneau-tdb"><h2>Shorts contre vidéos longues</h2>{duel}</div>
+<div class="panneau-tdb"><h2>Les courbes du Top 5</h2>{courbes}</div>
+</div>
+<h2>{titre_fusees}</h2><div class="cartes">{cartes_f}</div>
+<p><a href="pays/{code}.html">Voir le classement complet {html.escape(nom_long)}</a></p>
+</section>""")
+    # comparaison des pays : moyenne des vues gagnées par vidéo, rubrique par rubrique
+    stats_pays = {code: dn.stats_rubriques(d, code) for code, _, _ in PAYS}
+    rubriques = [r for r in RUBRIQUES + RUBRIQUES_EXCLUES + ["À classer"] if any(r in st for st in stats_pays.values())]
+    maxi = max((st[r]["moyenne"] or 0 for st in stats_pays.values() for r in st), default=0) or 1
+    lignes_cmp = []
+    for r in rubriques:
+        cases = []
+        for code, _, nom in PAYS:
+            st = stats_pays[code].get(r)
+            if not st or st["moyenne"] is None:
+                cases.append('<td class="n case vide-case">-</td>')
+                continue
+            intensite = 8 + int(72 * (max(st["moyenne"], 0) / maxi) ** 0.5)
+            cases.append(f'<td class="n case" style="--i:{intensite}%" title="{html.escape(r)} · {html.escape(nom)} : {nombre(int(st["moyenne"]))} vues gagnées en moyenne, {st["nb"]} vidéos">{court(int(st["moyenne"]))}</td>')
+        lignes_cmp.append(f"<tr><td>{html.escape(r)}</td>{''.join(cases)}</tr>")
+    comparaison = ('<div class="tableau-defile"><table class="stat-table carte-chaleur"><thead><tr><th>Rubrique</th>'
+                   + "".join(f'<th class="n">{html.escape(n)}</th>' for _, _, n in PAYS) + "</tr></thead><tbody>" + "".join(lignes_cmp)
+                   + '</tbody></table></div><p class="doux petit">Chaque case : vues gagnées en 7 jours, en moyenne par vidéo. Plus la case est foncée, plus la rubrique rapporte dans ce pays.</p>')
+    corps = f"""<div class="tdb">
+<div class="entete-tdb"><div><p class="surtitre">Baromètre YouTube</p><h1>Tableau de bord</h1>
+<p class="doux">Le {date_fr(d)} · ce qui monte, ce qui rapporte, et où. Tous les chiffres sont des vues gagnées, pas des totaux.</p></div></div>
+{onglets}
+{"".join(panneaux)}
+<div class="panneau-tdb"><h2>Comparaison des 5 pays</h2>{comparaison}</div>
+</div>"""
+    ecrire("tableau-de-bord.html", gabarit("Baromètre YouTube - Tableau de bord", corps, "", "tdb", d))
 
 
 def page_accelerations(dn, d):
@@ -629,12 +938,19 @@ def page_accelerations(dn, d):
 
 
 def pages_archives(dn):
+    """Fabrique les archives des 2 derniers jours (et des jours qui n'en ont pas encore).
+    Les archives plus anciennes, déjà fabriquées, ne sont plus touchées."""
+    dossier = os.path.join(DOSSIER_SITE, "archives")
+    existants = {n for n in os.listdir(dossier)} if os.path.isdir(dossier) else set()
+    for d in dn.dates:
+        if d in dn.dates[-2:] or d not in existants:
+            racine = "../../"
+            page_accueil(dn, d, racine, f"archives/{d}/index.html", f"Archives du {date_fr(d)}", archive=True)
+            for code, _, _ in PAYS:
+                page_pays(dn, d, code, racine, f"archives/{d}/{code}.html", archive=True)
+    toutes = sorted({n for n in os.listdir(dossier) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", n)} | set(dn.dates), reverse=True)
     blocs = []
-    for d in reversed(dn.dates):
-        racine = "../../"
-        page_accueil(dn, d, racine, f"archives/{d}/index.html", f"Archives du {date_fr(d)}", archive=True)
-        for code, _, _ in PAYS:
-            page_pays(dn, d, code, racine, f"archives/{d}/{code}.html", archive=True)
+    for d in toutes:
         liens = " · ".join(f'<a href="{d}/{c}.html">{n}</a>' for c, _, n in PAYS)
         blocs.append(f'<div class="carte"><div class="corps"><a class="titre" href="{d}/index.html">{date_fr(d)}</a><div class="petit doux">{liens}</div></div></div>')
     corps = '<h1>Archives</h1><p class="doux">Le classement de chaque jour relevé, pour chaque pays.</p><div class="jours">' + "".join(blocs) + "</div>"
@@ -659,6 +975,7 @@ def main():
     for code, _, _ in PAYS:
         page_pays(dn, d, code, "../", f"pays/{code}.html")
     page_accelerations(dn, d)
+    page_tableau_de_bord(dn, d)
     pages_archives(dn)
     print(f"Site fabriqué pour le {d} : {len(PAYS)} pays, {len(dn.dates)} jour(s) d'archives")
 
