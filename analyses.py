@@ -33,12 +33,14 @@ FICHIER_ETAT = os.path.join(DOSSIER_ANALYSES, "etat.json")
 MODELES = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 NB_QUI_MARCHENT = 3
 NB_QUI_MARCHENT_PAS = 3
-# La vidéo est analysée en entier. Si Gemini refuse (vidéo trop longue pour la limite gratuite),
-# on recommence avec le début et la fin seulement, et la fiche est marquée "analyse partielle"
-SECONDES_DEBUT = 600         # les 10 premières minutes
-SECONDES_FIN = 300           # les 5 dernières minutes
-DUREE_MINI_PARTIELLE = 900   # en dessous de 15 minutes, début + fin = toute la vidéo : pas de version partielle
-PAUSE_ENTRE_VIDEOS = 20      # secondes, pour rester sous la limite gratuite par minute
+# La vidéo est TOUJOURS regardée en entier. Une vidéo de plus de 10 minutes est découpée en tranches de 10 minutes
+# (chaque tranche tient largement dans la limite gratuite par minute). Gemini analyse chaque tranche
+# (ce qui marche, ce qui marche moins), puis il rédige la synthèse à partir de toutes les tranches. Si un seul morceau échoue, pas de fiche du tout :
+# on ne publie jamais une analyse faite sur une partie de la vidéo.
+SECONDES_PAR_MORCEAU = 600   # tranches de 10 minutes
+PAUSE_ENTRE_MORCEAUX = 25    # secondes entre deux tranches, pour rester sous la limite gratuite par minute
+PAUSE_ENTRE_VIDEOS = 65      # secondes entre deux vidéos
+METHODE = "tranches-10min"       # les fiches faites avant cette méthode sont refaites
 ESSAIS_PAR_MODELE = 3        # si Gemini est surchargé, on réessaie 3 fois avant de changer de modèle
 ATTENTE_SI_SURCHARGE = 30    # secondes d'attente avant un nouvel essai (puis 60)
 
@@ -111,19 +113,25 @@ def texte_chiffres(dn, l):
         f"- Vues gagnées en 7 jours : {l['gain_semaine'] if l['gain_semaine'] is not None else 'inconnu'}",
         f"- Vues gagnées en 24 h : {l['gain_jour'] if l['gain_jour'] is not None else 'inconnu'}",
     ]
-    if moyenne:
-        morceaux.append(f"- Moyenne de vues des vidéos de la chaîne : {moyenne} (cette vidéo en fait {l['mult']:.1f} fois)")
+    if l.get("moy_format"):
+        morceaux.append(f"- Moyenne de vues des {l['nb_format']} derniers {l['mot_format']} de la chaîne : {l['moy_format']} "
+                        f"(cette vidéo en fait {1 / l['rapport_format']:.0f} fois moins)")
+    elif moyenne:
+        morceaux.append(f"- Moyenne de vues de toutes les vidéos de la chaîne : {moyenne} (cette vidéo en fait {l['mult']:.1f} fois)")
     if l.get("rang"):
         morceaux.append(f"- Place dans le classement France VyouPulse : {l['rang']}")
     return "\n".join(morceaux)
 
 
-def demander_a_gemini(cle, lien, consigne, morceaux=None):
-    """morceaux = None pour toute la vidéo, sinon une liste de (début, fin) en secondes."""
-    if morceaux:
-        parties = [{"fileData": {"fileUri": lien}, "videoMetadata": {"startOffset": f"{a}s", "endOffset": f"{b}s"}} for a, b in morceaux]
-    else:
-        parties = [{"fileData": {"fileUri": lien}}]
+def demander_a_gemini(cle, consigne, lien=None, morceau=None):
+    """Envoie la consigne à Gemini, avec la vidéo (entière, ou le morceau (début, fin) en secondes) ou sans vidéo.
+    Renvoie (réponse JSON, modèle utilisé)."""
+    parties = []
+    if lien:
+        partie = {"fileData": {"fileUri": lien}}
+        if morceau:
+            partie["videoMetadata"] = {"startOffset": f"{morceau[0]}s", "endOffset": f"{morceau[1]}s"}
+        parties.append(partie)
     corps = {
         "contents": [{"parts": parties + [{"text": consigne}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4,
@@ -155,13 +163,54 @@ def demander_a_gemini(cle, lien, consigne, morceaux=None):
             continue
         try:
             texte = resultat["candidates"][0]["content"]["parts"][0]["text"]
-            fiche = json.loads(texte)
+            return json.loads(texte), modele
         except (KeyError, IndexError, ValueError):
             raise ErreurGemini("Réponse de Gemini illisible : " + json.dumps(resultat)[:300])
-        fiche = {k: fiche.get(k, "") for k in CLES}
-        fiche["modele"] = modele
-        return fiche
     raise derniere_erreur or ErreurGemini("Aucun modèle Gemini disponible")
+
+
+def mmss(secondes):
+    return f"{secondes // 60}:{secondes % 60:02d}"
+
+
+def duree_lisible(secondes):
+    h, m = divmod(secondes // 60, 60)
+    return f"{h} h {m:02d} min" if h else f"{m} min {secondes % 60:02d} s"
+
+
+def analyser_video(cle, l, consigne, duree):
+    """Toute la vidéo : d'un coup si elle dure 10 minutes ou moins, sinon tranche par tranche puis synthèse.
+    Renvoie (fiche, modèle, comment la vidéo a été regardée, analyses des tranches)."""
+    lien = page.lien_video(l["id"])
+    if duree <= SECONDES_PAR_MORCEAU:
+        reponse, modele = demander_a_gemini(cle, consigne, lien)
+        return reponse, modele, "Vidéo regardée en entier, d'un seul tenant", []
+    bornes = list(range(0, duree, SECONDES_PAR_MORCEAU))
+    notes, tranches = [], []
+    for i, debut in enumerate(bornes, start=1):
+        fin = min(duree, debut + SECONDES_PAR_MORCEAU)
+        if i > 1:
+            time.sleep(PAUSE_ENTRE_MORCEAUX)
+        consigne_morceau = (f"Tu regardes le morceau {i} sur {len(bornes)} (de {mmss(debut)} à {mmss(fin)}) de la vidéo YouTube "
+                            f"\"{l['titre']}\" de {l['chaine']}, qui dure {duree_lisible(duree)} en tout.\n"
+                            "Analyse cette tranche pour un analyste, de façon précise et factuelle. N'invente rien. Réponds en JSON avec ces clés :\n"
+                            "- \"resume\" : ce qui se passe dans cette tranche, avec les temps forts et leur minute (3 à 5 phrases)\n"
+                            "- \"ce_qui_marche\" : ce qui retient le spectateur dans cette tranche (rythme, humour, émotion, surprise, musique...)\n"
+                            "- \"ce_qui_marche_moins\" : ce qui pourrait le faire décrocher (longueurs, répétitions, moments creux...), ou une chaîne vide")
+        reponse, _ = demander_a_gemini(cle, consigne_morceau, lien, (debut, fin))
+        tranche = {"debut": debut, "fin": fin, "resume": reponse.get("resume", ""),
+                   "ce_qui_marche": reponse.get("ce_qui_marche", ""), "ce_qui_marche_moins": reponse.get("ce_qui_marche_moins", "")}
+        tranches.append(tranche)
+        notes.append(f"Tranche {i} ({mmss(debut)} à {mmss(fin)}) :\n- Ce qui se passe : {tranche['resume']}\n"
+                     f"- Ce qui marche : {tranche['ce_qui_marche']}\n- Ce qui marche moins : {tranche['ce_qui_marche_moins']}")
+        print(f"  tranche {i}/{len(bornes)} analysée")
+    time.sleep(5)
+    consigne_finale = (consigne + f"\n\nLa vidéo dure {duree_lisible(duree)}. Tu l'as regardée EN ENTIER, en {len(bornes)} tranches de 10 minutes. "
+                       "Voici ton analyse, tranche par tranche. Rédige la synthèse à partir de TOUTE la vidéo, pas seulement du début : "
+                       "dis ce qui a marché et ce qui a moins marché sur l'ensemble, et à quels moments :\n\n"
+                       + "\n\n".join(notes))
+    reponse, modele = demander_a_gemini(cle, consigne_finale)
+    return reponse, modele, f"Vidéo regardée en entier, en {len(bornes)} tranches de 10 minutes", tranches
 
 
 def main():
@@ -176,62 +225,54 @@ def main():
         print("Analyses : en attente de la clé Gemini.")
         return
     chemin = os.path.join(DOSSIER_ANALYSES, f"{d}.json")
-    deja = {f["video_id"]: f for f in lire_json(chemin, {}).get("fiches", []) if not f.get("erreur")}
+    # une vidéo déjà analysée aujourd'hui, en entier, n'est pas renvoyée (les anciennes fiches sont refaites)
+    deja = {f["video_id"]: f for f in lire_json(chemin, {}).get("fiches", [])
+            if not f.get("erreur") and f.get("methode") == METHODE}
     fiches = []
     erreurs = 0
-    partielles = 0
-    for n, l in enumerate(choisir_videos(dn, d)):
-        if l["id"] in deja:          # déjà analysée aujourd'hui : on ne repaie pas
+    premier_envoi = True
+    for l in choisir_videos(dn, d):
+        if l["id"] in deja:
             fiches.append(deja[l["id"]])
             continue
-        if n and fiches:
+        if not premier_envoi:
             time.sleep(PAUSE_ENTRE_VIDEOS)
+        premier_envoi = False
         marche = l["cas"] == "marche"
         consigne = GRILLE.format(
             question="pourquoi elle fait partie des vidéos qui gagnent le plus de vues en France cette semaine." if marche
-            else "pourquoi elle fait beaucoup moins de vues que les autres vidéos de sa chaîne.",
+            else f"pourquoi elle fait beaucoup moins de vues que les autres {l.get('mot_format', 'vidéos')} de sa chaîne.",
             verbe="marche" if marche else "marche moins bien que d'habitude",
             chiffres=texte_chiffres(dn, l), aujourdhui=d)
-        fiche = {"video_id": l["id"], "cas": l["cas"], "titre": l["titre"], "chaine": l["chaine"],
-                 "rubrique": l["rubrique"], "format": l["format"], "vues": l["vues"], "gain_semaine": l["gain_semaine"],
-                 "mult": l["mult"], "rang": l.get("rang"), "date": d}
         try:
             duree = int(dn.suivi.get(l["id"], {}).get("duree_s") or 0)
         except ValueError:
             duree = 0
-        lien = page.lien_video(l["id"])
+        fiche = {"video_id": l["id"], "cas": l["cas"], "titre": l["titre"], "chaine": l["chaine"],
+                 "rubrique": l["rubrique"], "format": l["format"], "vues": l["vues"], "gain_semaine": l["gain_semaine"],
+                 "mult": l["mult"], "rang": l.get("rang"), "date": d, "duree_s": duree, "methode": METHODE,
+                 "moy_format": l.get("moy_format"), "nb_format": l.get("nb_format"), "mot_format": l.get("mot_format"),
+                 "rapport_format": l.get("rapport_format")}
+        if not duree:
+            fiche["erreur"] = "Durée de la vidéo inconnue : impossible de garantir qu'elle sera regardée en entier"
+            erreurs += 1
+            fiches.append(fiche)
+            continue
         try:
-            fiche.update(demander_a_gemini(cle, lien, consigne))
-            fiche["partielle"] = ""
-            print(f"Analyse faite (vidéo entière) : {l['titre'][:60]}")
+            reponse, modele, vue, tranches = analyser_video(cle, l, consigne, duree)
+            fiche.update({k: reponse.get(k, "") for k in CLES})
+            fiche["modele"] = modele
+            fiche["vue"] = vue
+            fiche["tranches"] = tranches
+            print(f"Analyse faite ({vue}) : {l['titre'][:60]}")
         except ErreurGemini as erreur:
-            surcharge = erreur.code in (429, 500, 503)
-            if not surcharge and duree > DUREE_MINI_PARTIELLE:
-                # la vidéo entière n'est pas passée : on recommence avec le début et la fin
-                morceaux = [(0, SECONDES_DEBUT), (duree - SECONDES_FIN, duree)]
-                consigne_partielle = consigne + (f"\n\nATTENTION : tu ne vois que les {SECONDES_DEBUT // 60} premières minutes et les "
-                                                 f"{SECONDES_FIN // 60} dernières minutes de la vidéo (elle dure {duree // 60} minutes). "
-                                                 "Ne commente pas ce que tu n'as pas vu.")
-                try:
-                    fiche.update(demander_a_gemini(cle, lien, consigne_partielle, morceaux))
-                    fiche["partielle"] = (f"Analyse partielle : seulement les {SECONDES_DEBUT // 60} premières et les {SECONDES_FIN // 60} dernières minutes "
-                                          f"(vidéo de {duree // 60} min). La vidéo entière a été refusée : {str(erreur)[:120]}")
-                    partielles += 1
-                    print(f"Analyse PARTIELLE (début + fin) : {l['titre'][:60]}")
-                except ErreurGemini as erreur2:
-                    fiche["erreur"] = f"Vidéo entière refusée ({str(erreur)[:150]}), puis début + fin refusés ({str(erreur2)[:150]})"
-                    erreurs += 1
-                    print(f"Analyse impossible ({l['titre'][:40]}) : {erreur2}")
-            else:
-                fiche["erreur"] = str(erreur)
-                erreurs += 1
-                print(f"Analyse impossible ({l['titre'][:40]}) : {erreur}")
+            fiche["erreur"] = f"Analyse non publiée : la vidéo n'a pas pu être regardée en entier. {erreur}"
+            erreurs += 1
+            print(f"Analyse impossible ({l['titre'][:40]}) : {erreur}")
         fiches.append(fiche)
     ecrire_json(chemin, {"date": d, "fiches": fiches})
     etat = "actif" if erreurs < len(fiches) else "erreur"
-    partielles_total = sum(1 for f in fiches if f.get("partielle") and not f.get("erreur"))
-    detail = f"{len(fiches) - erreurs} analyses réussies" + (f" (dont {partielles_total} partielle{'s' if partielles_total > 1 else ''} : début + fin)" if partielles_total else "") + f", {erreurs} en erreur"
-    ecrire_json(FICHIER_ETAT, {"etat": etat, "detail": detail, "maj_le": d})
+    ecrire_json(FICHIER_ETAT, {"etat": etat, "detail": f"{len(fiches) - erreurs} analyses réussies (vidéos regardées en entier), {erreurs} en erreur", "maj_le": d})
     if erreurs == len(fiches) and fiches:
         sys.exit("Toutes les analyses ont échoué.")
 

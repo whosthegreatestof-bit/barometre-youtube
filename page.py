@@ -792,6 +792,10 @@ a.kpi-lien:hover{border-color:var(--accent);text-decoration:none;transform:trans
 .flop-piste{height:6px;background:var(--fond);border-radius:3px;overflow:hidden}
 .flop-barre{display:block;height:100%;border-radius:0 3px 3px 0}.flop-barre.video{background:var(--descend)}.flop-barre.habitude{background:var(--s-autres)}
 @media (max-width:600px){.flop{grid-template-columns:96px minmax(0,1fr)}.flop img{width:96px}}
+.an-duree{font-size:13px;color:var(--doux);margin-top:4px}.an-duree b{color:var(--monte);font-weight:700}
+.an-tranches{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.an-tranche{background:var(--fond);border-radius:10px;padding:10px 12px;font-size:14px}.an-script .an-tranche p{margin:4px 0 0;padding:0;background:none}
+.an-plus{color:var(--monte)}.an-moins{color:var(--descend)}
 .an-partielle{margin:0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--descend) 12%,transparent);color:var(--descend);font-weight:600;font-size:13px}
 .kpis-3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.kpis-3{grid-template-columns:1fr}}
 .rs-ligne{grid-template-columns:28px minmax(0,1fr) 90px}
@@ -1176,14 +1180,48 @@ def moyenne_chaine(dn, chaine_id):
         return None
 
 
+NB_MIN_COMPARAISON = 5   # il faut au moins 5 vidéos du même format sur la chaîne pour comparer
+_FORMATS_CHAINES = None
+
+
+def formats_chaines():
+    """La moyenne de chaque chaîne format par format (fichier rempli par moyennes_formats.py)."""
+    global _FORMATS_CHAINES
+    if _FORMATS_CHAINES is None:
+        _FORMATS_CHAINES = {r["chaine_id"]: r for r in lire_csv(os.path.join(DOSSIER, "data", "chaines_formats.csv"))}
+    return _FORMATS_CHAINES
+
+
+def moyenne_meme_format(l):
+    """La moyenne de vues des vidéos du même format sur la même chaîne : (moyenne, nombre de vidéos, mot)."""
+    r = formats_chaines().get(l["chaine_id"])
+    if not r:
+        return None, 0, ""
+    cle, nb, mot = ("moy_shorts", "nb_shorts", "Shorts") if l["format"] == "Short" else ("moy_longues", "nb_longues", "vidéos longues")
+    try:
+        return int(r[cle]), int(r[nb]), mot
+    except (KeyError, ValueError):
+        return None, 0, mot
+
+
 def flops(dn, d, code, limite=None):
-    """Les vidéos du pays qui font au moins 5 fois moins de vues que la moyenne habituelle de leur chaîne,
-    en ligne depuis au moins 3 jours. Une seule vidéo par chaîne (la pire), de la plus forte déception à la moins forte."""
+    """Les vidéos du pays qui font au moins 5 fois moins de vues que les vidéos DU MÊME FORMAT de leur chaîne
+    (un Short comparé aux Shorts, une vidéo longue aux vidéos longues), en ligne depuis au moins 3 jours.
+    Une seule vidéo par chaîne (la pire), de la plus forte déception à la moins forte."""
     borne = (date.fromisoformat(d) - timedelta(days=AGE_MIN_FLOP)).isoformat()
-    candidats = [l for l in dn.lignes(d, code)
-                 if l["mult"] is not None and l["mult"] <= SEUIL_FLOP and l["rubrique"] != "Bande-annonce (exclue)"
-                 and l["format"] != "Direct" and l["publiee"][:10] and l["publiee"][:10] <= borne]
-    candidats.sort(key=lambda l: l["mult"])
+    candidats = []
+    for l in dn.lignes(d, code):
+        if l["rubrique"] == "Bande-annonce (exclue)" or l["format"] not in ("Short", "Vidéo longue"):
+            continue
+        if not l["publiee"][:10] or l["publiee"][:10] > borne or not l["vues"]:
+            continue
+        moy, nb, mot = moyenne_meme_format(l)
+        if not moy or nb < NB_MIN_COMPARAISON:
+            continue
+        rapport = l["vues"] / moy
+        if rapport <= SEUIL_FLOP:
+            candidats.append(dict(l, rapport_format=rapport, moy_format=moy, nb_format=nb, mot_format=mot))
+    candidats.sort(key=lambda l: l["rapport_format"])
     res, chaines = [], set()
     for l in candidats:
         if l["chaine_id"] in chaines:
@@ -1199,16 +1237,17 @@ def bloc_flops(dn, items, vide="Aucun flop repéré aujourd'hui."):
         return f'<p class="vide-bloc">{html.escape(vide)}</p>'
     lignes = []
     for l in items:
-        moy = moyenne_chaine(dn, l["chaine_id"]) or 0
-        fois = (1 / l["mult"]) if l["mult"] else 0
+        moy = l["moy_format"]
+        fois = (1 / l["rapport_format"]) if l["rapport_format"] else 0
         part = max(1, int(100 * l["vues"] / moy)) if moy else 1
         fois_txt = f"{fois:.0f} fois moins" if fois < 1000 else "plus de 1 000 fois moins"
         lignes.append(f"""<a class="flop" href="{lien_video(l["id"])}" target="_blank" rel="noopener">
 <img src="{miniature(l["id"])}" alt="" loading="lazy" width="128" height="72">
 <span class="flop-texte"><span class="flop-fois">{fois_txt}</span><span class="flop-titre">{html.escape(l["titre"])}</span>
 <span class="flop-meta">{html.escape(l["chaine"])} · {html.escape(l["format"])} · en ligne depuis le {date_fr(l["publiee"])}</span>
+<span class="flop-meta">comparée à la moyenne de ses {l["nb_format"]} derniers {l["mot_format"]}</span>
 <span class="flop-barres"><span class="flop-ligne"><span class="flop-nom">cette vidéo</span><span class="flop-piste"><span class="flop-barre video" style="width:{min(100, part)}%"></span></span><b>{court(l["vues"])}</b></span>
-<span class="flop-ligne"><span class="flop-nom">d'habitude</span><span class="flop-piste"><span class="flop-barre habitude" style="width:100%"></span></span><b>{court(int(moy))}</b></span></span></span></a>""")
+<span class="flop-ligne"><span class="flop-nom">ses {html.escape(l["mot_format"].split()[0].lower())}</span><span class="flop-piste"><span class="flop-barre habitude" style="width:100%"></span></span><b>{court(int(moy))}</b></span></span></span></a>""")
     return '<div class="flops">' + "".join(lignes) + "</div>"
 
 
@@ -1223,18 +1262,18 @@ def page_flops(dn, d):
         contenu = (f'<div class="duo"><div class="rapport-carte">{bloc_flops(dn, items[:moitie])}</div><div class="rapport-carte">{bloc_flops(dn, items[moitie:])}</div></div>'
                    if len(items) > 1 else f'<div class="rapport-carte">{bloc_flops(dn, items)}</div>')
         panneaux.append(f"""<section data-panneau="{code}"{"" if numero == 0 else " hidden"}>
-<section class="bloc-titre"><h2>{DRAPEAUX[code]} {html.escape(nom)}</h2><p>{len(tous)} vidéo{"s" if len(tous) > 1 else ""} très en dessous de la moyenne habituelle de leur youtubeur, de la plus forte déception à la moins forte (une par chaîne)</p></section>
+<section class="bloc-titre"><h2>{DRAPEAUX[code]} {html.escape(nom)}</h2><p>{len(tous)} vidéo{"s" if len(tous) > 1 else ""} très en dessous des vidéos du même format de leur youtubeur, de la plus forte déception à la moins forte (une par chaîne)</p></section>
 {contenu}
 </section>""")
     corps = bandeau(f"Flops · {date_fr(d)}", "Les vidéos qui déçoivent",
-                    f"Des vidéos qui font au moins {round(1 / SEUIL_FLOP)} fois moins de vues que la moyenne habituelle de leur youtubeur, "
+                    f"Des vidéos qui font au moins {round(1 / SEUIL_FLOP)} fois moins de vues que les vidéos du même format de leur youtubeur (un Short comparé à ses Shorts, une vidéo longue à ses vidéos longues), "
                     f"alors qu'elles sont en ligne depuis au moins {AGE_MIN_FLOP} jours. Le miroir des pépites : comprendre ce qui ne prend pas.",
                     chiffre_bandeau(str(total), "flops repérés", "dans les 5 pays"))
     corps += f"""
 {onglets_pays("onglets-page")}
 {"".join(panneaux)}
-<p class="doux petit">La moyenne habituelle d'un youtubeur = toutes les vues de sa chaîne divisées par son nombre de vidéos. C'est une estimation :
-elle mélange les Shorts et les vidéos longues, et les vieux succès la tirent vers le haut. Les analyses détaillées de certains flops sont sur la page <a href="analyses.html"><b>Analyses</b></a>.</p>"""
+<p class="doux petit">La comparaison se fait avec les 50 dernières vidéos de la chaîne, format par format, sans celles de moins de 7 jours ni les directs.
+Une chaîne qui a moins de {NB_MIN_COMPARAISON} vidéos du même format n'est pas jugée. Les analyses détaillées de certains flops sont sur la page <a href="analyses.html"><b>Analyses</b></a>.</p>"""
     ecrire("flops.html", gabarit("VyouPulse - Flops", corps, "", "flops", d))
 
 
@@ -1637,7 +1676,7 @@ def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui"
 <div class="rapport-carte"><div class="rc-entete"><div><h3>Les pépites</h3><p>Des vidéos qui écrasent la moyenne habituelle de leur chaîne</p></div><a class="rc-lien" href="{racine}accelerations.html">Toutes →</a></div>{pepites}</div>
 </section>
 
-<section class="rapport-carte"><div class="rc-entete"><div><h3>Les flops</h3><p>Des vidéos qui font au moins 5 fois moins de vues que la moyenne habituelle de leur youtubeur</p></div>{"" if archive else f'<a class="rc-lien" href="{racine}flops.html">Tous ({len(flops_fr)}) →</a>'}</div>{flops_html}</section>
+<section class="rapport-carte"><div class="rc-entete"><div><h3>Les flops</h3><p>Des vidéos qui font au moins 5 fois moins de vues que les vidéos du même format de leur youtubeur</p></div>{"" if archive else f'<a class="rc-lien" href="{racine}flops.html">Tous ({len(flops_fr)}) →</a>'}</div>{flops_html}</section>
 
 <section class="rapport-carte"><div class="rc-entete"><div><h3>Le N°1 de la semaine dans chaque pays</h3><p>Vues gagnées en 7 jours, dans la langue de chaque pays</p></div></div>{monde}</section>
 
@@ -2141,10 +2180,17 @@ def fiche_analyse(f):
         chiffre += f' · n°{f["rang"]} en France' if f.get("rang") else ""
     else:
         chiffre = f'{court(f.get("vues") or 0)} vues · {str(round(f["mult"], 2)).replace(".", ",")} fois la moyenne de sa chaîne' if f.get("mult") is not None else ""
+    duree_txt = ""
+    if f.get("duree_s"):
+        dsec = int(f["duree_s"])
+        h, m = divmod(dsec // 60, 60)
+        duree_txt = f'<div class="an-duree">Durée : {f"{h} h {m:02d} min" if h else f"{m} min {dsec % 60:02d} s"}'
+        duree_txt += f' · <b>{html.escape(f["vue"])}</b>' if f.get("vue") else ""
+        duree_txt += "</div>"
     entete = f"""<div class="an-entete"><a href="{lien}" target="_blank" rel="noopener"><img src="{miniature(f["video_id"])}" alt="" loading="lazy" width="200" height="112"></a>
 <div>{badge}<a class="an-titre" href="{lien}" target="_blank" rel="noopener">{html.escape(f.get("titre", ""))}</a>
 <div class="doux petit">{html.escape(f.get("chaine", ""))} · {html.escape(f.get("rubrique", ""))} · {html.escape(f.get("format", ""))}</div>
-<div class="an-chiffre">{chiffre}</div></div></div>"""
+<div class="an-chiffre">{chiffre}</div>{duree_txt}</div></div>"""
     if f.get("erreur"):
         return f'<article class="rapport-carte an-fiche">{entete}<p class="vide-bloc">Analyse impossible : {html.escape(f["erreur"])}</p></article>'
     def bloc(titre, cle):
@@ -2154,6 +2200,16 @@ def fiche_analyse(f):
         lecons = [lecons]
     lecons_html = "".join(f"<li>{html.escape(str(x))}</li>" for x in lecons)
     incertitudes = f'<p class="doux petit">À vérifier : {html.escape(str(f["incertitudes"]))}</p>' if f.get("incertitudes") else ""
+    tranches = f.get("tranches") or []
+    def ms(x):
+        h, reste = divmod(int(x), 3600)
+        return f"{h} h {reste // 60:02d}" if h else f"{reste // 60} min"
+    tranches_html = ("".join(
+        f'<div class="an-tranche"><h4>{ms(t["debut"])} à {ms(t["fin"])}</h4><p>{html.escape(str(t.get("resume") or ""))}</p>'
+        + (f'<p class="an-plus">+ {html.escape(str(t["ce_qui_marche"]))}</p>' if t.get("ce_qui_marche") else "")
+        + (f'<p class="an-moins">− {html.escape(str(t["ce_qui_marche_moins"]))}</p>' if t.get("ce_qui_marche_moins") else "")
+        + "</div>" for t in tranches))
+    tranches_html = f'<details class="an-script"><summary>L\u2019analyse tranche par tranche ({len(tranches)} tranches de 10 minutes)</summary><div class="an-tranches">{tranches_html}</div></details>' if tranches else ""
     lecons_bloc = f'<div class="an-lecons"><h4>À retenir</h4><ul>{lecons_html}</ul></div>' if lecons_html else ""
     script = f'<details class="an-script"><summary>Texte de 60 secondes pour une vidéo VyouPulse</summary><p>{html.escape(str(f["script_60s"]))}</p></details>' if f.get("script_60s") else ""
     return f"""<article class="rapport-carte an-fiche">{entete}
@@ -2163,6 +2219,7 @@ def fiche_analyse(f):
 <div class="an-grille">{bloc("Les 5 premières secondes", "accroche")}{bloc("Format et rythme", "format_rythme")}{bloc("Sujet et émotion", "sujet_emotion")}{bloc("Titre et promesse", "titre_promesse")}</div>
 {lecons_bloc}
 {script}
+{tranches_html}
 {incertitudes}
 <p class="doux petit">Analyse générée par l'IA Gemini ({html.escape(f.get("modele", ""))}) le {date_fr(f.get("date", ""))}. À relire avant publication : une IA peut se tromper.</p>
 </article>"""
