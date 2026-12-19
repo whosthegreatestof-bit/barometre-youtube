@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>Baromètre YouTube - Archives</title>
-<link rel="stylesheet" href="../style.css?v=3277d4a3">
+<link rel="stylesheet" href="../style.css?v=4fdac28a">
 </head>
 <body>
 <header class="haut"><div class="dedans">
@@ -14,16 +14,36 @@
 <span class="doux petit">Mis à jour le 19/12/2026</span>
 </div></header>
 <main>
-<h1>Archives</h1><p class="doux">Le classement de chaque jour relevé, pour chaque pays.</p><div class="jours"><div class="carte"><div class="corps"><a class="titre" href="2026-12-19/index.html">19/12/2026</a><div class="petit doux"><a href="2026-12-19/FR.html">France</a> · <a href="2026-12-19/US.html">États-Unis</a> · <a href="2026-12-19/GB.html">Royaume-Uni</a> · <a href="2026-12-19/BR.html">Brésil</a> · <a href="2026-12-19/IN.html">Inde</a></div></div></div><div class="carte"><div class="corps"><a class="titre" href="2026-12-18/index.html">18/12/2026</a><div class="petit doux"><a href="2026-12-18/FR.html">France</a> · <a href="2026-12-18/US.html">États-Unis</a> · <a href="2026-12-18/GB.html">Royaume-Uni</a> · <a href="2026-12-18/BR.html">Brésil</a> · <a href="2026-12-18/IN.html">Inde</a></div></div></div></div>
+<section class="page-hero">
+<div class="ph-texte"><p class="surtitre">Archives</p><h1>Chaque jour relevé, gardé</h1><p class="hero-promesse">Le rapport et le classement de chaque pays, tels qu'ils étaient ce jour-là. Rien n'est effacé.</p></div>
+<div class="ph-droite"><div class="ph-chiffre">2</div><div class="ph-libelle">jours archivés</div></div>
+</section><div class="jours"><div class="rapport-carte jour-carte"><a class="jour-titre" href="2026-12-19/index.html">19/12/2026 →</a><p class="doux petit">Le rapport du jour, puis le classement de chaque pays</p><div class="puces"><a class="puce" href="2026-12-19/FR.html">🇫🇷 France</a><a class="puce" href="2026-12-19/US.html">🇺🇸 États-Unis</a><a class="puce" href="2026-12-19/GB.html">🇬🇧 Royaume-Uni</a><a class="puce" href="2026-12-19/BR.html">🇧🇷 Brésil</a><a class="puce" href="2026-12-19/IN.html">🇮🇳 Inde</a></div></div><div class="rapport-carte jour-carte"><a class="jour-titre" href="2026-12-18/index.html">18/12/2026 →</a><p class="doux petit">Le rapport du jour, puis le classement de chaque pays</p><div class="puces"><a class="puce" href="2026-12-18/FR.html">🇫🇷 France</a><a class="puce" href="2026-12-18/US.html">🇺🇸 États-Unis</a><a class="puce" href="2026-12-18/GB.html">🇬🇧 Royaume-Uni</a><a class="puce" href="2026-12-18/BR.html">🇧🇷 Brésil</a><a class="puce" href="2026-12-18/IN.html">🇮🇳 Inde</a></div></div></div>
 </main>
 <footer><a href="../chaines-suivies.html"><b>Chaînes suivies</b></a> · Données : API YouTube Data, relevées une fois par jour. Les vidéos viennent des listes "populaires" de YouTube
 dans chaque pays et de la liste des chaînes suivies, filtrées par langue. Les vues sont des vues mondiales. "×N" compare les vues de la vidéo
 à la moyenne de sa chaîne (vues totales divisées par le nombre de vidéos) : c'est une estimation.</footer>
 <script>
+function lireAdresse() { return new URLSearchParams(location.hash.slice(1)); }
+// les onglets par pays : un clic montre le bon panneau ; l'adresse peut en choisir un (#pays=US)
+document.querySelectorAll('[data-onglets]').forEach(function (zone) {
+  var boutons = zone.querySelectorAll('[data-onglet]');
+  function ouvrir(code) {
+    var b = zone.querySelector('[data-onglet="' + code + '"]');
+    if (!b) return;
+    boutons.forEach(function (x) { x.classList.toggle('actif', x === b); });
+    document.querySelectorAll('[data-panneau]').forEach(function (p) { p.hidden = p.dataset.panneau !== code; });
+  }
+  boutons.forEach(function (b) { b.addEventListener('click', function () { ouvrir(b.dataset.onglet); }); });
+  function depuisAdresse() { var code = lireAdresse().get('pays'); if (code) ouvrir(code); }
+  depuisAdresse();
+  window.addEventListener('hashchange', depuisAdresse);
+});
+// les classements filtrables
+var blocs = [];
 document.querySelectorAll('.liste[data-filtrable]').forEach(function (liste) {
   var bloc = liste.closest('.bloc'), choix = {rubrique: '', format: ''}, tout = false;
   var max = parseInt(liste.dataset.visibles || '0', 10);
-  var plus = bloc.querySelector('.plus');
+  var plus = bloc.querySelector('.plus'), plusRub = bloc.querySelector('.plus-rubriques');
   function maj() {
     var n = 0;
     liste.querySelectorAll('.rangee:not(.entete)').forEach(function (r) {
@@ -36,40 +56,57 @@ document.querySelectorAll('.liste[data-filtrable]').forEach(function (liste) {
     var rien = bloc.querySelector('.rien');
     if (rien) rien.hidden = n > 0;
   }
+  function montrerRubriques() {
+    bloc.querySelectorAll('.puce-extra').forEach(function (p) { p.hidden = false; });
+    if (plusRub) plusRub.hidden = true;
+  }
+  function choisir(type, valeur) {
+    var groupe = bloc.querySelector('.filtres[data-type="' + type + '"]');
+    if (!groupe) return false;
+    var cible = null;
+    groupe.querySelectorAll('.puce[data-filtre]').forEach(function (p) { if (p.dataset.filtre === valeur) cible = p; });
+    if (!cible) return false;
+    groupe.querySelectorAll('.puce[data-filtre]').forEach(function (q) { q.classList.toggle('actif', q === cible); });
+    if (cible.hidden) montrerRubriques();
+    choix[type] = valeur;
+    return true;
+  }
   bloc.querySelectorAll('.filtres').forEach(function (groupe) {
-    var puces = groupe.querySelectorAll('.puce');
-    puces.forEach(function (p) {
-      p.addEventListener('click', function () {
-        choix[groupe.dataset.type] = p.dataset.filtre;
-        puces.forEach(function (q) { q.classList.toggle('actif', q === p); });
-        maj();
-      });
+    groupe.querySelectorAll('.puce[data-filtre]').forEach(function (p) {
+      p.addEventListener('click', function () { choisir(groupe.dataset.type, p.dataset.filtre); maj(); });
     });
   });
   if (plus) plus.addEventListener('click', function () { tout = true; maj(); });
-  // filtre demandé dans l'adresse, par exemple pays/FR.html#rubrique=Sport
-  var demande = new URLSearchParams(location.hash.slice(1));
-  ['rubrique', 'format'].forEach(function (type) {
-    var valeur = demande.get(type);
-    if (!valeur) return;
-    var groupe = bloc.querySelector('.filtres[data-type="' + type + '"]');
-    if (!groupe) return;
-    groupe.querySelectorAll('.puce').forEach(function (p) {
-      var choisi = p.dataset.filtre === valeur;
-      p.classList.toggle('actif', choisi);
-      if (choisi) choix[type] = valeur;
+  if (plusRub) plusRub.addEventListener('click', montrerRubriques);
+  function depuisAdresse() {
+    var demande = lireAdresse(), change = false;
+    if (!demande.has('rubrique') && !demande.has('format')) { maj(); return false; }
+    // le filtre que l'adresse ne précise pas revient à "Toutes" / "Tous"
+    ['rubrique', 'format'].forEach(function (type) {
+      if (choisir(type, demande.has(type) ? demande.get(type) : '')) change = true;
     });
-  });
-  maj();
+    maj();
+    return change;
+  }
+  blocs.push({bloc: bloc, depuisAdresse: depuisAdresse});
 });
-document.querySelectorAll('[data-onglets]').forEach(function (zone) {
-  var boutons = zone.querySelectorAll('[data-onglet]');
-  boutons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      boutons.forEach(function (x) { x.classList.toggle('actif', x === b); });
-      document.querySelectorAll('[data-panneau]').forEach(function (p) { p.hidden = p.dataset.panneau !== b.dataset.onglet; });
-    });
+// filtre demandé dans l'adresse (par exemple pays/FR.html#rubrique=Sport) : on filtre et on descend jusqu'au classement
+function appliquerAdresse() {
+  var premier = null;
+  blocs.forEach(function (b) {
+    if (b.depuisAdresse() && !premier && !b.bloc.closest('[hidden]')) premier = b.bloc;
   });
+  if (premier) {
+    var carte = premier.closest('.rapport-carte') || premier;
+    setTimeout(function () { carte.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 50);
+  }
+}
+appliquerAdresse();
+window.addEventListener('hashchange', appliquerAdresse);
+// un lien de filtre recliqué alors que l'adresse n'a pas changé : on refiltre quand même
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a[href^="#"]');
+  if (a && a.getAttribute('href').indexOf('=') > 0 && a.getAttribute('href') === location.hash) { e.preventDefault(); appliquerAdresse(); }
 });
 </script>
 </body>
