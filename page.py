@@ -12,6 +12,7 @@ GitHub Pages publie ensuite ce dossier sur internet.
 
 import csv
 import glob
+import urllib.parse
 import html
 import os
 import re
@@ -528,13 +529,17 @@ button.puce{font:inherit;cursor:pointer;color:var(--texte)}
 @media (max-width:700px){.podium{grid-template-columns:1fr}.marche-socle{display:none}.marche-1{order:-1}}
 .anneau-zone{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:center}
 .anneau{width:100%;max-width:240px}
-.anneau-valeur{font-size:22px;font-weight:900;fill:var(--texte)}.anneau-libelle{font-size:10px;fill:var(--doux)}
+.anneau-valeur{font-size:22px;font-weight:900;fill:var(--texte);pointer-events:none}.anneau-libelle{font-size:10px;fill:var(--doux);pointer-events:none}
 .legende-anneau{list-style:none;margin:0;padding:0}
-.legende-anneau li{display:grid;grid-template-columns:14px minmax(0,1fr) 52px 110px 80px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--ligne);font-size:14px}
+.legende-anneau li{border-top:1px solid var(--ligne)}
+.leg-lien{display:grid;grid-template-columns:14px minmax(0,1fr) 52px 110px 80px 18px;gap:10px;align-items:center;padding:7px 6px;font-size:14px;color:inherit;text-decoration:none;border-radius:8px}
+.leg-lien:hover{background:var(--fond);text-decoration:none}.leg-lien:hover .leg-nom{text-decoration:underline}
+.leg-fleche{color:var(--doux);text-align:right}.leg-lien:hover .leg-fleche{color:var(--accent)}
+.anneau .arc{cursor:pointer;transition:stroke-width .15s}.anneau a:hover .arc{stroke-width:34}
 .legende-anneau li:first-child{border-top:0}
 .pastille-r{width:12px;height:12px;border-radius:3px}
 .leg-part{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}.leg-moy,.leg-nb{color:var(--doux);text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
-@media (max-width:700px){.anneau-zone{grid-template-columns:1fr}.anneau{margin:0 auto}.legende-anneau li{grid-template-columns:14px minmax(0,1fr) 46px 90px}.leg-nb{display:none}}
+@media (max-width:700px){.anneau-zone{grid-template-columns:1fr}.anneau{margin:0 auto}.leg-lien{grid-template-columns:14px minmax(0,1fr) 46px 90px 14px}.leg-nb{display:none}}
 .barres-classement{display:flex;flex-direction:column;gap:4px}
 .bc-ligne{display:grid;grid-template-columns:22px minmax(0,1fr) 70px;gap:10px;align-items:center;padding:4px 0}
 .bc-rang{font-weight:800;color:var(--doux);text-align:center}.bc-ligne:nth-child(-n+3) .bc-rang{color:var(--accent)}
@@ -847,6 +852,19 @@ document.querySelectorAll('.liste[data-filtrable]').forEach(function (liste) {
     });
   });
   if (plus) plus.addEventListener('click', function () { tout = true; maj(); });
+  // filtre demandé dans l'adresse, par exemple pays/FR.html#rubrique=Sport
+  var demande = new URLSearchParams(location.hash.slice(1));
+  ['rubrique', 'format'].forEach(function (type) {
+    var valeur = demande.get(type);
+    if (!valeur) return;
+    var groupe = bloc.querySelector('.filtres[data-type="' + type + '"]');
+    if (!groupe) return;
+    groupe.querySelectorAll('.puce').forEach(function (p) {
+      var choisi = p.dataset.filtre === valeur;
+      p.classList.toggle('actif', choisi);
+      if (choisi) choix[type] = valeur;
+    });
+  });
   maj();
 });
 document.querySelectorAll('[data-onglets]').forEach(function (zone) {
@@ -1035,7 +1053,7 @@ COULEURS_RUBRIQUES = {
 }
 
 
-def graphique_anneau(rub, total):
+def graphique_anneau(rub, total, lien_classement=""):
     """Le graphique en anneau des rubriques : 7 rubriques avec une couleur fixe, le reste en "Autres"."""
     if not total:
         return '<p class="vide-bloc">Pas encore de chiffres.</p>'
@@ -1054,13 +1072,15 @@ def graphique_anneau(rub, total):
         longueur = tour * valeur / total
         trait = max(0.0, longueur - 2)
         part = valeur / total * 100
-        arcs.append(f'<circle r="{rayon}" cx="90" cy="90" fill="none" stroke="{couleur}" stroke-width="28" '
+        cible_arc = lien_classement + ("" if nom == "Autres rubriques" else "#rubrique=" + urllib.parse.quote(nom))
+        arcs.append(f'<a href="{cible_arc}"><circle class="arc" r="{rayon}" cx="90" cy="90" fill="none" stroke="{couleur}" stroke-width="28" '
                     f'stroke-dasharray="{trait:.2f} {tour - trait:.2f}" stroke-dashoffset="{-debut:.2f}" transform="rotate(-90 90 90)">'
-                    f'<title>{html.escape(nom)} : {part:.0f} % des vues gagnées ({nombre(valeur)} vues, {nb} vidéos)</title></circle>')
+                    f'<title>{html.escape(nom)} : {part:.0f} % des vues gagnées ({nombre(valeur)} vues, {nb} vidéos). Cliquer pour voir le classement</title></circle></a>')
         debut += longueur
         moyenne = court(int(valeur / nb)) if nb else "-"
-        legende.append(f'<li><span class="pastille-r" style="background:{couleur}"></span><span class="leg-nom">{html.escape(nom)}</span>'
-                       f'<span class="leg-part">{part:.0f} %</span><span class="leg-moy">{moyenne} / vidéo</span><span class="leg-nb">{nb} vidéos</span></li>')
+        cible = lien_classement + ("" if nom == "Autres rubriques" else "#rubrique=" + urllib.parse.quote(nom))
+        legende.append(f'<li><a class="leg-lien" href="{cible}" title="Voir le classement {html.escape(nom)}"><span class="pastille-r" style="background:{couleur}"></span><span class="leg-nom">{html.escape(nom)}</span>'
+                       f'<span class="leg-part">{part:.0f} %</span><span class="leg-moy">{moyenne} / vidéo</span><span class="leg-nb">{nb} vidéos</span><span class="leg-fleche">→</span></a></li>')
     return f"""<div class="anneau-zone">
 <svg class="anneau" viewBox="0 0 180 180" role="img" aria-label="Répartition des vues gagnées par rubrique">{"".join(arcs)}
 <text x="90" y="86" text-anchor="middle" class="anneau-valeur">{court(total)}</text>
@@ -1193,7 +1213,7 @@ def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui"
         r["total"] += max(0, l["gain_semaine"])
         r["nb"] += 1
     rub = sorted(par_rub.items(), key=lambda kv: kv[1]["total"], reverse=True)
-    anneau = graphique_anneau(rub, total_sem)
+    anneau = graphique_anneau(rub, total_sem, lien_pays)
 
     # --- le message clé
     messages = []
