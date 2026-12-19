@@ -778,6 +778,21 @@ a.kpi-lien:hover{border-color:var(--accent);text-decoration:none;transform:trans
 .an-lecons ul{margin:4px 0 0;padding-left:20px}
 .an-script summary{cursor:pointer;font-weight:600}.an-script p{margin-top:8px;padding:12px;background:var(--fond);border-radius:10px;white-space:pre-line}
 @media (max-width:700px){.an-entete{grid-template-columns:1fr}.an-entete img{width:100%}.an-grille{grid-template-columns:1fr}}
+.flops{display:flex;flex-direction:column;gap:10px}
+.flop{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;color:inherit;text-decoration:none;padding:6px;border-radius:12px}
+.flop:hover{background:var(--fond);text-decoration:none}
+.flop img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--ligne)}
+.flop-texte{display:flex;flex-direction:column;gap:3px;min-width:0}
+.flop-fois{font-size:18px;font-weight:900;color:var(--descend);line-height:1.1}
+.flop-titre{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flop-meta{font-size:12px;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flop-barres{display:flex;flex-direction:column;gap:3px;margin-top:2px}
+.flop-ligne{display:grid;grid-template-columns:76px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:12px}
+.flop-nom{color:var(--doux)}.flop-ligne b{text-align:right;font-variant-numeric:tabular-nums}
+.flop-piste{height:6px;background:var(--fond);border-radius:3px;overflow:hidden}
+.flop-barre{display:block;height:100%;border-radius:0 3px 3px 0}.flop-barre.video{background:var(--descend)}.flop-barre.habitude{background:var(--s-autres)}
+@media (max-width:600px){.flop{grid-template-columns:96px minmax(0,1fr)}.flop img{width:96px}}
+.an-partielle{margin:0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--descend) 12%,transparent);color:var(--descend);font-weight:600;font-size:13px}
 .kpis-3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.kpis-3{grid-template-columns:1fr}}
 .rs-ligne{grid-template-columns:28px minmax(0,1fr) 90px}
 .kpi .statut{font-size:14px}
@@ -820,7 +835,7 @@ VERSION_STYLE = hashlib.md5(STYLE.encode("utf-8")).hexdigest()[:8]
 def gabarit(titre, corps, racine, actif, date_maj):
     menu = [("index.html", "Aujourd'hui", "accueil"), ("tableau-de-bord.html", "Tableau de bord", "tdb"),
             ("semaine/index.html", "Semaine", "semaine"), ("mois/index.html", "Mois", "mois"), ("pays/FR.html", "Pays", "pays"),
-            ("accelerations.html", "Accélérations", "accelerations"), ("reseaux.html", "TikTok & Instagram", "reseaux"), ("analyses.html", "Analyses", "analyses"),
+            ("accelerations.html", "Accélérations", "accelerations"), ("flops.html", "Flops", "flops"), ("reseaux.html", "TikTok & Instagram", "reseaux"), ("analyses.html", "Analyses", "analyses"),
             ("archives/index.html", "Archives", "archives")]
     liens = "".join(f'<a href="{racine}{h}" class="{"actif" if c == actif else ""}">{t}</a>' for h, t, c in menu)
     return f"""<!doctype html>
@@ -1146,6 +1161,81 @@ def bandeau(surtitre, titre, texte, droite="", bas=""):
 
 def chiffre_bandeau(valeur, libelle, detail=""):
     return f'<div class="ph-chiffre">{valeur}</div><div class="ph-libelle">{libelle}</div>{f"<div class=ph-detail>{detail}</div>" if detail else ""}'
+
+
+SEUIL_FLOP = 0.2     # un flop fait au moins 5 fois moins de vues que la moyenne habituelle de sa chaîne
+AGE_MIN_FLOP = 3     # jours en ligne avant de juger qu'une vidéo est un flop
+
+
+def moyenne_chaine(dn, chaine_id):
+    """La moyenne habituelle d'une chaîne : ses vues totales divisées par son nombre de vidéos."""
+    ch = dn.chaines.get(chaine_id, {})
+    try:
+        return int(ch["vues_totales"]) / int(ch["nb_videos"])
+    except (KeyError, ValueError, ZeroDivisionError):
+        return None
+
+
+def flops(dn, d, code, limite=None):
+    """Les vidéos du pays qui font au moins 5 fois moins de vues que la moyenne habituelle de leur chaîne,
+    en ligne depuis au moins 3 jours. Une seule vidéo par chaîne (la pire), de la plus forte déception à la moins forte."""
+    borne = (date.fromisoformat(d) - timedelta(days=AGE_MIN_FLOP)).isoformat()
+    candidats = [l for l in dn.lignes(d, code)
+                 if l["mult"] is not None and l["mult"] <= SEUIL_FLOP and l["rubrique"] != "Bande-annonce (exclue)"
+                 and l["format"] != "Direct" and l["publiee"][:10] and l["publiee"][:10] <= borne]
+    candidats.sort(key=lambda l: l["mult"])
+    res, chaines = [], set()
+    for l in candidats:
+        if l["chaine_id"] in chaines:
+            continue
+        chaines.add(l["chaine_id"])
+        res.append(l)
+    return res[:limite] if limite else res
+
+
+def bloc_flops(dn, items, vide="Aucun flop repéré aujourd'hui."):
+    """Chaque flop : la vidéo, ses vues et la moyenne habituelle de son youtubeur, avec deux barres pour comparer."""
+    if not items:
+        return f'<p class="vide-bloc">{html.escape(vide)}</p>'
+    lignes = []
+    for l in items:
+        moy = moyenne_chaine(dn, l["chaine_id"]) or 0
+        fois = (1 / l["mult"]) if l["mult"] else 0
+        part = max(1, int(100 * l["vues"] / moy)) if moy else 1
+        fois_txt = f"{fois:.0f} fois moins" if fois < 1000 else "plus de 1 000 fois moins"
+        lignes.append(f"""<a class="flop" href="{lien_video(l["id"])}" target="_blank" rel="noopener">
+<img src="{miniature(l["id"])}" alt="" loading="lazy" width="128" height="72">
+<span class="flop-texte"><span class="flop-fois">{fois_txt}</span><span class="flop-titre">{html.escape(l["titre"])}</span>
+<span class="flop-meta">{html.escape(l["chaine"])} · {html.escape(l["format"])} · en ligne depuis le {date_fr(l["publiee"])}</span>
+<span class="flop-barres"><span class="flop-ligne"><span class="flop-nom">cette vidéo</span><span class="flop-piste"><span class="flop-barre video" style="width:{min(100, part)}%"></span></span><b>{court(l["vues"])}</b></span>
+<span class="flop-ligne"><span class="flop-nom">d'habitude</span><span class="flop-piste"><span class="flop-barre habitude" style="width:100%"></span></span><b>{court(int(moy))}</b></span></span></span></a>""")
+    return '<div class="flops">' + "".join(lignes) + "</div>"
+
+
+def page_flops(dn, d):
+    panneaux = []
+    total = 0
+    for numero, (code, nom_long, nom) in enumerate(PAYS):
+        tous = flops(dn, d, code)
+        total += len(tous)
+        items = tous[:20]
+        moitie = (len(items) + 1) // 2
+        contenu = (f'<div class="duo"><div class="rapport-carte">{bloc_flops(dn, items[:moitie])}</div><div class="rapport-carte">{bloc_flops(dn, items[moitie:])}</div></div>'
+                   if len(items) > 1 else f'<div class="rapport-carte">{bloc_flops(dn, items)}</div>')
+        panneaux.append(f"""<section data-panneau="{code}"{"" if numero == 0 else " hidden"}>
+<section class="bloc-titre"><h2>{DRAPEAUX[code]} {html.escape(nom)}</h2><p>{len(tous)} vidéo{"s" if len(tous) > 1 else ""} très en dessous de la moyenne habituelle de leur youtubeur, de la plus forte déception à la moins forte (une par chaîne)</p></section>
+{contenu}
+</section>""")
+    corps = bandeau(f"Flops · {date_fr(d)}", "Les vidéos qui déçoivent",
+                    f"Des vidéos qui font au moins {round(1 / SEUIL_FLOP)} fois moins de vues que la moyenne habituelle de leur youtubeur, "
+                    f"alors qu'elles sont en ligne depuis au moins {AGE_MIN_FLOP} jours. Le miroir des pépites : comprendre ce qui ne prend pas.",
+                    chiffre_bandeau(str(total), "flops repérés", "dans les 5 pays"))
+    corps += f"""
+{onglets_pays("onglets-page")}
+{"".join(panneaux)}
+<p class="doux petit">La moyenne habituelle d'un youtubeur = toutes les vues de sa chaîne divisées par son nombre de vidéos. C'est une estimation :
+elle mélange les Shorts et les vidéos longues, et les vieux succès la tirent vers le haut. Les analyses détaillées de certains flops sont sur la page <a href="analyses.html"><b>Analyses</b></a>.</p>"""
+    ecrire("flops.html", gabarit("VyouPulse - Flops", corps, "", "flops", d))
 
 
 def accelerations(dn, d, codes, limite):
@@ -1480,6 +1570,8 @@ def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui"
 
     # --- les pépites : vidéos qui écrasent la moyenne de leur chaîne
     pepites = bloc_pepites(dn, accelerations(dn, d, ["FR"], 4))
+    flops_fr = flops(dn, d, "FR")
+    flops_html = bloc_flops(dn, flops_fr[:4], "Aucune vidéo française très en dessous de sa moyenne aujourd'hui.")
 
     # --- les entrées du jour
     entrees = sorted([l for l in sans_ba if l["mouvement"] == "nouveau"], key=lambda l: l["rang"] or 9999)[:5]
@@ -1544,6 +1636,8 @@ def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui"
 <div class="rapport-carte"><div class="rc-entete"><div><h3>Les fusées des dernières 24 h</h3><p>Les plus fortes hausses réelles depuis le relevé d'hier</p></div></div>{hausses_html}</div>
 <div class="rapport-carte"><div class="rc-entete"><div><h3>Les pépites</h3><p>Des vidéos qui écrasent la moyenne habituelle de leur chaîne</p></div><a class="rc-lien" href="{racine}accelerations.html">Toutes →</a></div>{pepites}</div>
 </section>
+
+<section class="rapport-carte"><div class="rc-entete"><div><h3>Les flops</h3><p>Des vidéos qui font au moins 5 fois moins de vues que la moyenne habituelle de leur youtubeur</p></div>{"" if archive else f'<a class="rc-lien" href="{racine}flops.html">Tous ({len(flops_fr)}) →</a>'}</div>{flops_html}</section>
 
 <section class="rapport-carte"><div class="rc-entete"><div><h3>Le N°1 de la semaine dans chaque pays</h3><p>Vues gagnées en 7 jours, dans la langue de chaque pays</p></div></div>{monde}</section>
 
@@ -2063,6 +2157,7 @@ def fiche_analyse(f):
     lecons_bloc = f'<div class="an-lecons"><h4>À retenir</h4><ul>{lecons_html}</ul></div>' if lecons_html else ""
     script = f'<details class="an-script"><summary>Texte de 60 secondes pour une vidéo VyouPulse</summary><p>{html.escape(str(f["script_60s"]))}</p></details>' if f.get("script_60s") else ""
     return f"""<article class="rapport-carte an-fiche">{entete}
+{f'<p class="an-partielle">⚠ {html.escape(f["partielle"])}</p>' if f.get("partielle") else ""}
 <p class="an-resume">{html.escape(str(f.get("resume") or ""))}</p>
 <div class="an-explication"><h4>{"Pourquoi ça marche" if marche else "Pourquoi ça marche moins bien"}</h4><p>{html.escape(str(f.get("explication") or "-"))}</p></div>
 <div class="an-grille">{bloc("Les 5 premières secondes", "accroche")}{bloc("Format et rythme", "format_rythme")}{bloc("Sujet et émotion", "sujet_emotion")}{bloc("Titre et promesse", "titre_promesse")}</div>
@@ -2212,6 +2307,7 @@ def main():
     for code, _, _ in PAYS:
         page_pays(dn, d, code, "../", f"pays/{code}.html")
     page_accelerations(dn, d)
+    page_flops(dn, d)
     page_tableau_de_bord(dn, d)
     pages_periodes(dn)
     page_chaines_suivies(d)

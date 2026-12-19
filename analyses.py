@@ -33,9 +33,11 @@ FICHIER_ETAT = os.path.join(DOSSIER_ANALYSES, "etat.json")
 MODELES = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 NB_QUI_MARCHENT = 3
 NB_QUI_MARCHENT_PAS = 3
-SEUIL_ECHEC = 0.2            # 5 fois moins de vues que la moyenne de la chaîne
-AGE_MINI_ECHEC = 3           # jours en ligne avant de juger qu'une vidéo marche mal
-SECONDES_MAX = 600           # pour une longue vidéo, on analyse les 10 premières minutes
+# La vidéo est analysée en entier. Si Gemini refuse (vidéo trop longue pour la limite gratuite),
+# on recommence avec le début et la fin seulement, et la fiche est marquée "analyse partielle"
+SECONDES_DEBUT = 600         # les 10 premières minutes
+SECONDES_FIN = 300           # les 5 dernières minutes
+DUREE_MINI_PARTIELLE = 900   # en dessous de 15 minutes, début + fin = toute la vidéo : pas de version partielle
 PAUSE_ENTRE_VIDEOS = 20      # secondes, pour rester sous la limite gratuite par minute
 ESSAIS_PAR_MODELE = 3        # si Gemini est surchargé, on réessaie 3 fois avant de changer de modèle
 ATTENTE_SI_SURCHARGE = 30    # secondes d'attente avant un nouvel essai (puis 60)
@@ -65,7 +67,9 @@ CLES = ["resume", "accroche", "format_rythme", "sujet_emotion", "titre_promesse"
 
 
 class ErreurGemini(Exception):
-    pass
+    def __init__(self, message, code=None):
+        super().__init__(message)
+        self.code = code   # le code d'erreur de Google (400, 503...), s'il y en a un
 
 
 def ecrire_json(chemin, contenu):
@@ -85,20 +89,9 @@ def choisir_videos(dn, d):
     """Les 3 qui marchent (podium France) et les 3 qui marchent mal."""
     lignes = [l for l in dn.lignes(d, "FR") if l["rubrique"] != "Bande-annonce (exclue)"]
     marchent = [dict(l, cas="marche") for l in lignes[:NB_QUI_MARCHENT]]
-    limite = (date.fromisoformat(d) - timedelta(days=AGE_MINI_ECHEC)).isoformat()
-    candidats = [l for l in lignes if l["mult"] is not None and l["mult"] <= SEUIL_ECHEC
-                 and l["publiee"][:10] and l["publiee"][:10] <= limite and l["format"] != "Direct"]
-    candidats.sort(key=lambda l: l["mult"])
     pris = {l["id"] for l in marchent}
-    marchent_pas = []
-    chaines_prises = set()
-    for l in candidats:
-        if l["id"] in pris or l["chaine_id"] in chaines_prises:
-            continue   # une seule vidéo par chaîne, pour varier
-        marchent_pas.append(dict(l, cas="marche pas"))
-        chaines_prises.add(l["chaine_id"])
-        if len(marchent_pas) >= NB_QUI_MARCHENT_PAS:
-            break
+    # les flops : la même liste que la page Flops du site (une vidéo par chaîne)
+    marchent_pas = [dict(l, cas="marche pas") for l in page.flops(dn, d, "FR") if l["id"] not in pris][:NB_QUI_MARCHENT_PAS]
     return marchent + marchent_pas
 
 
@@ -125,15 +118,14 @@ def texte_chiffres(dn, l):
     return "\n".join(morceaux)
 
 
-def demander_a_gemini(cle, lien, consigne, duree_s):
-    partie_video = {"fileData": {"fileUri": lien}}
-    try:
-        if duree_s and int(duree_s) > SECONDES_MAX:
-            partie_video["videoMetadata"] = {"startOffset": "0s", "endOffset": f"{SECONDES_MAX}s"}
-    except ValueError:
-        pass
+def demander_a_gemini(cle, lien, consigne, morceaux=None):
+    """morceaux = None pour toute la vidéo, sinon une liste de (début, fin) en secondes."""
+    if morceaux:
+        parties = [{"fileData": {"fileUri": lien}, "videoMetadata": {"startOffset": f"{a}s", "endOffset": f"{b}s"}} for a, b in morceaux]
+    else:
+        parties = [{"fileData": {"fileUri": lien}}]
     corps = {
-        "contents": [{"parts": [partie_video, {"text": consigne}]}],
+        "contents": [{"parts": parties + [{"text": consigne}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4,
                              "mediaResolution": "MEDIA_RESOLUTION_LOW"},
     }
@@ -145,12 +137,12 @@ def demander_a_gemini(cle, lien, consigne, duree_s):
         resultat = None
         for essai in range(ESSAIS_PAR_MODELE):
             try:
-                with urllib.request.urlopen(demande, timeout=300) as reponse:
+                with urllib.request.urlopen(demande, timeout=900) as reponse:
                     resultat = json.load(reponse)
                 break
             except urllib.error.HTTPError as erreur:
                 texte = erreur.read().decode("utf-8", "replace")
-                derniere_erreur = ErreurGemini(f"Gemini ({modele}) a répondu par une erreur {erreur.code} : {texte[:300]}")
+                derniere_erreur = ErreurGemini(f"Gemini ({modele}) a répondu par une erreur {erreur.code} : {texte[:300]}", erreur.code)
                 if erreur.code in (429, 500, 503) and essai + 1 < ESSAIS_PAR_MODELE:
                     time.sleep(ATTENTE_SI_SURCHARGE * (essai + 1))   # Gemini surchargé : on attend et on réessaie
                     continue
@@ -187,6 +179,7 @@ def main():
     deja = {f["video_id"]: f for f in lire_json(chemin, {}).get("fiches", []) if not f.get("erreur")}
     fiches = []
     erreurs = 0
+    partielles = 0
     for n, l in enumerate(choisir_videos(dn, d)):
         if l["id"] in deja:          # déjà analysée aujourd'hui : on ne repaie pas
             fiches.append(deja[l["id"]])
@@ -203,16 +196,42 @@ def main():
                  "rubrique": l["rubrique"], "format": l["format"], "vues": l["vues"], "gain_semaine": l["gain_semaine"],
                  "mult": l["mult"], "rang": l.get("rang"), "date": d}
         try:
-            fiche.update(demander_a_gemini(cle, page.lien_video(l["id"]), consigne, dn.suivi.get(l["id"], {}).get("duree_s", "")))
-            print(f"Analyse faite : {l['titre'][:60]}")
+            duree = int(dn.suivi.get(l["id"], {}).get("duree_s") or 0)
+        except ValueError:
+            duree = 0
+        lien = page.lien_video(l["id"])
+        try:
+            fiche.update(demander_a_gemini(cle, lien, consigne))
+            fiche["partielle"] = ""
+            print(f"Analyse faite (vidéo entière) : {l['titre'][:60]}")
         except ErreurGemini as erreur:
-            fiche["erreur"] = str(erreur)
-            erreurs += 1
-            print(f"Analyse impossible ({l['titre'][:40]}) : {erreur}")
+            surcharge = erreur.code in (429, 500, 503)
+            if not surcharge and duree > DUREE_MINI_PARTIELLE:
+                # la vidéo entière n'est pas passée : on recommence avec le début et la fin
+                morceaux = [(0, SECONDES_DEBUT), (duree - SECONDES_FIN, duree)]
+                consigne_partielle = consigne + (f"\n\nATTENTION : tu ne vois que les {SECONDES_DEBUT // 60} premières minutes et les "
+                                                 f"{SECONDES_FIN // 60} dernières minutes de la vidéo (elle dure {duree // 60} minutes). "
+                                                 "Ne commente pas ce que tu n'as pas vu.")
+                try:
+                    fiche.update(demander_a_gemini(cle, lien, consigne_partielle, morceaux))
+                    fiche["partielle"] = (f"Analyse partielle : seulement les {SECONDES_DEBUT // 60} premières et les {SECONDES_FIN // 60} dernières minutes "
+                                          f"(vidéo de {duree // 60} min). La vidéo entière a été refusée : {str(erreur)[:120]}")
+                    partielles += 1
+                    print(f"Analyse PARTIELLE (début + fin) : {l['titre'][:60]}")
+                except ErreurGemini as erreur2:
+                    fiche["erreur"] = f"Vidéo entière refusée ({str(erreur)[:150]}), puis début + fin refusés ({str(erreur2)[:150]})"
+                    erreurs += 1
+                    print(f"Analyse impossible ({l['titre'][:40]}) : {erreur2}")
+            else:
+                fiche["erreur"] = str(erreur)
+                erreurs += 1
+                print(f"Analyse impossible ({l['titre'][:40]}) : {erreur}")
         fiches.append(fiche)
     ecrire_json(chemin, {"date": d, "fiches": fiches})
     etat = "actif" if erreurs < len(fiches) else "erreur"
-    ecrire_json(FICHIER_ETAT, {"etat": etat, "detail": f"{len(fiches) - erreurs} analyses réussies, {erreurs} en erreur", "maj_le": d})
+    partielles_total = sum(1 for f in fiches if f.get("partielle") and not f.get("erreur"))
+    detail = f"{len(fiches) - erreurs} analyses réussies" + (f" (dont {partielles_total} partielle{'s' if partielles_total > 1 else ''} : début + fin)" if partielles_total else "") + f", {erreurs} en erreur"
+    ecrire_json(FICHIER_ETAT, {"etat": etat, "detail": detail, "maj_le": d})
     if erreurs == len(fiches) and fiches:
         sys.exit("Toutes les analyses ont échoué.")
 
