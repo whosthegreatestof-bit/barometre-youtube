@@ -506,6 +506,50 @@ button.puce{font:inherit;cursor:pointer;color:var(--texte)}
 .stat-table td.n,.stat-table th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .barre{display:inline-block;height:8px;border-radius:0 4px 4px 0;background:var(--accent);vertical-align:middle;margin-right:6px;min-width:2px}
 .tableau-defile{overflow-x:auto}
+.accueil-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;background:#0f1020;color:#f3f3fb;border-radius:22px;padding:30px 28px;margin:4px 0 8px}
+.accueil-hero .surtitre{color:#a5a8c8}
+.accueil-hero h1{font-size:34px;line-height:1.15;margin:8px 0 12px;letter-spacing:-.025em}
+.hero-promesse{color:#c9cbe4;font-size:16px;margin:0;max-width:52ch}
+.hero-jauge{text-align:center;color:#f3f3fb}
+.jauge{width:100%;max-width:280px;display:block;margin:0 auto}
+.jauge-etat{font-size:24px;font-weight:800;margin-top:4px;background:linear-gradient(90deg,#ffb020,#ff4f4f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.jauge-phrase{color:#c9cbe4;font-size:14px}.jauge-detail{color:#a5a8c8;font-size:12px;margin-top:6px}
+@media (max-width:760px){.accueil-hero{grid-template-columns:1fr;padding:22px 18px}.accueil-hero h1{font-size:26px}}
+.titre-section{font-size:22px;margin:40px 0 8px}
+.faits{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.fait{display:block;background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:16px 18px;text-decoration:none}
+a.fait:hover{border-color:var(--accent);text-decoration:none}
+.fait-icone{font-size:22px}.fait-titre{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin-top:6px;font-weight:600}
+.fait-valeur{font-size:24px;font-weight:800;margin:4px 0;letter-spacing:-.02em}
+.fait-texte{font-size:13px;color:var(--doux);line-height:1.35}
+.top-liste{list-style:none;margin:0;padding:0;background:var(--carte);border:1px solid var(--ligne);border-radius:16px;overflow:hidden}
+.top-ligne{display:grid;grid-template-columns:40px 112px minmax(0,1fr) 180px;gap:14px;align-items:center;padding:10px 16px;border-top:1px solid var(--ligne)}
+.top-ligne:first-child{border-top:0}
+.top-rang{font-size:22px;font-weight:800;text-align:center;color:var(--doux)}
+.top-ligne:nth-child(-n+3) .top-rang{color:var(--accent)}
+.top-vignette img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:var(--ligne)}
+.top-texte{display:flex;flex-direction:column;min-width:0}
+.top-titre{font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-meta{font-size:13px;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-mesure{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.top-valeur{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.top-barre{width:100%;height:6px;background:var(--ligne);border-radius:3px;overflow:hidden}
+.top-barre span{display:block;height:100%;background:linear-gradient(90deg,#ffb020,var(--accent));border-radius:0 3px 3px 0}
+@media (max-width:700px){.top-ligne{grid-template-columns:30px minmax(0,1fr) 92px;gap:10px}.top-vignette{display:none}.top-valeur{font-size:14px}}
+.lien-suite{margin-top:10px}
+.meteo-bandeau{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.meteo-case{display:flex;flex-direction:column;gap:2px;background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:12px 14px}
+.meteo-icone{font-size:22px}.meteo-nom{font-size:13px;font-weight:600}.meteo-valeur{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.monde{list-style:none;padding:0;margin:0;background:var(--carte);border:1px solid var(--ligne);border-radius:16px;overflow:hidden}
+.monde li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:14px;padding:11px 16px;border-top:1px solid var(--ligne);align-items:center}
+.monde li:first-child{border-top:0}
+.monde-pays{font-weight:700}.monde-titre{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.monde-valeur{font-weight:800;font-variant-numeric:tabular-nums}
+@media (max-width:600px){.monde li{grid-template-columns:90px minmax(0,1fr)}.monde-valeur{grid-column:2}}
+.nav-cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.nav-carte{display:flex;flex-direction:column;gap:4px;background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:16px 18px;text-decoration:none}
+.nav-carte:hover{border-color:var(--accent);text-decoration:none}
+.nav-titre{font-weight:700;font-size:16px}.nav-texte{font-size:13px;color:var(--doux)}
+
 .rangee.periode{grid-template-columns:44px 128px minmax(0,1fr) 96px 96px 90px 92px}
 @media (max-width:900px){.rangee.periode{grid-template-columns:34px minmax(0,1fr) auto}.rangee.periode .n{grid-column:2 / 4}}
 .statut{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
@@ -803,61 +847,180 @@ def tableau_rubriques(stats):
             "L'évolution apparaîtra quand on aura 7 jours de relevés.</p>")
 
 
+def indice_du_jour(dn, d):
+    """L'aiguille du baromètre : les vues gagnées en 24 h aujourd'hui par les vidéos françaises suivies,
+    comparées à la moyenne des jours précédents. Renvoie (rapport, total du jour, nombre de jours de comparaison)."""
+    def total(jour):
+        return sum(l["gain_jour"] for l in dn.lignes(jour, "FR") if l["gain_jour"] is not None and not l["jour_estime"])
+    jours = [j for j in dn.dates if j <= d][-8:]
+    if len(jours) < 2:
+        return None, None, 0
+    aujourdhui = total(d)
+    avant = [total(j) for j in jours[1:-1]]
+    avant = [t for t in avant if t > 0]
+    if len(avant) < 2:
+        return None, aujourdhui, len(avant)
+    moyenne = sum(avant) / len(avant)
+    return (aujourdhui / moyenne if moyenne else None), aujourdhui, len(avant)
+
+
+def jauge(rapport):
+    """Une jauge en demi-cercle : à gauche calme, au centre normal, à droite tempête."""
+    import math
+    if rapport is None:
+        angle = 90
+        etat, phrase = "En calibrage", "il faut encore quelques jours de relevés pour comparer"
+    else:
+        # 0,5 fois la normale = tout à gauche, 1 = au centre, 1,5 et plus = tout à droite
+        position = max(0.0, min(1.0, (rapport - 0.5) / 1.0))
+        angle = 180 - position * 180
+        if rapport < 0.85:
+            etat, phrase = "Temps calme", f"{rapport * 100:.0f} % de l'activité habituelle"
+        elif rapport <= 1.15:
+            etat, phrase = "Temps normal", f"{rapport * 100:.0f} % de l'activité habituelle"
+        else:
+            etat, phrase = "Tempête de vues", f"{rapport * 100:.0f} % de l'activité habituelle"
+    rad = math.radians(angle)
+    x, y = 120 + 88 * math.cos(rad), 120 - 88 * math.sin(rad)
+    graduations = "".join(
+        f'<line x1="{120 + 100 * math.cos(math.radians(a)):.1f}" y1="{120 - 100 * math.sin(math.radians(a)):.1f}" '
+        f'x2="{120 + 110 * math.cos(math.radians(a)):.1f}" y2="{120 - 110 * math.sin(math.radians(a)):.1f}" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>'
+        for a in range(0, 181, 15))
+    svg = f"""<svg class="jauge" viewBox="0 0 240 140" role="img" aria-label="Baromètre du jour : {etat}">
+<defs><linearGradient id="arc" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#60a5fa"/><stop offset=".5" stop-color="#ffb020"/><stop offset="1" stop-color="#ff4f4f"/></linearGradient></defs>
+<path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="url(#arc)" stroke-width="14" stroke-linecap="round"/>
+{graduations}
+<line x1="120" y1="120" x2="{x:.1f}" y2="{y:.1f}" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+<circle cx="120" cy="120" r="9" fill="currentColor"/>
+<text x="18" y="138" font-size="11" fill="currentColor" fill-opacity=".6">calme</text>
+<text x="222" y="138" font-size="11" fill="currentColor" fill-opacity=".6" text-anchor="end">tempête</text>
+</svg>"""
+    return svg, etat, phrase
+
+
+def meilleure_sortie(dn, d):
+    """La meilleure sortie de la semaine en cours en France, jugée à 7 jours (ou provisoirement)."""
+    sem = semaines(dn)[-1]
+    meilleure = None
+    for v in dn.candidats_periode("FR", sem["debut"], sem["fin"]):
+        info = dn.suivi.get(v, {})
+        if not (sem["debut"] <= info.get("publiee_le", "")[:10] <= sem["fin"]):
+            continue
+        l = dn.ligne_periode(v, sem["debut"], sem["fin"])
+        if l["format"] == "Short" or l["rubrique"] == "Bande-annonce (exclue)" or not l["j7"]:
+            continue
+        if meilleure is None or l["j7"][0] > meilleure["j7"][0]:
+            meilleure = l
+    return meilleure
+
+
 def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui", archive=False):
-    fr = dn.classement(d, "FR")
-    corps = []
-    dn.lignes(d, "FR")
-    if fr:
-        n1 = dn.ligne(fr[0], d, "FR")
-        autres = len(n1["pays_classes"]) - 1
-        corps.append(f"""<h1>N°1 en France le {date_fr(d)}</h1>
-<div class="une"><a href="{lien_video(n1["id"])}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/{html.escape(n1["id"])}/hqdefault.jpg" alt=""></a>
-<div><span class="etiquette">{html.escape(n1["rubrique"])}</span>
-<div class="titre"><a href="{lien_video(n1["id"])}" target="_blank" rel="noopener">{html.escape(n1["titre"])}</a></div>
-<div class="doux">{html.escape(n1["chaine"])}</div>
-<p>La vidéo en français qui a gagné le plus de vues ces 7 derniers jours :
-<b>{("≈" if n1["semaine_estime"] else "") + signe(n1["gain_semaine"])}</b> vues<br><span class="doux">{nombre(n1["vues"])} vues au total depuis sa mise en ligne{f" · aussi classée dans {autres} autre{'s' if autres > 1 else ''} pays" if autres > 0 else ""}</span></p></div></div>""")
-    corps.append("<h2>Choisir un pays</h2>" + (puces_pays("", "", "") if archive else puces_pays(racine, "")))
-    if fr:
-        corps.append('<h2>Top 10 France de la semaine</h2><p class="soustitre">Les vidéos en français qui ont gagné le plus de vues ces 7 derniers jours. Choisis une rubrique pour ne voir qu\'une famille.</p>'
-                     + EXPLICATION + liste(dn.lignes(d, "FR"), filtrable=True, visibles=10))
-    shorts = [l for l in dn.lignes(d, "FR") if l["format"] == "Short"][:6]
-    if shorts:
-        corps.append('<h2>Top Shorts France</h2><p class="soustitre">Les vidéos de 3 minutes ou moins qui ont gagné le plus de vues ces 7 derniers jours (repérage d\'après la durée).</p>'
-                     '<div class="cartes">' + "".join(carte(l, f'Short n°{n}') for n, l in enumerate(shorts, start=1)) + "</div>")
-    if not archive:
-        corps.append(f'<p class="info">Les classements officiels : <a href="{racine}semaine/index.html"><b>le classement de la semaine</b></a> (du lundi au dimanche, figé ensuite) et <a href="{racine}mois/index.html"><b>le classement du mois</b></a>, avec les meilleures sorties comparées sur leurs 7 premiers jours.</p>')
-        corps.append(f'<p class="info">Envie de la vue d\'ensemble ? <a href="{racine}tableau-de-bord.html"><b>Ouvre le tableau de bord</b></a> : la météo des rubriques, les fusées de la semaine, Shorts contre vidéos longues, et la comparaison des 5 pays.</p>')
-    acc = accelerations(dn, d, ["FR"], 8)
-    if acc:
-        corps.append(f'<h2>Accélérations en France</h2><p class="doux petit">Les vidéos qui font au moins {SEUIL_ACCELERATION} fois la moyenne de leur chaîne. <a href="{racine}accelerations.html">Voir tous les pays</a></p>'
-                     '<div class="cartes">' + "".join(carte(l, f'×{l["mult"]:.0f} sa moyenne') for l in acc) + "</div>")
-    # plusieurs pays
-    compte = {}
-    for code, _, _ in PAYS:
-        for i in dn.classement(d, code):
-            compte[i] = compte.get(i, 0) + 1
-    multi = sorted((i for i, n in compte.items() if n >= 2), key=lambda i: -compte[i])[:6]
-    if multi:
-        blocs = []
-        for i in multi:
-            l = dn.ligne(i, d, "FR")
-            rangs = []
-            for code, _, nom in PAYS:
-                cl = dn.classement(d, code)
-                if i in cl:
-                    rangs.append(f"{nom} n°{cl.index(i) + 1}")
-            blocs.append(carte(l, f"{len(rangs)} pays") .replace('</div></div>\n</div>', f'</div><div class="doux petit">{" · ".join(rangs)}</div></div>\n</div>'))
-        corps.append('<h2>Dans plusieurs pays à la fois</h2><div class="cartes">' + "".join(blocs) + "</div>")
-    # N°1 de chaque pays
-    n1s = []
-    for code, _, nom in PAYS:
-        cl = dn.classement(d, code)
+    lignes = dn.lignes(d, "FR")
+    # le Top de l'accueil : vidéos longues et directs, sans les Shorts ni les bandes-annonces
+    top = [l for l in lignes if l["format"] != "Short" and l["rubrique"] != "Bande-annonce (exclue)"]
+    rapport, total_jour, jours_comp = indice_du_jour(dn, d)
+    svg, etat, phrase = jauge(rapport)
+    lien_pays = (lambda c: f"{c}.html") if archive else (lambda c: f"{racine}pays/{c}.html")
+
+    # le bulletin : 4 faits, en mots
+    stats = dn.stats_rubriques(d, "FR")
+    rub = [(n, r) for n, r in stats.items() if r["moyenne"] is not None and r["nb"] >= 3 and n != "Bande-annonce (exclue)"]
+    rub.sort(key=lambda kv: kv[1]["moyenne"], reverse=True)
+    jour_reel = [l for l in top if l["gain_jour"] is not None and not l["jour_estime"]]
+    fusee = max(jour_reel, key=lambda l: l["gain_jour"]) if jour_reel else None
+    pepites = [l for l in accelerations(dn, d, ["FR"], 20) if l["format"] != "Short"]
+    pepite = pepites[0] if pepites else None
+    sortie_sem = meilleure_sortie(dn, d)
+
+    def fait(icone, titre, valeur, texte, lien=None):
+        contenu = f'<div class="fait-icone">{icone}</div><div class="fait-titre">{titre}</div><div class="fait-valeur">{valeur}</div><div class="fait-texte">{texte}</div>'
+        return f'<a class="fait" href="{lien}" target="_blank" rel="noopener">{contenu}</a>' if lien else f'<div class="fait">{contenu}</div>'
+
+    faits = []
+    if rub:
+        n, r = rub[0]
+        faits.append(fait("☀️", "La rubrique qui chauffe", html.escape(n),
+                          f"{court(int(r['moyenne']))} vues gagnées en moyenne par vidéo cette semaine, sur {r['nb']} vidéos"))
+    if fusee:
+        faits.append(fait("🚀", "La fusée du jour", f"+{court(fusee['gain_jour'])} en 24 h",
+                          f"{html.escape(fusee['titre'][:70])} · {html.escape(fusee['chaine'])}", lien_video(fusee["id"])))
+    if pepite:
+        faits.append(fait("💎", "La pépite", f"×{pepite['mult']:.0f} sa moyenne",
+                          f"{html.escape(pepite['titre'][:70])} · {html.escape(pepite['chaine'])}", lien_video(pepite["id"])))
+    if sortie_sem:
+        v, age, definitif = sortie_sem["j7"]
+        faits.append(fait("🏆", "La meilleure sortie de la semaine", f"{court(v)} vues" + ("" if definitif else f" à J+{age}"),
+                          f"{html.escape(sortie_sem['titre'][:70])} · {html.escape(sortie_sem['chaine'])}", lien_video(sortie_sem["id"])))
+
+    # le Top 10, sobre
+    maxi = max((l["gain_semaine"] or 0 for l in top[:10]), default=0) or 1
+    rangees = []
+    for n, l in enumerate(top[:10], start=1):
+        g = l["gain_semaine"]
+        largeur = max(2, int(100 * (g or 0) / maxi))
+        valeur = ("≈" if l["semaine_estime"] and g is not None else "") + (signe(g) if g is not None else court(l["vues"]) + " au total")
+        rangees.append(f"""<li class="top-ligne">
+<span class="top-rang">{n}</span>
+<a href="{lien_video(l["id"])}" target="_blank" rel="noopener" class="top-vignette"><img src="{miniature(l["id"])}" alt="" loading="lazy" width="112" height="63"></a>
+<span class="top-texte"><a href="{lien_video(l["id"])}" target="_blank" rel="noopener" class="top-titre">{html.escape(l["titre"])}</a>
+<span class="top-meta">{html.escape(l["chaine"])} · {html.escape(l["rubrique"])}</span></span>
+<span class="top-mesure"><span class="top-valeur">{valeur}</span><span class="top-barre"><span style="width:{largeur}%"></span></span></span>
+</li>""")
+
+    # la météo des rubriques, en bandeau
+    bandeau = []
+    avec = [n for n, _ in rub]
+    for n, r in rub[:8]:
+        icone, sens = meteo(r, avec.index(n), len(avec))
+        bandeau.append(f'<div class="meteo-case" title="{sens}"><span class="meteo-icone">{icone}</span><span class="meteo-nom">{html.escape(n)}</span><span class="meteo-valeur">{court(int(r["moyenne"]))}</span></div>')
+
+    # le monde : le N°1 de chaque pays, en une ligne chacun
+    monde = []
+    for code, nom_long, nom in PAYS:
+        cl = [l for l in dn.lignes(d, code) if l["format"] != "Short" and l["rubrique"] != "Bande-annonce (exclue)"]
         if cl:
-            n1s.append(carte(dn.ligne(cl[0], d, code), f"N°1 {nom}"))
-    if n1s:
-        corps.append('<h2>Le N°1 de chaque pays</h2><div class="cartes">' + "".join(n1s) + "</div>")
-    ecrire(sortie, gabarit(f"Baromètre YouTube - {titre_page}", "\n".join(corps), racine, "accueil", d))
+            l = cl[0]
+            monde.append(f'<li><a href="{lien_pays(code)}" class="monde-pays">{html.escape(nom)}</a><a href="{lien_video(l["id"])}" target="_blank" rel="noopener" class="monde-titre">{html.escape(l["titre"])}</a><span class="monde-valeur">{("≈" if l["semaine_estime"] else "") + signe(l["gain_semaine"])}</span></li>')
+
+    sem = semaines(dn)[-1]
+    nb_jours = len([j for j in dn.dates if j <= d])
+    total_txt = f"{court(total_jour)} vues gagnées en 24 h par les vidéos françaises suivies" if total_jour else "Les premières vues gagnées en 24 h arrivent après deux jours de relevés"
+    entrees = [] if archive else [
+        ("semaine/index.html", "Le classement de la semaine", f"{sem['titre']} · figé chaque dimanche soir"),
+        ("mois/index.html", "Le classement du mois", "Les vidéos qui ont le plus gagné ce mois-ci"),
+        ("tableau-de-bord.html", "Le tableau de bord", "Météo des rubriques, Shorts, comparaison des pays"),
+        ("pays/FR.html", "Les classements par pays", "France, États-Unis, Royaume-Uni, Brésil, Inde"),
+        ("accelerations.html", "Les accélérations", "Les petites chaînes qui explosent leur moyenne"),
+        ("archives/index.html", "Les archives", "Chaque jour relevé, pour revenir en arrière"),
+    ]
+    cartes_nav = "".join(f'<a class="nav-carte" href="{racine}{h}"><span class="nav-titre">{t}</span><span class="nav-texte">{x}</span></a>' for h, t, x in entrees)
+
+    corps = f"""<section class="accueil-hero">
+<div class="hero-texte">
+<p class="surtitre">Baromètre YouTube · {date_fr(d)}</p>
+<h1>Ce qui monte vraiment sur YouTube, mesuré chaque jour.</h1>
+<p class="hero-promesse">On ne recopie pas les tendances de YouTube : on relève chaque matin les vues de {len(lignes)} vidéos françaises et on classe celles qui en gagnent le plus. Pas le total, la dynamique.</p>
+</div>
+<div class="hero-jauge">{svg}<div class="jauge-etat">{etat}</div><div class="jauge-phrase">{phrase}</div><div class="jauge-detail">{total_txt}</div></div>
+</section>
+
+<section><h2 class="titre-section">Le bulletin du jour</h2><div class="faits">{"".join(faits)}</div></section>
+
+<section><h2 class="titre-section">Le Top 10 de la semaine en France</h2>
+<p class="soustitre">Les vidéos qui ont gagné le plus de vues ces 7 derniers jours. Vidéos longues et directs ; les Shorts ont <a href="{lien_pays("FR")}">leur propre classement</a>.</p>
+<ol class="top-liste">{"".join(rangees)}</ol>
+<p class="lien-suite"><a href="{lien_pays("FR")}">Voir le classement complet, avec les filtres par rubrique et par format →</a></p>
+</section>
+
+<section><h2 class="titre-section">La météo des rubriques</h2>
+<p class="soustitre">Vues gagnées cette semaine, en moyenne par vidéo. C'est là qu'on voit quelle famille de vidéos rapporte le plus.</p>
+<div class="meteo-bandeau">{"".join(bandeau)}</div></section>
+
+<section><h2 class="titre-section">Le N°1 dans chaque pays</h2><ul class="monde">{"".join(monde)}</ul></section>
+
+{f'<section><h2 class="titre-section">Explorer le baromètre</h2><div class="nav-cartes">{cartes_nav}</div></section>' if cartes_nav else ""}
+<p class="doux petit">Le signe ≈ veut dire "estimé" : la vidéo vient d'entrer dans le suivi. Le baromètre tourne depuis {nb_jours} jour{"s" if nb_jours > 1 else ""} ; les comparaisons deviennent fiables après 7 jours.</p>"""
+    ecrire(sortie, gabarit(f"Baromètre YouTube - {titre_page}", corps, racine, "accueil", d))
 
 
 def page_pays(dn, d, code, racine, sortie, archive=False):
