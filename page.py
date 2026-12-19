@@ -1287,9 +1287,6 @@ def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui"
 <div class="rapport-carte"><div class="rc-entete"><div><h3>Les pépites</h3><p>Des vidéos qui écrasent la moyenne habituelle de leur chaîne</p></div><a class="rc-lien" href="{racine}accelerations.html">Toutes →</a></div>{pepites}</div>
 </section>
 
-<section class="bloc-titre"><h2>Les entrées du jour</h2><p>Les meilleures entrées dans le classement depuis hier</p></section>
-<div class="entrees">{entrees_html}</div>
-
 <section class="rapport-carte"><div class="rc-entete"><div><h3>Le N°1 de la semaine dans chaque pays</h3><p>Vues gagnées en 7 jours, dans la langue de chaque pays</p></div></div>{monde}</section>
 
 {f'<section class="nav-cartes">{nav}</section>' if nav else ""}
