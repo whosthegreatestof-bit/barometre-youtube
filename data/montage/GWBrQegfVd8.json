@@ -1,0 +1,290 @@
+{
+ "video": "GWBrQegfVd8",
+ "titre": "QUI CONNAÎT LE PLUS DE MEMES (IRL) ? (feat INOXTAG & AMINEMATUE)",
+ "chaine": "Mister V",
+ "duree_s": 3691,
+ "modele_ouverture": "3kZYnZX5Yog",
+ "ouverture_modele": [
+  {
+   "description": "L'accroche mise sur un effet de type 'bug informatique' ou 'signal brouillé' (glitch) avec des parasites visuels et sonores qui s'estompent pour révéler le logo d'un club de rugby et le titre de la vidéo, créant un sentiment d'urgence et de rupture.",
+   "plans": [
+    {
+     "seconde": 0,
+     "ce_qu_on_voit": "Écran noir parasité par des glitchs numériques et des couleurs saturées, texte et logo floutés et déformés.",
+     "ce_qu_on_entend": "Bruit de grésillement électronique, de distorsion et de signal radio brouillé."
+    },
+    {
+     "seconde": 1,
+     "ce_qu_on_voit": "Flash blanc rapide et stabilisation partielle de l'image, le logo et le texte apparaissent furtivement.",
+     "ce_qu_on_entend": "Son d'impact électrique ou de basculement de signal."
+    },
+    {
+     "seconde": 2,
+     "ce_qu_on_voit": "L'image bascule sur un fond noir avec un effet de points et le logo commence à se stabiliser.",
+     "ce_qu_on_entend": "Bruit de fond numérique en atténuation."
+    },
+    {
+     "seconde": 3,
+     "ce_qu_on_voit": "Apparition nette du logo 'STADE ROCHELAIS' et du texte 'PRÉVENTION ET SÉCURITÉ DANS LE RUGBY' sur fond noir.",
+     "ce_qu_on_entend": "Silence relatif avec une ambiance sonore sobre."
+    },
+    {
+     "seconde": 4,
+     "ce_qu_on_voit": "Stabilité maintenue sur le titre, le logo et le logo de la marque en bas à gauche.",
+     "ce_qu_on_entend": "Ambiance sonore neutre."
+    },
+    {
+     "seconde": 5,
+     "ce_qu_on_voit": "Léger effet de trame de balayage type écran cathodique sur le visuel stable.",
+     "ce_qu_on_entend": "Léger bourdonnement électronique."
+    },
+    {
+     "seconde": 6,
+     "ce_qu_on_voit": "Transition avec apparition de parasites de balayage sur l'écran.",
+     "ce_qu_on_entend": "Bref grésillement sonore."
+    }
+   ],
+   "principe": "Utiliser un effet de brouillage numérique (glitch) et sonore pour attirer instantanément l'attention et signifier une rupture ou une alerte avant de révéler le message."
+  }
+ ],
+ "moments_reperes": [
+  {
+   "debut": 25,
+   "fin": 48,
+   "type": "fort",
+   "ce_qui_se_passe": "Discussion sur les mèmes de Florilège et d'autres sujets, puis le premier invité surgit par la porte ronde.",
+   "pourquoi": "L'énergie et les interactions dynamiques créent un effet humoristique fort avec les réactions des invités."
+  },
+  {
+   "debut": 305,
+   "fin": 330,
+   "type": "fort",
+   "ce_qui_se_passe": "Un invité arrive pour la première épreuve 'Fast Meme Furious' et suscite des rires sur l'arbitrage.",
+   "pourquoi": "Le rythme s'accélère et la complicité entre les participants et l'animateur fonctionne très bien."
+  },
+  {
+   "debut": 711,
+   "fin": 745,
+   "type": "fort",
+   "ce_qui_se_passe": "Mister V devine immédiatement Olivier de Carglass, provoquant l'euphorie générale sur le plateau.",
+   "pourquoi": "L'apparition d'un visage aussi culte de la télévision et de la culture internet française crée une réaction spontanée et hilarante des créateurs."
+  },
+  {
+   "debut": 843,
+   "fin": 877,
+   "type": "faible",
+   "ce_qui_se_passe": "Échanges de transition et digressions entre les participants (vanne sur Guillaume Pley, détails vestimentaires) avant le prochain invité.",
+   "pourquoi": "Un temps mort de bavardage sans enjeu direct de jeu, qui fait retomber l'énergie entre deux apparitions marquantes."
+  },
+  {
+   "debut": 1066,
+   "fin": 1113,
+   "type": "fort",
+   "ce_qui_se_passe": "Franckymo et les youtubeurs reprennent en chœur les paroles de son mème « Merci au client fidèle ».",
+   "pourquoi": "Un moment choral très drôle et communicatif où le plateau s'enflamme sur un gimmick viral bien connu."
+  },
+  {
+   "debut": 1127,
+   "fin": 1156,
+   "type": "fort",
+   "ce_qui_se_passe": "Inoxtag reconnaît Jocelyne à la seconde où elle entre et hurle « Macron ! Explosion ! » en sautant de joie.",
+   "pourquoi": "Une fulgurance d'Inoxtag combinée à une célébration survoltée qui offre un pic d'intensité comique."
+  },
+  {
+   "debut": 1298,
+   "fin": 1335,
+   "type": "fort",
+   "ce_qui_se_passe": "Camille Combal rejoue son mème puis tente de s'enfuir mais reste coincé devant les portes du sas.",
+   "pourquoi": "Un gag visuel spontané et hilarant avec Combal tambourinant sur les portes fermées, déclenchant le fou rire du plateau."
+  },
+  {
+   "debut": 1368,
+   "fin": 1413,
+   "type": "fort",
+   "ce_qui_se_passe": "Des porteurs font entrer un cercueil pour le jeu « Mème ou mort », ouvrent la bière et Mister V y découvre une fausse carte bancaire.",
+   "pourquoi": "Une mise en scène absurde et surprenante qui joue avec l'humour noir avant de basculer de façon inattendue dans un placement de produit parodique."
+  },
+  {
+   "debut": 1414,
+   "fin": 1489,
+   "type": "faible",
+   "ce_qui_se_passe": "Mister V présente les fonctionnalités de l'application Revolut face caméra.",
+   "pourquoi": "Le segment promotionnel casse brutalement le rythme dynamique et comique du jeu sur le plateau."
+  },
+  {
+   "debut": 1718,
+   "fin": 1766,
+   "type": "fort",
+   "ce_qui_se_passe": "La candidate numéro 1 affirme que le mème a été tourné au Cambodge et invente la province de « Katong ».",
+   "pourquoi": "Le mensonge improvisé est tellement flagrant que Mister V, Inoxtag et Amine explosent de rire face à son culot."
+  },
+  {
+   "debut": 1821,
+   "fin": 1882,
+   "type": "fort",
+   "ce_qui_se_passe": "Les candidats et le jury découvrent des indices visuels pour deviner le pays de la blague.",
+   "pourquoi": "Le rythme s'accélère avec des réactions spontanées et amusantes, créant une ambiance dynamique."
+  },
+  {
+   "debut": 2113,
+   "fin": 2172,
+   "type": "fort",
+   "ce_qui_se_passe": "Le jury essaie de deviner quel candidat est lié à une vidéo spécifique, ce qui entraîne des quiproquos hilarants.",
+   "pourquoi": "Les interactions entre les jurés et les candidats sont pleines de rebondissements et de fous rires."
+  },
+  {
+   "debut": 2235,
+   "fin": 2305,
+   "type": "faible",
+   "ce_qui_se_passe": "Une discussion un peu longue sur l'âge et la ressemblance entre des jumeaux candidats.",
+   "pourquoi": "Le segment s'étire en longueur avec des hésitations répétitives qui font baisser le rythme de l'émission."
+  },
+  {
+   "debut": 2330,
+   "fin": 2395,
+   "type": "fort",
+   "ce_qui_se_passe": "Les candidats partagent des anecdotes sur les blagues et les tournages de vidéos virales.",
+   "pourquoi": "C'est un moment très divertissant où l'humour est omniprésent et l'alchimie entre le jury et les invités fonctionne parfaitement."
+  },
+  {
+   "debut": 2536,
+   "fin": 2582,
+   "type": "fort",
+   "ce_qui_se_passe": "Mac Lesgy présente le quiz avec humour.",
+   "pourquoi": "L'apparition surprise et décalée de Mac Lesgy crée un moment drôle et mémorable."
+  },
+  {
+   "debut": 2624,
+   "fin": 2680,
+   "type": "fort",
+   "ce_qui_se_passe": "La première question du quiz et la réaction des participants.",
+   "pourquoi": "Les réponses décalées et l'interaction des invités dynamisent l'émission."
+  },
+  {
+   "debut": 2931,
+   "fin": 2971,
+   "type": "fort",
+   "ce_qui_se_passe": "Discussion animée autour d'une question sur un compte Snapchat.",
+   "pourquoi": "Les réactions spontanées et l'autodérision des participants font rire."
+  },
+  {
+   "debut": 3047,
+   "fin": 3115,
+   "type": "fort",
+   "ce_qui_se_passe": "Inox decouvre que l'un des createurs du show est en fait l'Alexis de sa celebre video avec les dons.",
+   "pourquoi": "C'est un moment tres drole, inattendu et emouvant avec de vraies retrouvailles en direct."
+  },
+  {
+   "debut": 3235,
+   "fin": 3310,
+   "type": "fort",
+   "ce_qui_se_passe": "Un invite mystere arrive sur le plateau avec une cagoule et joue le jeu des questions pour deviner son meme.",
+   "pourquoi": "Le mystere et les interactions entre le jury et le candidat creent un vrai moment d'amusement."
+  },
+  {
+   "debut": 3535,
+   "fin": 3570,
+   "type": "fort",
+   "ce_qui_se_passe": "La revelation du createur du celebre son FAFAHH et les reactions hilarantes du jury.",
+   "pourquoi": "Ce meme est ultra populaire, et decouvrir son auteur avec sa veritable explication est captivant."
+  },
+  {
+   "debut": 3600,
+   "fin": 3633,
+   "type": "fort",
+   "ce_qui_se_passe": "Spice Adams se présente et explique ses projets passés.",
+   "pourquoi": "L'invité dévoile son parcours de manière dynamique avec des images d'archive."
+  },
+  {
+   "debut": 3633,
+   "fin": 3665,
+   "type": "fort",
+   "ce_qui_se_passe": "Malentendu linguistique entre les jurés et l'invité.",
+   "pourquoi": "Un échange drôle et spontané né de la barrière de la langue."
+  },
+  {
+   "debut": 3665,
+   "fin": 3691,
+   "type": "fort",
+   "ce_qui_se_passe": "Conclusion chaleureuse et remerciements.",
+   "pourquoi": "Une fin de vidéo pleine de complicité et d'humour entre les participants."
+  }
+ ],
+ "plan": {
+  "titre_montage": "Pourquoi la vidéo mèmes de Mister V cartonne (et ce qui coince)",
+  "ouverture": {
+   "principe": "Utiliser un effet de brouillage numérique (glitch) et sonore pour attirer instantanément l'attention et signifier une rupture ou une alerte avant de révéler le message.",
+   "plans": [
+    {
+     "debut": 0,
+     "fin": 1,
+     "texte_ecran": "ATTENTION"
+    },
+    {
+     "debut": 1,
+     "fin": 3,
+     "texte_ecran": "BUG DANS LE MATRIX"
+    },
+    {
+     "debut": 3,
+     "fin": 7,
+     "texte_ecran": "VYOUPULSE : ANALYSE DU MÉGACLIP"
+    }
+   ],
+   "voix": "Salut la compagnie ! Aujourd'hui, on décortique le dernier gros banger de Mister V avec Inox et Amine. Y a du lourd, mais y a aussi quelques petits moments de flottement. Accrochez-vous, on regarde tout ça."
+  },
+  "sequences": [
+   {
+    "debut": 25,
+    "fin": 48,
+    "type": "fort",
+    "titre": "L'entrée fracassante",
+    "commentaire": "Regardez l'énergie dès le début. L'arrivée du premier invité par la porte ronde, ça met tout le monde dedans direct. Les réactions des gars font un effet bœuf."
+   },
+   {
+    "debut": 1151,
+    "fin": 1225,
+    "type": "fort",
+    "titre": "Le boss de Carglass",
+    "commentaire": "Là, c'est masterclass. Mister V capte direct que c'est Olivier de Carglass. La tête des invités, c'est purement spontané et hyper jouissif à voir."
+   },
+   {
+    "debut": 1403,
+    "fin": 1437,
+    "type": "faible",
+    "titre": "Le moment creux",
+    "commentaire": "Bon, là par contre, ça souffle un peu. La discussion s'étire sur les sapes et Guillaume Pley, ça casse net le rythme du jeu. On s'ennuie deux minutes."
+   },
+   {
+    "debut": 1847,
+    "fin": 1916,
+    "type": "fort",
+    "titre": "Inoxtag en fusion",
+    "commentaire": "Matez Inox ! Il capte Jocelyne à la milli-seconde et part en live total. C'est le genre de pic d'intensité comique qu'on adore sur ce genre de plateau."
+   },
+   {
+    "debut": 2288,
+    "fin": 2333,
+    "type": "fort",
+    "titre": "Le cercueil et la CB",
+    "commentaire": "Une mise en scène complètement absurde avec le cercueil. On se demande où ils vont chercher ça, avant de basculer sur un placement de produit bien parodique."
+   },
+   {
+    "debut": 2334,
+    "fin": 2449,
+    "type": "faible",
+    "titre": "La pause pub qui pique",
+    "commentaire": "Et voilà le gros point noir. La minute pub en plein milieu, ça stoppe net l'ambiance. Même si c'est bien fait, le public décroche forcément."
+   },
+   {
+    "debut": 3021,
+    "fin": 3122,
+    "type": "fort",
+    "titre": "Devine le pays",
+    "commentaire": "Ici, le rythme revient fort. Les indices s'enchaînent, tout le monde cherche et les vannes fusent dans tous les sens. C'est du bon divertissement."
+   }
+  ],
+  "conclusion": "Voilà, vous l'avez vu, malgré quelques petits temps morts de discussion, Mister V signe un format solide bourré d'énergie et de ref' bien senties. N'oubliez pas de lâcher un pouce bleu si ça vous a plu, et dites-moi en commentaire quel est votre mème pref. Allez, ciao !"
+ },
+ "modele_ia": "gemini-flash-lite-latest"
+}
