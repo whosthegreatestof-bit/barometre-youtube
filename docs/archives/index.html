@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>Baromètre YouTube - Archives</title>
-<link rel="stylesheet" href="../style.css?v=b8d80068">
+<link rel="stylesheet" href="../style.css?v=3277d4a3">
 </head>
 <body>
 <header class="haut"><div class="dedans">
@@ -47,6 +47,19 @@ document.querySelectorAll('.liste[data-filtrable]').forEach(function (liste) {
     });
   });
   if (plus) plus.addEventListener('click', function () { tout = true; maj(); });
+  // filtre demandé dans l'adresse, par exemple pays/FR.html#rubrique=Sport
+  var demande = new URLSearchParams(location.hash.slice(1));
+  ['rubrique', 'format'].forEach(function (type) {
+    var valeur = demande.get(type);
+    if (!valeur) return;
+    var groupe = bloc.querySelector('.filtres[data-type="' + type + '"]');
+    if (!groupe) return;
+    groupe.querySelectorAll('.puce').forEach(function (p) {
+      var choisi = p.dataset.filtre === valeur;
+      p.classList.toggle('actif', choisi);
+      if (choisi) choix[type] = valeur;
+    });
+  });
   maj();
 });
 document.querySelectorAll('[data-onglets]').forEach(function (zone) {

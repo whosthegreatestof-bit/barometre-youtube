@@ -63,13 +63,17 @@ button.puce{font:inherit;cursor:pointer;color:var(--texte)}
 @media (max-width:700px){.podium{grid-template-columns:1fr}.marche-socle{display:none}.marche-1{order:-1}}
 .anneau-zone{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:center}
 .anneau{width:100%;max-width:240px}
-.anneau-valeur{font-size:22px;font-weight:900;fill:var(--texte)}.anneau-libelle{font-size:10px;fill:var(--doux)}
+.anneau-valeur{font-size:22px;font-weight:900;fill:var(--texte);pointer-events:none}.anneau-libelle{font-size:10px;fill:var(--doux);pointer-events:none}
 .legende-anneau{list-style:none;margin:0;padding:0}
-.legende-anneau li{display:grid;grid-template-columns:14px minmax(0,1fr) 52px 110px 80px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--ligne);font-size:14px}
+.legende-anneau li{border-top:1px solid var(--ligne)}
+.leg-lien{display:grid;grid-template-columns:14px minmax(0,1fr) 52px 110px 80px 18px;gap:10px;align-items:center;padding:7px 6px;font-size:14px;color:inherit;text-decoration:none;border-radius:8px}
+.leg-lien:hover{background:var(--fond);text-decoration:none}.leg-lien:hover .leg-nom{text-decoration:underline}
+.leg-fleche{color:var(--doux);text-align:right}.leg-lien:hover .leg-fleche{color:var(--accent)}
+.anneau .arc{cursor:pointer;transition:stroke-width .15s}.anneau a:hover .arc{stroke-width:34}
 .legende-anneau li:first-child{border-top:0}
 .pastille-r{width:12px;height:12px;border-radius:3px}
 .leg-part{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}.leg-moy,.leg-nb{color:var(--doux);text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
-@media (max-width:700px){.anneau-zone{grid-template-columns:1fr}.anneau{margin:0 auto}.legende-anneau li{grid-template-columns:14px minmax(0,1fr) 46px 90px}.leg-nb{display:none}}
+@media (max-width:700px){.anneau-zone{grid-template-columns:1fr}.anneau{margin:0 auto}.leg-lien{grid-template-columns:14px minmax(0,1fr) 46px 90px 14px}.leg-nb{display:none}}
 .barres-classement{display:flex;flex-direction:column;gap:4px}
 .bc-ligne{display:grid;grid-template-columns:22px minmax(0,1fr) 70px;gap:10px;align-items:center;padding:4px 0}
 .bc-rang{font-weight:800;color:var(--doux);text-align:center}.bc-ligne:nth-child(-n+3) .bc-rang{color:var(--accent)}
