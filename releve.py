@@ -84,7 +84,8 @@ ADRESSE_RECHERCHE = "https://www.googleapis.com/youtube/v3/search"
 ADRESSE_PLAYLIST = "https://www.googleapis.com/youtube/v3/playlistItems"
 
 # Les chaînes incontournables : un fichier simple, modifiable directement sur GitHub.
-# Il suffit d'ajouter une ligne avec le nom de la chaîne et le pays ; le programme la retrouve tout seul.
+# Il suffit d'ajouter une ligne avec le nom de la chaîne (ou son identifiant @nom) et le pays ;
+# le programme la retrouve tout seul.
 FICHIER_CHAINES_SUIVIES = os.path.join(DOSSIER, "chaines_suivies.csv")
 COLONNES_CHAINES_SUIVIES = ["nom", "pays", "chaine_id", "titre_youtube", "playlist_videos", "abonnes",
                             "derniere_video", "statut", "verifiee_le"]
@@ -295,6 +296,21 @@ def suivre_chaines(cle, aujourdhui):
     recherches = 0
     for c in chaines:
         if c.get("chaine_id") or recherches >= RECHERCHES_MAX_PAR_JOUR:
+            continue
+        if c["nom"].startswith("@"):
+            # un identifiant de chaîne (@nom) : on la retrouve directement, pour 1 point seulement
+            try:
+                reponse = demander_a_youtube({"part": "snippet", "forHandle": c["nom"],
+                                              "fields": "items(id,snippet/title)"}, cle, ADRESSE_CHAINES)
+            except ErreurYouTube as erreur:
+                print(f"  Chaîne introuvable pour {c['nom']} : {erreur}")
+                continue
+            items = reponse.get("items", [])
+            if items:
+                c["chaine_id"] = items[0]["id"]
+                c["titre_youtube"] = items[0]["snippet"]["title"]
+            else:
+                c["statut"] = "introuvable"
             continue
         recherches += 1
         try:
