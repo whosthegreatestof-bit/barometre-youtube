@@ -21,6 +21,11 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python releve.py
+      - name: Moyennes des youtubeurs par format (pour les flops)
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python -u moyennes_formats.py
       - name: Relever TikTok et Instagram (en attente des cles)
         continue-on-error: true   # si TikTok ou Instagram a un probleme, le site YouTube est quand meme fabrique
         env:
@@ -29,8 +34,9 @@ jobs:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
         run: python reseaux.py
-      - name: Analyser les videos avec Gemini (en attente de la cle)
-        continue-on-error: true   # si Gemini a un probleme, le site est quand meme fabrique
+      - name: Analyser les videos avec Gemini (en entier, par tranches de 10 minutes)
+        continue-on-error: true
+        timeout-minutes: 90   # si Gemini a un probleme, le site est quand meme fabrique
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -u analyses.py
