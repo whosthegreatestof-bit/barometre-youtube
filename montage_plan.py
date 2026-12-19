@@ -27,6 +27,13 @@ TON = ("TON : écris comme un pote qui s'y connaît. Décontracté, bienveillant
        "Phrases courtes, mots de tous les jours, à l'oral. Pas de tournures littéraires ni de mots savants.")
 
 
+def objet(x):
+    """Gemini répond parfois par une liste au lieu d'un objet : on prend le premier objet."""
+    if isinstance(x, list):
+        x = next((e for e in x if isinstance(e, dict)), {})
+    return x if isinstance(x, dict) else {}
+
+
 def secondes_ok(x, maxi):
     try:
         x = float(x)
@@ -63,8 +70,11 @@ def main():
                     f"{fin - debut}), chaque moment durant entre 20 et 80 secondes. N'invente rien.\n"
                     "Réponds en JSON : {\"moments\": [{\"debut\": nombre, \"fin\": nombre, \"ce_qui_se_passe\": texte court, \"pourquoi\": texte court}]}")
         reponse, _ = analyses.demander_a_gemini(cle, consigne, lien, (debut, fin))
+        liste = reponse if isinstance(reponse, list) else objet(reponse).get("moments", [])
         moments = []
-        for m in reponse.get("moments", []):
+        for m in liste:
+            if not isinstance(m, dict):
+                continue
             a, b = secondes_ok(m.get("debut"), fin - debut), secondes_ok(m.get("fin"), fin - debut)
             if a is None or b is None or b <= a:
                 continue
@@ -85,6 +95,7 @@ def main():
                     "à montrer (drôle, surprenant, réactions spontanées), \"pourquoi\": une phrase}")
         try:
             v, _ = analyses.demander_a_gemini(cle, consigne, lien, (m["debut"], m["fin"]))
+            v = objet(v)
         except analyses.ErreurGemini as erreur:
             print(f"  vérification impossible ({analyses.mmss(m['debut'])}) : {erreur}")
             return None
@@ -106,6 +117,7 @@ def main():
                           "Puis résume le PRINCIPE réutilisable en une phrase. Réponds en JSON : "
                           "{\"description\": texte, \"plans\": [{\"seconde\": nombre, \"ce_qu_on_voit\": texte, \"ce_qu_on_entend\": texte}], \"principe\": texte}")
     ouverture_modele, _ = analyses.demander_a_gemini(cle, consigne_ouverture, page.lien_video(MODELE), (0, 7))
+    ouverture_modele = objet(ouverture_modele)
     print("  ouverture du modèle analysée")
 
     # 3. le choix des séquences (seulement parmi les moments vérifiés) et les textes à lire
@@ -125,6 +137,7 @@ def main():
                        "\"commentaire\": texte que Jérémy lit (2 à 4 phrases)}], \"ouverture_voix\": ce que Jérémy dit juste après l'intro (2 phrases), "
                        "\"conclusion\": ce que Jérémy dit à la fin (2 à 4 phrases)}")
     choix, modele = analyses.demander_a_gemini(cle, consigne_finale)
+    choix = objet(choix)
     par_numero = dict(numerotes)
     sequences = []
     for s in choix.get("sequences", []):
