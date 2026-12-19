@@ -21,6 +21,14 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python releve.py
+      - name: Relever TikTok et Instagram (en attente des cles)
+        continue-on-error: true   # si TikTok ou Instagram a un probleme, le site YouTube est quand meme fabrique
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+        run: python reseaux.py
       - name: Fabriquer la page web
         run: python page.py
       - name: Enregistrer les chiffres dans le depot
