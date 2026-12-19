@@ -28,8 +28,9 @@ import page   # on réutilise la lecture des données et les calculs du site
 DOSSIER_ANALYSES = os.path.join(page.DOSSIER, "data", "analyses")
 FICHIER_ETAT = os.path.join(DOSSIER_ANALYSES, "etat.json")
 
-# "gemini-flash-latest" suit toujours le dernier modèle Flash de Google ; l'autre sert de secours
-MODELES = ["gemini-flash-latest", "gemini-2.5-flash"]
+# Des noms "latest" qui suivent toujours le dernier modèle de Google (un nom fixe finit par être retiré) :
+# le Flash d'abord, le Flash-Lite en secours s'il est surchargé
+MODELES = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 NB_QUI_MARCHENT = 3
 NB_QUI_MARCHENT_PAS = 3
 SEUIL_ECHEC = 0.2            # 5 fois moins de vues que la moyenne de la chaîne
