@@ -8,12 +8,25 @@
    "chaine": "Mister V",
    "rubrique": "Humour et divertissement",
    "format": "Vidéo longue",
-   "vues": 8034650,
-   "gain_semaine": 8034650,
-   "mult": 0.6989543628342415,
+   "vues": 8037178,
+   "gain_semaine": 8037178,
+   "mult": 0.6991742798971186,
    "rang": 1,
    "date": "2026-12-19",
-   "erreur": "Gemini (gemini-flash-latest) a répondu par une erreur 503 : {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   "resume": "Dans ce jeu intitulé « Toi-même tu sais », Mister V réunit Inoxtag et AmineMaTué pour tester leur culture des mèmes internet en faisant défiler en vrai les protagonistes de vidéos virales. Arbitrés notamment par Camille Combal, les participants s'affrontent dans une ambiance potache ponctuée de défis et d'apparitions décalées.",
+   "accroche": "Dès les premières secondes, les trois créateurs débattent de qui doit faire l'introduction avant qu'Amine ne mange une banane et lance le générique de façon absurde, plongeant immédiatement le spectateur dans le ton humoristique et spontané de la vidéo.",
+   "format_rythme": "Il s'agit d'une vidéo longue de plus d'une heure (3691 secondes) tournée sur un plateau de jeu télévisé très soigné. Le rythme est rapide et dynamique grâce à des coupes régulières, des bruitages comiques, des jingles entraînants et des incrustations de vidéos de mèmes en plein écran.",
+   "sujet_emotion": "Le sujet repose sur la culture internet, les mèmes cultes et le divertissement façon talk-show/jeu télévisé. L'émotion principale visée est le rire, la surprise face aux invités insolites et la complicité entre les créateurs.",
+   "titre_promesse": "Le titre promet une compétition IRL pour déterminer qui connaît le mieux les mèmes internet aux côtés d'Inoxtag et AmineMaTué. La promesse est parfaitement respectée dès la première épreuve où de véritables créateurs de mèmes entrent sur le plateau.",
+   "explication": "Cette vidéo cartonne d'abord grâce à un casting exceptionnel qui réunit trois des plus grandes figures d'Internet en France (Mister V, Inoxtag et AmineMaTué), renforcé par l'apparition surprise de Camille Combal. Le concept transforme la culture des réseaux sociaux en un véritable divertissement de plateau télévisé avec des moyens de production très élevés. L'effet de surprise créé par l'arrivée réelle de mèmes vivants suscite une forte curiosité et un fort potentiel de rediffusion d'extraits sur les réseaux.",
+   "a_retenir": [
+    "Miser sur des collaborations fortes et naturelles pour maximiser l'intérêt dès le départ.",
+    "Adapter des codes ou formats télévisuels avec le ton et les références spécifiques de la culture web.",
+    "Inviter directement des personnalités virales réelles pour créer une véritable valeur ajoutée impossible à reproduire facilement."
+   ],
+   "script_60s": "Cette semaine, Mister V prend la première place des tendances YouTube en France avec le deuxième épisode de son jeu « Toi-même tu sais ». La recette du carton ? Un casting cinq étoiles avec Inoxtag et AmineMaTué, et une surprise de taille : l'animateur Camille Combal en guise d'arbitre. Le concept est simple mais redoutable : faire venir sur un vrai plateau télévisé les personnes devenues des mèmes vivants sur TikTok ou Twitter, du gars avec son énorme glaçon sur la tête à l'homme au cri le plus long du monde. Avec une production digne d'une grande chaîne et une alchimie naturelle entre les invités, la vidéo dépasse déjà les 8 millions de vues en seulement une semaine. Preuve qu'en mixant moyens professionnels et pure culture internet, on obtient un divertissement fédérateur et ultra efficace.",
+   "incertitudes": "",
+   "modele": "gemini-flash-latest"
   },
   {
    "video_id": "8uxDhZdrxko",
@@ -49,12 +62,25 @@
    "chaine": "JOYCA",
    "rubrique": "Humour et divertissement",
    "format": "Vidéo longue",
-   "vues": 6378237,
-   "gain_semaine": 6378237,
-   "mult": 1.4445144927347149,
+   "vues": 6381772,
+   "gain_semaine": 6381772,
+   "mult": 1.4453150836710218,
    "rang": 3,
    "date": "2026-12-19",
-   "erreur": "Gemini (gemini-flash-latest) a répondu par une erreur 503 : {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   "resume": "Dans ce road trip en Allemagne, Joyca et ses acolytes Mathieu et Hibz partent tester les pires adresses et services notés une étoile du pays. Dès le début de l'aventure, le trio loue une voiture au hasard, s'arrête dans une boulangerie très mal notée et achète des boîtes mystères dans un distributeur automatique, enchaînant dégustations douteuses et fous rires.",
+   "accroche": "Dès les premières secondes, Joyca s'exclame « Bienvenue en Allemagne ! » au milieu d'un marché traditionnel, énumérant les clichés du pays avant de casser l'ambiance touristique : ils ne sont pas là pour profiter, mais pour vivre le pire voyage possible. Ce contre-pied immédiat et énergique pose l'enjeu avec humour et capte tout de suite l'attention.",
+   "format_rythme": "Bien qu'il s'agisse d'un format très long (près d'1h47 au total), le montage est extrêmement dynamique, rythmé par des coupes fréquentes, des zooms comiques, des bruitages immersifs et des incrustations graphiques des avis Google. L'ambiance sonore alterne musiques légères, jingles cartoonesques et sous-titres partiels qui soulignent les répliques cultes et les réactions spontanées du groupe.",
+   "sujet_emotion": "Le sujet repose sur le concept éprouvé du test d'établissements 1 étoile appliqué à l'étranger dans un format road trip entre potes. L'émotion principale visée est le rire franc, renforcé par la complicité du trio, la curiosité face aux produits bizarres et le soulagement comique quand une mauvaise expérience s'avère finalement drôle ou inattendue.",
+   "titre_promesse": "Le titre promet de tester des lieux notés 1 étoile en Allemagne, et la promesse est respectée à la lettre dès les premières minutes avec la recherche du loueur, les avis accablants lus à voix haute et le test de la boulangerie notée 1,4 étoile.",
+   "explication": "Cette vidéo cartonne d'abord grâce à la popularité d'un concept culte de la chaîne (« Pire note » / « 1 étoile »), cette fois décliné en version road trip international, ce qui renouvelle l'intérêt. La dynamique naturelle et hilarante entre Joyca, Hibz et Mathieu transforme chaque micro-péripétie (une boîte mystère décevante, un café imbuvable, un trou dans un petit pain) en sketch mémorable. De plus, la durée généreuse offre une sensation d'émission télévisée ou de mini-série conviviale, parfaite pour le binge-watching de fin d'année. Enfin, la promesse de mésaventures à l'étranger stimule la curiosité tout en garantissant un divertissement familial et décomplexé.",
+   "a_retenir": [
+    "Exporter un concept phare dans un nouveau contexte (ici un road trip à l'étranger) permet de renouveler une formule déjà plébiscitée sans perdre sa communauté.",
+    "Miser sur une alchimie de groupe forte transforme les temps morts et les petits détails du quotidien en moments de comédie pure.",
+    "Intégrer des mini-défis secondaires (comme les distributeurs de pochettes mystères) enrichit le fil conducteur et relance constamment le rythme."
+   ],
+   "script_60s": "Prendre un concept classique de YouTube et l'emmener sur la route : voilà la recette du carton de Joyca cette semaine. En partant tester les lieux notés une étoile en Allemagne, il ne se contente pas d'enchaîner des mauvaises notes, il propose un véritable road trip de divertissement avec Hibz et Mathieu. Dès les premières minutes, le ton est donné : une boulangerie notée 1,4 sur Google, des gâteaux suspects trempés dans le sucre, et des boîtes mystères achetées dans un distributeur qui ne rapportent que des pinceaux de maquillage. Ce qui fait exploser les vues, au-delà de la curiosité pour les pires avis, c'est l'alchimie du groupe. Les gars se marrent, le montage ne laisse aucun répit, et un format de presque deux heures se regarde comme un film de vacances complètement barré. Pour réussir un concept éprouvé, la clé n'est pas de tout réinventer, mais de lui donner une échelle supérieure avec des acolytes qui portent le rire à chaque scène.",
+   "incertitudes": "",
+   "modele": "gemini-flash-latest"
   },
   {
    "video_id": "1YVsuoYpXe0",
@@ -95,7 +121,7 @@
    "mult": 0.006502497448687878,
    "rang": 822,
    "date": "2026-12-19",
-   "erreur": "Gemini (gemini-flash-latest) a répondu par une erreur 503 : {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   "erreur": "Gemini (gemini-2.5-flash) a répondu par une erreur 404 : {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
   },
   {
    "video_id": "e0kPvMekQws",
