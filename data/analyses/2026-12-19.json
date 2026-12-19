@@ -335,9 +335,9 @@
    "chaine": "FastGoodCuisine",
    "rubrique": "Vie pratique",
    "format": "Short",
-   "vues": 38375,
+   "vues": 38409,
    "gain_semaine": null,
-   "mult": 0.013094577794379341,
+   "mult": 0.013101700546172724,
    "rang": 835,
    "date": "2026-12-19",
    "duree_s": 52,
@@ -345,8 +345,23 @@
    "moy_format": 1172452,
    "nb_format": 40,
    "mot_format": "Shorts",
-   "rapport_format": 0.032730551016161,
-   "erreur": "Analyse non publiée : la vidéo n'a pas pu être regardée en entier. Gemini (gemini-flash-lite-latest) a répondu par une erreur 503 : {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   "rapport_format": 0.03275955007113297,
+   "resume": "Dans ce défi chronométré d'une minute, un participant nommé Aymeric doit éclater un maximum de ballons dans une pièce pour tenter de trouver des cartes-cadeaux Pepe Chicken. Malgré ses efforts frénétiques, il ne met la main que sur deux cartes de 50 euros destinées aux abonnés et manque la carte Gold de 1 500 euros.",
+   "accroche": "Dès les premières secondes, le créateur annonce bruyamment « Pepe Chicken gratuit pour vous » au milieu d'une marée de ballons multicolores. L'accroche est dynamique et pose immédiatement l'enjeu, mais elle ressemble fortement à une opération promotionnelle sponsorisée, ce qui peut inciter certains spectateurs à glisser vers le Short suivant.",
+   "format_rythme": "D'une durée de 52 secondes au format vertical, la vidéo s'appuie sur un compte à rebours visuel stressant, des effets sonores d'éclatement de ballons et un montage très découpé. Les sous-titres et incrustations graphiques rythment l'action, bien que la phase centrale d'éclatement devienne vite répétitive visuellement.",
+   "sujet_emotion": "Le sujet repose sur le défi ludique et le concours pour faire gagner des repas, en visant l'excitation, l'amusement et le suspense lié au temps qui défile.",
+   "titre_promesse": "Le titre promet qu'un abonné doit trouver des cadeaux cachés dans les ballons. La promesse est respectée dans le concept, même si la récompense ultime (la carte de 1 500 €) n'est finalement pas découverte, laissant un sentiment d'inachevé.",
+   "explication": "La vidéo réalise 31 fois moins de vues que la médiane habituelle de la chaîne en raison d'une forte connotation publicitaire pour l'enseigne Pepe Chicken, perçue davantage comme une promotion que comme un contenu divertissant classique de cuisine. De plus, l'action principale consistant simplement à écraser et percer des ballons devient redondante après 15 secondes, réduisant la rétention sur un format long de 52 secondes. Enfin, l'absence de gain du gros lot à la fin prive le spectateur d'un dénouement gratifiant, limitant l'enthousiasme pour le partage et l'engagement spontané.",
+   "a_retenir": [
+    "Intégrer les concours de marque de manière plus organique pour éviter l'effet 'spot publicitaire' qui fait fuir.",
+    "Varier la mise en scène d'un défi long pour éviter qu'une même action répétée n'engendre une chute de rétention.",
+    "Proposer un dénouement fort ou une compensation spectaculaire quand l'objectif principal du défi échoue."
+   ],
+   "script_60s": "Pourquoi ce Short de FastGoodCuisine s'est-il effondré à moins de 40 000 vues, alors que sa chaîne tourne d'habitude à plus d'un million ? Sur le papier, la formule a tout pour plaire : une salle remplie de ballons, un chrono de 60 secondes, et 1 500 euros de poulet frit en jeu. Mais en réalité, plusieurs détails bloquent. D'abord, le Short démarre d'emblée comme une pub pour Pepe Chicken. Ensuite, percer des ballons pendant près de 45 secondes devient vite monotone à l'écran, ce qui plombe le temps de visionnage moyen sur un Short de presque une minute. Et pour couronner le tout, la carte dorée n'est même pas trouvée à la fin, privant le spectateur de la satisfaction finale. Résultat : un contenu ressenti comme commercial et répétitif, qui n'a pas déclenché l'algorithme.",
+   "incertitudes": "Le statut exact d'Aymeric (simple abonné ou collaborateur de l'équipe) n'est pas explicité dans la vidéo au-delà du titre.",
+   "modele": "gemini-flash-latest",
+   "vue": "Vidéo regardée en entier, d'un seul tenant",
+   "tranches": []
   },
   {
    "video_id": "sPbfJOr8XlI",
