@@ -36,11 +36,14 @@ SEUIL_ECHEC = 0.2            # 5 fois moins de vues que la moyenne de la chaîne
 AGE_MINI_ECHEC = 3           # jours en ligne avant de juger qu'une vidéo marche mal
 SECONDES_MAX = 600           # pour une longue vidéo, on analyse les 10 premières minutes
 PAUSE_ENTRE_VIDEOS = 20      # secondes, pour rester sous la limite gratuite par minute
+ESSAIS_PAR_MODELE = 3        # si Gemini est surchargé, on réessaie 3 fois avant de changer de modèle
+ATTENTE_SI_SURCHARGE = 30    # secondes d'attente avant un nouvel essai (puis 60)
 
 GRILLE = """Tu es analyste pour VyouPulse, un observatoire indépendant des tendances sur YouTube.
 Regarde cette vidéo et explique, en français simple et concret, {question}
 Base-toi uniquement sur ce que tu vois et entends dans la vidéo, et sur les chiffres ci-dessous.
 Si tu n'es pas sûr d'un point, dis-le plutôt que de l'inventer. Reste respectueux envers le créateur.
+Nous sommes le {aujourdhui} : les dates ci-dessous sont réelles, ne les commente pas.
 
 Chiffres VyouPulse :
 {chiffres}
@@ -138,17 +141,25 @@ def demander_a_gemini(cle, lien, consigne, duree_s):
         adresse = f"https://generativelanguage.googleapis.com/v1beta/models/{modele}:generateContent"
         demande = urllib.request.Request(adresse, data=json.dumps(corps).encode("utf-8"),
                                          headers={"Content-Type": "application/json", "x-goog-api-key": cle})
-        try:
-            with urllib.request.urlopen(demande, timeout=300) as reponse:
-                resultat = json.load(reponse)
-        except urllib.error.HTTPError as erreur:
-            texte = erreur.read().decode("utf-8", "replace")
-            derniere_erreur = ErreurGemini(f"Gemini ({modele}) a répondu par une erreur {erreur.code} : {texte[:300]}")
-            if erreur.code == 404:
-                continue   # modèle inconnu : on essaie le modèle de secours
-            raise derniere_erreur
-        except urllib.error.URLError as erreur:
-            raise ErreurGemini(f"Impossible de joindre Gemini : {erreur.reason}")
+        resultat = None
+        for essai in range(ESSAIS_PAR_MODELE):
+            try:
+                with urllib.request.urlopen(demande, timeout=300) as reponse:
+                    resultat = json.load(reponse)
+                break
+            except urllib.error.HTTPError as erreur:
+                texte = erreur.read().decode("utf-8", "replace")
+                derniere_erreur = ErreurGemini(f"Gemini ({modele}) a répondu par une erreur {erreur.code} : {texte[:300]}")
+                if erreur.code in (429, 500, 503) and essai + 1 < ESSAIS_PAR_MODELE:
+                    time.sleep(ATTENTE_SI_SURCHARGE * (essai + 1))   # Gemini surchargé : on attend et on réessaie
+                    continue
+                if erreur.code in (404, 429, 500, 503):
+                    break      # modèle introuvable ou toujours surchargé : on passe au modèle de secours
+                raise derniere_erreur
+            except urllib.error.URLError as erreur:
+                raise ErreurGemini(f"Impossible de joindre Gemini : {erreur.reason}")
+        if resultat is None:
+            continue
         try:
             texte = resultat["candidates"][0]["content"]["parts"][0]["text"]
             fiche = json.loads(texte)
@@ -186,7 +197,7 @@ def main():
             question="pourquoi elle fait partie des vidéos qui gagnent le plus de vues en France cette semaine." if marche
             else "pourquoi elle fait beaucoup moins de vues que les autres vidéos de sa chaîne.",
             verbe="marche" if marche else "marche moins bien que d'habitude",
-            chiffres=texte_chiffres(dn, l))
+            chiffres=texte_chiffres(dn, l), aujourdhui=d)
         fiche = {"video_id": l["id"], "cas": l["cas"], "titre": l["titre"], "chaine": l["chaine"],
                  "rubrique": l["rubrique"], "format": l["format"], "vues": l["vues"], "gain_semaine": l["gain_semaine"],
                  "mult": l["mult"], "rang": l.get("rang"), "date": d}
