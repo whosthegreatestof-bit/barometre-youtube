@@ -40,12 +40,17 @@ NB_QUI_MARCHENT_PAS = 3
 SECONDES_PAR_MORCEAU = 600   # tranches de 10 minutes
 TRANCHES_EN_MEME_TEMPS = 3   # Gemini met environ 2 minutes par tranche : on en envoie 3 à la fois (3 x 10 min reste sous la limite gratuite)
 PAUSE_ENTRE_VIDEOS = 65      # secondes entre deux vidéos
-METHODE = "tranches-10min"       # les fiches faites avant cette méthode sont refaites
+METHODE = "tranches-10min-ton-oral"       # les fiches faites avant cette méthode sont refaites
 ESSAIS_PAR_MODELE = 3        # si Gemini est surchargé, on réessaie 3 fois avant de changer de modèle
 ATTENTE_SI_SURCHARGE = 30    # secondes d'attente avant un nouvel essai (puis 60)
 
 GRILLE = """Tu es analyste pour VyouPulse, un observatoire indépendant des tendances sur YouTube.
-Regarde cette vidéo et explique, en français simple et concret, {question}
+Regarde cette vidéo et explique {question}
+
+TON À RESPECTER (très important) : écris comme un pote qui s'y connaît et qui parle à des gens curieux.
+Décontracté, bienveillant, parfois sympa ou drôle, mais sans en faire trop. Phrases courtes, mots de tous les jours,
+comme à l'oral. Pas de tournures littéraires ni de mots savants ("cinématographique", "immersif", "dynamique narrative"...) :
+dis "on se croirait dans un film" plutôt que "une esthétique cinématographique". Jamais méchant avec le créateur.
 Base-toi uniquement sur ce que tu vois et entends dans la vidéo, et sur les chiffres ci-dessous.
 Si tu n'es pas sûr d'un point, dis-le plutôt que de l'inventer. Reste respectueux envers le créateur.
 Nous sommes le {aujourdhui} : les dates ci-dessous sont réelles, ne les commente pas.
@@ -61,7 +66,7 @@ Réponds en JSON avec exactement ces clés :
 - "titre_promesse" : ce que le titre promet et si la vidéo tient cette promesse
 - "explication" : pourquoi cette vidéo {verbe}, en 3 à 5 phrases
 - "a_retenir" : une liste de 3 leçons courtes qu'un créateur peut appliquer
-- "script_60s" : un texte de 60 secondes environ, à la première personne, pour une vidéo VyouPulse qui explique ce cas au public
+- "script_60s" : un texte de 60 secondes environ, à la première personne, à lire face caméra pour une vidéo VyouPulse qui explique ce cas, avec le même ton oral et détendu
 - "incertitudes" : ce que tu n'as pas pu vérifier (ou une chaîne vide)"""
 
 CLES = ["resume", "accroche", "format_rythme", "sujet_emotion", "titre_promesse",
@@ -191,7 +196,8 @@ def analyser_video(cle, l, consigne, duree):
         fin = min(duree, debut + SECONDES_PAR_MORCEAU)
         consigne_morceau = (f"Tu regardes le morceau {i} sur {len(bornes)} (de {mmss(debut)} à {mmss(fin)}) de la vidéo YouTube "
                             f"\"{l['titre']}\" de {l['chaine']}, qui dure {duree_lisible(duree)} en tout.\n"
-                            "Analyse cette tranche pour un analyste, de façon précise et factuelle. N'invente rien. Réponds en JSON avec ces clés :\n"
+                            "Analyse cette tranche de façon précise. N'invente rien. Écris à l'oral, décontracté et bienveillant, phrases courtes, "
+                            "pas de mots savants ni de tournures littéraires. Réponds en JSON avec ces clés :\n"
                             "- \"resume\" : ce qui se passe dans cette tranche, avec les temps forts et leur minute (3 à 5 phrases)\n"
                             "- \"ce_qui_marche\" : ce qui retient le spectateur dans cette tranche (rythme, humour, émotion, surprise, musique...)\n"
                             "- \"ce_qui_marche_moins\" : ce qui pourrait le faire décrocher (longueurs, répétitions, moments creux...), ou une chaîne vide")
