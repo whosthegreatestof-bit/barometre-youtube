@@ -473,7 +473,7 @@ body{margin:0;background:var(--fond);color:var(--texte);font:15px/1.45 "Drapeaux
 a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
 header.haut{border-bottom:1px solid var(--ligne);background:var(--carte)}
 header.haut .dedans{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
-.logo{font-weight:800;font-size:19px;letter-spacing:-.02em}.logo span{color:var(--accent)}
+.logo{font-family:"Roboto",system-ui,sans-serif;font-weight:900;font-size:24px;letter-spacing:-.055em;line-height:1;color:var(--texte)}.logo:hover{text-decoration:none}.logo span{background:linear-gradient(90deg,#f2a600,#f47230);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
 nav.menu{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--doux)}
 nav.menu a.actif{color:var(--texte);font-weight:600}
 main{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
@@ -809,11 +809,12 @@ def gabarit(titre, corps, racine, actif, date_maj):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>{html.escape(titre)}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@900&amp;text=VyouPulse&amp;display=swap">
 <link rel="stylesheet" href="{racine}style.css?v={VERSION_STYLE}">
 </head>
 <body>
 <header class="haut"><div class="dedans">
-<a class="logo" href="{racine}index.html">Baromètre <span>YouTube</span></a>
+<a class="logo" href="{racine}index.html" aria-label="VyouPulse, accueil">Vyou<span>Pulse</span></a>
 <nav class="menu">{liens}</nav>
 <span class="doux petit">Mis à jour le {date_fr(date_maj)}</span>
 </div></header>
@@ -1527,7 +1528,7 @@ def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui"
 
 {f'<section class="nav-cartes">{nav}</section>' if nav else ""}
 <p class="doux petit">≈ : estimé, la vidéo vient d'entrer dans le suivi. Les comparaisons deviennent fiables après 7 jours de relevés.</p>"""
-    ecrire(sortie, gabarit(f"Baromètre YouTube - {titre_page}", corps, racine, "accueil", d))
+    ecrire(sortie, gabarit(f"VyouPulse - {titre_page}", corps, racine, "accueil", d))
 
 
 def page_pays(dn, d, code, racine, sortie, archive=False):
@@ -1614,7 +1615,7 @@ def page_pays(dn, d, code, racine, sortie, archive=False):
 <div class="rapport-carte" id="nouvelles"><div class="rc-entete"><div><h3>Les nouvelles entrées</h3><p>Entrées dans notre classement depuis hier, avec leur place</p></div></div>{entrees_html}</div>
 </section>
 <p class="doux petit">≈ : estimé, la vidéo vient d'entrer dans le suivi. Les comparaisons deviennent fiables après 7 jours de relevés.</p>"""
-    ecrire(sortie, gabarit(f"Baromètre YouTube - {nom}", corps, racine, "pays", d))
+    ecrire(sortie, gabarit(f"VyouPulse - {nom}", corps, racine, "pays", d))
 
 
 def sparkline(points, largeur=160, hauteur=40):
@@ -1713,13 +1714,13 @@ def page_tableau_de_bord(dn, d):
                    + '</tbody></table></div><p class="doux petit">Chaque case : vues gagnées en 7 jours, en moyenne par vidéo. Plus la case est foncée, plus la rubrique rapporte dans ce pays. '
                    "Clique sur une case pour voir les vidéos de cette rubrique dans ce pays.</p>")
     corps = f"""<div class="tdb">
-<div class="entete-tdb"><div><p class="surtitre">Baromètre YouTube</p><h1>Tableau de bord</h1>
+<div class="entete-tdb"><div><p class="surtitre">VyouPulse</p><h1>Tableau de bord</h1>
 <p class="doux">Le {date_fr(d)} · ce qui monte, ce qui rapporte, et où. Tous les chiffres sont des vues gagnées, pas des totaux. Tout est cliquable.</p></div></div>
 {onglets}
 {"".join(panneaux)}
 <div class="panneau-tdb"><h2>Comparaison des 5 pays</h2>{comparaison}</div>
 </div>"""
-    ecrire("tableau-de-bord.html", gabarit("Baromètre YouTube - Tableau de bord", corps, "", "tdb", d))
+    ecrire("tableau-de-bord.html", gabarit("VyouPulse - Tableau de bord", corps, "", "tdb", d))
 
 
 ENTETE_PERIODE = """<div class="rangee entete periode">
@@ -1885,7 +1886,7 @@ C'est le classement le plus juste pour dire "la meilleure vidéo de la {"semaine
 {onglets_pays("onglets-page")}
 {"".join(panneaux)}
 {aide}"""
-    contenu = gabarit(f"Baromètre YouTube - {periode['titre']}", corps, "../", dossier, dernier)
+    contenu = gabarit(f"VyouPulse - {periode['titre']}", corps, "../", dossier, dernier)
     if definitif:
         contenu = contenu.replace("<main>", '<main data-statut="definitif">', 1)
     ecrire(f"{dossier}/{periode['cle']}.html", contenu)
@@ -1943,7 +1944,7 @@ Le programme la retrouve tout seul le lendemain. Si la chaîne trouvée n'est pa
 </details>
 <div class="tableau-defile"><table class="stat-table"><thead><tr><th>Nom demandé</th><th>Chaîne trouvée sur YouTube</th><th class="n">Abonnés</th><th class="n">Dernière vidéo</th><th>Statut</th></tr></thead>
 <tbody>{"".join(lignes)}</tbody></table></div>"""
-    ecrire("chaines-suivies.html", gabarit("Baromètre YouTube - Chaînes suivies", corps, "", "chaines", d))
+    ecrire("chaines-suivies.html", gabarit("VyouPulse - Chaînes suivies", corps, "", "chaines", d))
 
 
 def page_accelerations(dn, d):
@@ -1968,7 +1969,7 @@ def page_accelerations(dn, d):
 {onglets_pays("onglets-page")}
 {"".join(panneaux)}
 <p class="doux petit">"×N" compare les vues de la vidéo à la moyenne de sa chaîne (vues totales divisées par le nombre de vidéos) : c'est une estimation. La barre est en échelle logarithmique : ×1, ×10, ×100, ×1000.</p>"""
-    ecrire("accelerations.html", gabarit("Baromètre YouTube - Accélérations", corps, "", "accelerations", d))
+    ecrire("accelerations.html", gabarit("VyouPulse - Accélérations", corps, "", "accelerations", d))
 
 
 def pages_archives(dn):
@@ -1990,7 +1991,7 @@ def pages_archives(dn):
     corps = bandeau("Archives", "Chaque jour relevé, gardé", "Le rapport et le classement de chaque pays, tels qu'ils étaient ce jour-là. Rien n'est effacé.",
                     chiffre_bandeau(str(len(toutes)), f"jour{'s' if len(toutes) > 1 else ''} archivé{'s' if len(toutes) > 1 else ''}"))
     corps += '<div class="jours">' + "".join(blocs) + "</div>"
-    ecrire("archives/index.html", gabarit("Baromètre YouTube - Archives", corps, "../", "archives", dn.dates[-1]))
+    ecrire("archives/index.html", gabarit("VyouPulse - Archives", corps, "../", "archives", dn.dates[-1]))
 
 
 def ecrire(chemin, contenu):
