@@ -1,0 +1,329 @@
+{
+ "date": "2026-12-20",
+ "fiches": [
+  {
+   "video_id": "WJHT4xi9ICA",
+   "cas": "marche",
+   "titre": "KIÉMITO aka L'imposteur Hardcore - Partie 2 (Eric et Ramzy invitent Michou )",
+   "chaine": "Eric & Ramzy",
+   "rubrique": "Humour et divertissement",
+   "format": "Vidéo longue",
+   "vues": 2180192,
+   "gain_semaine": 2180192,
+   "mult": 5.564973093937882,
+   "rang": 1,
+   "date": "2026-12-20",
+   "duree_s": 2893,
+   "methode": "tranches-10min-ton-oral",
+   "moy_format": null,
+   "nb_format": null,
+   "mot_format": null,
+   "rapport_format": null,
+   "resume": "Eric et Ramzy reçoivent Michou dans leur émission humoristique pour une suite pleine de gags absurdes et de défis loufoques. Le trio enchaîne les épreuves décalées pour démasquer des imposteurs dans une ambiance de franche rigolade.",
+   "accroche": "Dès les premières secondes, Eric et Ramzy balancent cash pourquoi la vidéo a du retard en blaguant sur les francs-maçons. Ça pose direct l'ambiance absurde et ça donne envie de voir la suite.",
+   "format_rythme": "C'est une vidéo longue d'environ 48 minutes, bien installée dans un format plateau télé. Le montage prend le temps de poser les vannes mais garde une bonne énergie grâce aux réactions en direct. La musique appuie les moments comiques et les sous-titres soulignent les punchlines.",
+   "sujet_emotion": "Le sujet, c'est le jeu de l'imposteur revisité à la sauce Eric et Ramzy. L'émotion visée, c'est clairement le rire et la détente, avec un gros capital sympathie grâce aux invités.",
+   "titre_promesse": "Le titre annonce du lourd avec Michou et un concept hardcore. La promesse est totalement tenue, on a le droit à un gros délire de 48 minutes sans temps mort avec des invités au top.",
+   "explication": "Si cette vidéo cartonne autant, c'est d'abord grâce au duo mythique Eric et Ramzy qui ramène une nostalgie et un humour absurde irrésistible. Le fait de poser Michou au milieu de ce délire crée un choc des générations super marrant. Malgré quelques petites longueurs dans les enchaînements, le rythme général et la folie du plateau font exploser les vues.",
+   "a_retenir": [
+    "Mélanger des générations de créateurs crée une dynamique ultra attachante.",
+    "Ne pas hésiter à assumer des formats longs si l'ambiance et l'impro sont là.",
+    "Utiliser des concepts de jeux simples pour laisser toute la place à l'humour."
+   ],
+   "script_60s": "Salut à tous, c'est VyouPulse ! Cette semaine, y a un truc qui cartonne sur YouTube en France : le retour d'Eric et Ramzy avec Michou en invité. En gros, ils font une émission de 48 minutes où ils enchaînent les épreuves absurdes et les faux invités. Pourquoi ça cartonne ? Déjà, t'as le duo légendaire Eric et Ramzy qui ramène leur patte décalée, et le clash de générations avec Michou fonctionne direct. Même s'il y a quelques petits moments plus lents dans les explications, l'énergie du plateau et les barres de rire font tout. Bref, une recette simple mais ultra efficace. Allez, on se retrouve très vite pour une prochaine analyse !",
+   "incertitudes": "",
+   "modele": "gemini-flash-lite-latest",
+   "vue": "Vidéo regardée en entier, en 5 tranches de 10 minutes",
+   "tranches": [
+    {
+     "debut": 0,
+     "fin": 600,
+     "resume": "Eric et Ramzy expliquent à Michou pourquoi la deuxième partie de leur vidéo n'est pas sortie, en blaguant sur les francs-maçons (00:00). Ils le soumettent ensuite à un faux rituel d'initiation maçonnique, avec de fausses épreuves loufoques (01:40). Michou subit les épreuves de l'air (05:47) et de l'eau (04:10), pour finir initié et adoubé par ses pairs (08:15).",
+     "ce_qui_marche": "L'humour décalé et absurde d'Eric et Ramzy fonctionne à fond, surtout avec les réactions hilares de Michou. Les situations loufoques et les gags visuels, comme le test de l'eau ou le faux suspense, captivent bien l'attention du spectateur.",
+     "ce_qui_marche_moins": "Il y a quelques longueurs dans les répétitions des rituels et des textes lus, ce qui peut un peu lasser sur la fin de la séquence."
+    },
+    {
+     "debut": 600,
+     "fin": 1200,
+     "resume": "Après avoir découvert le vrai franc-maçon à 10:20, les gars débriefent dans l'hilarité générale avant une coupure sponsorisée décalée. À 12:30, Michou s'amuse à imiter un franc-maçon en montant directement sur la table avec un rituel absurde. Ensuite, une nouvelle manche démarre à 13:03 : il faut repérer qui a fait une grosse nuit blanche ou est encore alcoolisé. Les candidats Alex et Emma enchaînent les tests d'équilibre foireux à 14:35, rejoints ensuite par deux autres filles dans une ambiance de franche rigolade.",
+     "ce_qui_marche": "L'énergie et la complicité du trio marchent du tonnerre. Les impros corporelles, comme Michou sur la table ou le test d'ébriété raté d'Alex, créent des fous rires immédiats et très communicatifs.",
+     "ce_qui_marche_moins": "La coupure pub au milieu dure plus d'une minute trente et casse un peu le rythme de la partie de jeu."
+    },
+    {
+     "debut": 1200,
+     "fin": 1800,
+     "resume": "À 20h00, c'est l'heure des révélations pour savoir si les invités sont ivres ou non. À 23h33, les tests continuent pour Alex le comédien. À 25h35, une manche commence avec l'arrivée d'un faux prêtre.",
+     "ce_qui_marche": "L'ambiance est décontractée et pleine d'humour avec les tests d'ivresse et les devinettes. Le jeu des invités et leurs réactions créent de vrais moments de comédie.",
+     "ce_qui_marche_moins": "On peut trouver quelques longueurs dans la répétition des tests d'ivresse pour chaque invité."
+    },
+    {
+     "debut": 1800,
+     "fin": 2400,
+     "resume": "Dans cette partie, les candidats doivent deviner quels prêtres le sont vraiment parmi des comédiens. À 31:13, l'un des comédiens raconte qu'il a fait tomber un bébé dans le bénitier. À 37:10, l'équipe valide le troisième prêtre comme étant le bon, ce qui suscite l'enthousiasme. Enfin à 38:37, un nouveau faux invité se présente pour une épreuve sur la terre plate.",
+     "ce_qui_marche": "L'humour des candidats face aux faux prêtres est très communicatif. Leurs commentaires décalés et leurs interactions créent un vrai dynamisme. La surprise fonctionne bien quand la vérité est révélée.",
+     "ce_qui_marche_moins": "Quelques monologues des faux prêtres peuvent paraître un peu longs et risquent de lasser si on n'est pas pris par le jeu."
+    },
+    {
+     "debut": 2400,
+     "fin": 2893,
+     "resume": "Dans cette partie, les invités débattent sur des théories loufoques et des complots historiques avec les experts. À 43:30, un nouvel invité arrive pour parler d’Haussmann et de ses transformations urbaines. Enfin à 45:12, une pluie de faux billets tombe sur le plateau, provoquant l'hilarité générale avant de passer au décompte final à 46:52.",
+     "ce_qui_marche": "L'énergie comique est portée par les interactions spontanées entre Michou, Eric et Ramzy. L'arrivée des faux billets et les blagues sur les coiffures des invités dynamisent la séquence.",
+     "ce_qui_marche_moins": "Quelques longueurs se font sentir lors des explications historiques un peu trop longues sur Haussmann et la théorie de la terre plate."
+    }
+   ]
+  },
+  {
+   "video_id": "Nr7a1bu_CQA",
+   "cas": "marche",
+   "titre": "Squid game 2 | #squidgame #animation #shorts",
+   "chaine": "ZyroxTV",
+   "rubrique": "Humour et divertissement",
+   "format": "Short",
+   "vues": 1783114,
+   "gain_semaine": 1783114,
+   "mult": 6.444913865092499,
+   "rang": 2,
+   "date": "2026-12-20",
+   "duree_s": 74,
+   "methode": "tranches-10min-ton-oral",
+   "moy_format": null,
+   "nb_format": null,
+   "mot_format": null,
+   "rapport_format": null,
+   "resume": "Dans cette vidéo, deux participants s'affrontent dans un jeu inspiré de Squid Game en réalité virtuelle ou en animation, en sautant sur les bonnes formes géométriques. Malheureusement, l'un d'eux se trompe à la fin et doit faire un choix difficile.",
+   "accroche": "Dès les premières secondes, on est plongé dans l'action avec un repère visuel clair et des personnages qui courent partout. Ça accroche direct parce qu'on reconnaît l'univers de Squid Game et qu'on veut savoir s'ils vont survivre.",
+   "format_rythme": "C'est un Short de 74 secondes avec un rythme ultra rapide, des cuts fréquents et des sous-titres en gros caractères bien visibles. La musique et les bruitages collent parfaitement à l'ambiance de tension.",
+   "sujet_emotion": "Le sujet c'est la survie dans un jeu mortel à la Squid Game, et l'émotion visée oscille entre la tension, le suspense et l'humour un peu stressant de la situation.",
+   "titre_promesse": "Le titre annonce clairement Squid Game 2 avec des hashtags, et la vidéo tient totalement sa promesse en reprenant les codes de la série avec une mise en scène rythmée.",
+   "explication": "Cette vidéo cartonne parce qu'elle surfe sur une licence ultra populaire avec un format court et dynamique. Le point de vue subjectif donne l'impression qu'on participe au jeu, ce qui renforce l'immersion. En plus, le choix final et l'humour attachant des personnages donnent envie de regarder jusqu'au bout.",
+   "a_retenir": [
+    "Utiliser une licence connue et populaire pour attirer l'œil.",
+    "Opter pour un format subjectif pour maximiser l'immersion.",
+    "Garder un rythme très soutenu du début à la fin sans temps mort."
+   ],
+   "script_60s": "Salut les curieux ! Aujourd'hui on analyse le carton de ZyroxTV avec son Short sur Squid Game 2, qui a engrangé près de 1,8 million de vues en un rien de temps. Déjà, le choix d'une licence ultra populaire comme Squid Game, c'est un aimant à clics redoutable. Ensuite, regardez le point de vue subjectif : on a l'impression d'y être, c'est super immersif. Ajoutez à ça un rythme de fou, des sous-titres bien gros et une tension permanente, et vous avez la recette parfaite pour capter l'attention sur les Shorts. Bref, une efficacité redoutable qu'on adore décrypter chez VyouPulse !",
+   "incertitudes": [],
+   "modele": "gemini-flash-lite-latest",
+   "vue": "Vidéo regardée en entier, d'un seul tenant",
+   "tranches": []
+  },
+  {
+   "video_id": "Opx_CxLg2Xo",
+   "cas": "marche",
+   "titre": "10 jours pour traverser un glacier inexploré ft. Mike Horn (Premières traces)",
+   "chaine": "Inoxtag",
+   "rubrique": "Humour et divertissement",
+   "format": "Vidéo longue",
+   "vues": 1693102,
+   "gain_semaine": 1586901,
+   "mult": 0.5152138068353348,
+   "rang": 3,
+   "date": "2026-12-20",
+   "duree_s": 6467,
+   "methode": "tranches-10min-ton-oral",
+   "moy_format": null,
+   "nb_format": null,
+   "mot_format": null,
+   "rapport_format": null,
+   "resume": "Inoxtag s'embarque avec Mike Horn pour tenter une traversée de dix jours en autonomie sur un glacier sauvage de Patagonie, avant de prolonger l'aventure sur des sommets au Pérou. Entre l'effort physique intense, les galères de luge et les moments plus calmes sous la tente, la vidéo montre leur ascension pas à pas.",
+   "accroche": "Dès les premières secondes, Inoxtag donne les coordonnées géographiques et pose le décor d'une mission en autonomie totale dans le grand froid. Ça fonctionne direct parce qu'on plonge tout de suite dans l'inconnu sans bavardage inutile.",
+   "format_rythme": "Vidéo très longue d'1 h 47, montée comme un film avec de longs passages posés pendant la marche et des accélérations bien senties pendant les montées de nuit. La musique sait se faire discrète pour laisser place aux bruits du vent et du souffle, avec des sous-titres utiles pour bien suivre les échanges dans la tempête.",
+   "sujet_emotion": "Une aventure de haute montagne et de dépassement de soi, avec un mélange d'émerveillement devant des paysages vierges, de stress sur les parois glacées, de rire grâce à la bonne humeur du groupe et de grosse émotion au sommet.",
+   "titre_promesse": "Le titre promet dix jours de traversée sur un glacier inexploré avec Mike Horn, et le contrat est totalement rempli avec même du bonus puisque l'équipe poursuit son périple en haute altitude en Amérique du Sud.",
+   "explication": "Le duo entre Inoxtag et Mike Horn fonctionne super bien, avec un contraste naturel entre l'énergie du jeune créateur et le calme du baroudeur expérimenté. Les images sont tout simplement grandioses, ce qui permet de s'évader complètement depuis son canapé. La vidéo ne cache rien de la souffrance physique, du doute et du froid, ce qui rend l'exploit très humain et attachant. Enfin, la communauté d'Inox attendait ce genre de grand récit, ce qui explique le pic immédiat de plus d'un million et demi de vues en seulement 24 heures.",
+   "a_retenir": [
+    "S'associer à une figure d'expérience apporte une vraie crédibilité et nourrit les dialogues naturellement.",
+    "Montrer les moments d'épuisement et de galère brute rend l'aventure beaucoup plus touchante qu'une simple démonstration de force.",
+    "Laisser respirer les plans et les silences en pleine nature donne un rendu digne d'un film sans avoir besoin de surcharger le montage."
+   ],
+   "script_60s": "Salut ! Tu as forcément vu passer la dernière folie d'Inoxtag qui squatte le haut du classement cette semaine. Près de deux heures de vidéo où il part traverser un glacier paumé en Patagonie avec Mike Horn, rien que ça ! Alors pourquoi tout le monde clique ? D'abord, la rencontre entre l'ancien joueur de Fortnite et la légende de la survie, ça donne des scènes géniales. On sourit quand Inox galère avec son barda, mais on flippe aussi quand ils attaquent des pentes raides en pleine nuit avec les crampons. C'est brut, c'est beau, et ça prend le temps de montrer la fatigue, les doutes et même les discussions sur la fonte des glaces sous la tente. Il ne fait pas semblant, et on a l'impression d'être embarqué dans le sac à dos avec eux du début à la fin. Franchement, même sur un format aussi long, on ne voit pas le temps passer. Et toi, tu tiendrais combien d'heures sur un glacier pareil ?",
+   "incertitudes": "",
+   "modele": "gemini-flash-latest",
+   "vue": "Vidéo regardée en entier, en 11 tranches de 10 minutes",
+   "tranches": [
+    {
+     "debut": 0,
+     "fin": 600,
+     "resume": "À 0:00, Inoxtag nous emmène en Patagonie, à 49° S et 73° W, pour une mission de dix jours en autonomie totale sur un glacier inexploré. À 3:34, il appelle Mike Horn en visio pour lui annoncer son projet et l'inviter à le rejoindre. Mike Horn accepte, et à 7:51, l'aventure commence en voilier au milieu des paysages grandioses.",
+     "ce_qui_marche": "Les paysages incroyables de la Patagonie, l'appel en visio drôle et complice avec Mike Horn, et l'excitation palpable du départ en voilier.",
+     "ce_qui_marche_moins": "La transition entre la discussion avec Mike Horn et le départ en bateau est un peu longue."
+    },
+    {
+     "debut": 600,
+     "fin": 1200,
+     "resume": "À 10h00, Inoxtag et Mike Horn découvrent le glacier géant et préparent leur expédition. À 11h36, ils chargent le matériel sur les luges pour commencer la marche. À 17h13, la nuit tombe et ils montent le campement en autonomie.",
+     "ce_qui_marche": "L'effort physique intense et l'humour d'Inoxtag qui galère avec sa luge marchent super bien. Le duo avec Mike Horn apporte de la complicité et de l'authenticité.",
+     "ce_qui_marche_moins": "Quelques longueurs pendant les moments de marche en solitaire avec la luge, ça peut un peu décrocher par moments."
+    },
+    {
+     "debut": 1200,
+     "fin": 1800,
+     "resume": "À 20:20, le terrain devient impraticable pour tirer les luges, et Inox doit charger tout son barda sur le dos dans une galère sans nom. Le soir au campement vers 25:00, ils se posent sous la tente et échangent sur le parcours d'Inox, de streamer Fortnite à aventurier. Au matin du jour 3 (26:20), ils attaquent enfin le glacier crampons aux pieds avec des pentes de glace bien raides et glissantes. Vers 28:50, Mike en profite pour lui montrer le recul impressionnant des glaces et lui parler écologie.",
+     "ce_qui_marche": "On ressent à fond la douleur physique d'Inox quand il porte sa luge, ça rend le défi super réel. Le contraste entre le monde du gaming d'Inox et la vie de Mike Horn sous la tente est hyper touchant. Visuellement, l'arrivée sur le glacier blanc et bleu claque, et la sensibilisation au réchauffement climatique par Mike est limpide et sincère.",
+     "ce_qui_marche_moins": "Le petit moment sponsor pour la crème de visage au milieu de l'aventure coupe un peu l'ambiance brute de survie."
+    },
+    {
+     "debut": 1800,
+     "fin": 2400,
+     "resume": "À 30:00, le groupe installe son camp pour la nuit. À 33:12, le jour 4 commence avec la progression vers le sommet. À 38:02, le dernier camp est établi, et à 38:25, le jour 5 débute par l'accomplissement de la mission principale.",
+     "ce_qui_marche": "Les paysages sont sublimes, la complicité entre les membres du groupe est évidente, et l'humour détend l'atmosphère malgré la difficulté.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 2400,
+     "fin": 3000,
+     "resume": "À partir de la minute 40, Inoxtag, Mike Horn et leur équipe progressent sur un glacier inexploré en direction d'un sommet vierge. À 44:00, ils franchissent des crevasses et affrontent des pentes de plus en plus raides et vertigineuses. Vers 48:00, le doute s'installe face à l'extrême difficulté de l'ascension finale. Finalement, à 50:00, ils continuent de gravir la montagne malgré le danger omniprésent.",
+     "ce_qui_marche": "Le suspense constant, la beauté saisissante des paysages enneigés, et l'authenticité des échanges entre Mike Horn et Inoxtag qui partagent leurs peurs et leurs doutes face à la montagne.",
+     "ce_qui_marche_moins": "Quelques longueurs dans les phases de marche en silence qui ralentissent un peu le rythme de l'ascension."
+    },
+    {
+     "debut": 3000,
+     "fin": 3600,
+     "resume": "À 50:00, Inoxtag et Mike Horn atteignent le sommet après une ascension difficile. À 52:51, ils découvrent une faune surprenante et posent une caméra pour immortaliser le paysage. À 58:40, ils planifient leur prochaine grande expédition vers l'Alpamayo au Pérou.",
+     "ce_qui_marche": "L'émotion de la réussite au sommet, la complicité entre Inoxtag et Mike Horn, et l'annonce de la prochaine aventure qui relance l'intérêt.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 3600,
+     "fin": 4200,
+     "resume": "L'équipe débarque à Huaraz pour retrouver les guides et goûter aux traditions locales, notamment les cochons d'Inde grillés avec Mike Horn. Vers 63:55, la phase d'acclimatation démarre avec une rando vers la Laguna Churup où Mike impose un rythme intenable qui met Annika dans le dur. À 66:55, ils enchaînent avec l'ascension du Vallunaraju à plus de 5 000 mètres au lever du jour. Inox s'offre une descente en trombe pour battre Mike à la course, avant de retrouver le camp de base dans une super ambiance.",
+     "ce_qui_marche": "L'énergie du groupe et la dynamique avec Mike Horn sont géniales, entre force brute, rivalité bon enfant et conseils précieux. Le contraste entre les scènes de vie locale très drôles et la beauté glaciale des sommets à plus de 5 000 mètres fonctionne super bien.",
+     "ce_qui_marche_moins": "Le running gag sur Mike qui marche trop vite et la fatigue d'Annika tourne un peu en rond pendant la montée vers la lagune."
+    },
+    {
+     "debut": 4200,
+     "fin": 4800,
+     "resume": "Dans cette partie, Inoxtag et ses compagnons bivouaquent et partagent leurs réflexions sur les défis de la montagne, notamment en évoquant les risques climatiques et l'effondrement d'un glacier au Népal qui a causé d'importantes inondations (78:55). Le groupe exprime son respect profond pour la nature, soulignant l'importance de ne jamais sous-estimer la montagne malgré l'expérience de chacun. Enfin, on les retrouve dans une ambiance chaleureuse de camaraderie et de partage (79:13), prêts à relever les prochains défis.",
+     "ce_qui_marche": "L'émotion et la sincérité des échanges entre les membres du groupe créent une vraie connexion avec le spectateur. Le passage sur la catastrophe climatique au Népal apporte une prise de conscience forte et touchante, renforcée par des images impressionnantes d'archives. La camaraderie et la joie de vivre du groupe redonnent de l'énergie et de l'inspiration.",
+     "ce_qui_marche_moins": "Certaines discussions autour des réflexions existentielles peuvent paraître un peu répétitives et ralentir légèrement le rythme de la vidéo."
+    },
+    {
+     "debut": 4800,
+     "fin": 5400,
+     "resume": "À 80 h 17, l'équipe quitte le camp de base de nuit pour entamer l'ascension. À 82 h 13, ils atteignent le \"Crampon Point\" et s'équipent pour gravir la face glaciaire raide, avec quelques moments de tension dans la pente à 84 h 22. À 87 h 37, ils arrivent au camp haut et profitent du paysage grandiose à 89 h 23.",
+     "ce_qui_marche": "L'immersion est totale grâce aux caméras embarquées, aux bruits du vent et des efforts, et au vertige des images aériennes. L'entraide et l'émotion partagée entre les membres du groupe renforcent l'empathie du spectateur.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 5400,
+     "fin": 6000,
+     "resume": "Dans cette tranche, l'équipe se réveille en pleine nuit à 5600 mètres d'altitude pour attaquer la phase la plus dure de l'ascension. À 90:59, ils entament l'ascension nocturne du glacier, affrontant le froid et la pente raide. À 96:19, le jour se lève sur les sommets enneigés, offrant une vue magnifique mais exigeant un effort intense dans les couloirs glacés.",
+     "ce_qui_marche": "L'ambiance nocturne et oppressante de la nuit en haute montagne capte toute l'attention. Les efforts intenses, la difficulté physique et la beauté des paysages au lever du jour procurent une forte dose d'émotion et de suspense.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 6000,
+     "fin": 6467,
+     "resume": "Dans cette dernière partie, l'équipe atteint enfin le sommet après une ascension difficile (100:00). C'est l'heure des embrassades et des larmes de joie entre tous les membres (101:25). De retour au camp, Mike Horn et Inoxtag partagent leurs réflexions sur cette aventure humaine hors du commun (102:47). Enfin, un épilogue émouvant montre l'importance des proches et le bonheur d'avoir partagé cela ensemble (104:17).",
+     "ce_qui_marche": "L'émotion pure au sommet, la sincérité des témoignages de Mike Horn, la complicité évidente du groupe et le message final touchant sur l'importance du partage.",
+     "ce_qui_marche_moins": ""
+    }
+   ]
+  },
+  {
+   "video_id": "Ejt3dyzRa2s",
+   "cas": "marche pas",
+   "titre": "Un abonné doit trouver les cadeaux cachés dans les ballons !",
+   "chaine": "FastGoodCuisine",
+   "rubrique": "Vie pratique",
+   "format": "Short",
+   "vues": 38690,
+   "gain_semaine": 281,
+   "mult": 0.013192616346581204,
+   "rang": 971,
+   "date": "2026-12-20",
+   "duree_s": 52,
+   "methode": "tranches-10min-ton-oral",
+   "moy_format": 1172452,
+   "nb_format": 40,
+   "mot_format": "Shorts",
+   "rapport_format": 0.03299921873134252,
+   "resume": "Dans cette vidéo, un influenceur demande à son invité de percer le maximum de ballons en une minute pour trouver des cartes cadeaux cachées. Malheureusement, le participant ne trouve que deux cartes de 50 euros et rate la fameuse carte en or.",
+   "accroche": "Dès les premières secondes, le créateur explique le concept directement face caméra au milieu d'une marée de ballons multicolores. C'est simple et efficace, ça donne tout de suite envie de voir si le défi va être relevé.",
+   "format_rythme": "C'est un Short de 52 secondes tourné au format vertical. Le montage est super dynamique avec des cuts rapides, des bruitages à chaque coup de bâton et un gros chrono vert incrusté en haut qui met la pression.",
+   "sujet_emotion": "Le sujet est un jeu-défi bon enfant basé sur la chance et la rapidité. L'émotion visée, c'est l'amusement, le suspense du chrono qui tourne et l'excitation de voir si le gros lot va être trouvé.",
+   "titre_promesse": "Le titre annonce qu'un abonné doit trouver des cadeaux cachés dans les ballons. La promesse est tenue puisque c'est exactement ce qui se passe pendant toute la minute du jeu.",
+   "explication": "Malgré un concept fun et un rythme bien pêchu, ce Short fait environ 30 fois moins de vues que la moyenne habituelle de la chaîne. Peut-être que le public s'attendait à un enjeu un peu plus fou ou que l'algorithme n'a pas accroché cette fois-ci, car les gens aiment généralement quand les gains sont massifs. Le format reste pourtant carré, mais les résultats en ligne réservent parfois des surprises bizarres.",
+   "a_retenir": [
+    "Mettre en scène un défi avec un compte à rebours capte tout de suite l'attention.",
+    "Un décor original et coloré comme une piscine à ballons dynamise visuellement la vidéo.",
+    "Garder le suspense jusqu'à la fin sur l'obtention du gros lot maintient le spectateur engagé."
+   ],
+   "script_60s": "Salut les curieux ! Aujourd'hui, on se penche sur un Short de FastGoodCuisine qui fait à peine 38 000 vues, alors que la chaîne tourne habituellement à plus d'un million. Pourtant, sur le papier, tous les ingrédients sont là : un décor de ballons de partout, un défi chronométré d'une minute, et un invité qui doit dénicher des cartes cadeaux cachées. Le rythme est ultra-rapide, les cuts s'enchaînent, et le chrono vert en haut de l'écran met vraiment la pression. Alors, pourquoi ça coince ? C'est le mystère des algos ! Parfois, malgré un format super carré et un montage nickel, la sauce ne prend pas autant que d'habitude. Bref, même les plus grands ont le droit à un petit loupé, et ça n'enlève rien à l'efficacité du contenu. Allez, à bientôt pour une prochaine analyse !",
+   "incertitudes": [],
+   "modele": "gemini-flash-lite-latest",
+   "vue": "Vidéo regardée en entier, d'un seul tenant",
+   "tranches": []
+  },
+  {
+   "video_id": "5VVerQWYWRM",
+   "cas": "marche pas",
+   "titre": "Retour en images sur notre toute première Watch Party chez Starsmash Lyon ! 🍔🎬",
+   "chaine": "Amixem",
+   "rubrique": "Humour et divertissement",
+   "format": "Short",
+   "vues": 21328,
+   "gain_semaine": 313,
+   "mult": 0.006603064172563802,
+   "rang": 969,
+   "date": "2026-12-20",
+   "duree_s": 59,
+   "methode": "tranches-10min-ton-oral",
+   "moy_format": 642214,
+   "nb_format": 37,
+   "mot_format": "Shorts",
+   "rapport_format": 0.03321011376270215,
+   "resume": "Amixem organise une soirée spéciale \"Watch Party\" avec sa communauté dans un restaurant Starsmash à Lyon pour fêter le lancement d'une vidéo. Tout le monde profite du repas, rigole ensemble et découvre le résultat sur grand écran.",
+   "accroche": "Dans les cinq premières secondes, on voit l'écran géant avec le logo Starsmash, puis le resto bondé et un mec qui salue la caméra. C'est rapide, mais ça pose tout de suite le décor de la soirée.",
+   "format_rythme": "C'est un Short vertical de 59 secondes avec un montage super rapide, des enchaînements vifs sur une musique rythmée et des sous-titres incrustés pour suivre les réactions.",
+   "sujet_emotion": "Le sujet c'est un after-movie de rencontre abonnés/créateur autour de burgers. L'émotion visée c'est la convivialité, la bonne humeur et le partage.",
+   "titre_promesse": "Le titre promet de revoir en images la première Watch Party chez Starsmash. La promesse est totalement tenue puisqu'on y voit l'ambiance du début à la fin.",
+   "explication": "Ce Short fait beaucoup moins de vues que les habitudes de la chaîne parce que c'est clairement une vidéo promo pour un événement partenaire, le resto Starsmash. Ce genre de contenu institutionnel ou promotionnel intéresse moins le grand public qu'un sketch ou un défi classique d'Amixem. En plus, le format \"after-movie de soirée\" touche surtout les participants ou les fans ultra-inconditionnels, ce qui limite la viralité habituelle. Enfin, l'appel à l'action final pour s'abonner et suivre les prochaines dates renforce le côté pub de la vidéo.",
+   "a_retenir": [
+    "Les vidéos à visée partenariale ou promotionnelle font souvent moins de vues que le contenu divertissant habituel.",
+    "Un after-movie d'événement s'adresse d'abord aux participants et mobilise moins le grand public.",
+    "Garder un rythme dynamique aide à capter l'attention même sur un sujet un peu plus commercial."
+   ],
+   "script_60s": "Salut tout le monde ! Aujourd'hui, on analyse le dernier Short d'Amixem sur sa Watch Party chez Starsmash à Lyon. Bon, soyons cash : avec un peu plus de 20 000 vues, ce Short fait environ trente fois moins que la médiane habituelle de la chaîne. Pourquoi ? Tout simplement parce qu'on est sur un contenu très orienté promo et événementiel. C'est un peu un after-movie pour remercier les fans présents et mettre en avant le resto partenaire, et ce genre de format déplace moins les foules qu'un bon vieux défi. Le montage reste super propre et dynamique, mais le sujet touche une cible plus restreinte. Bref, une vidéo sympa pour la comm, mais un peu trop pro pour cartonner en organique. Allez, salut !",
+   "incertitudes": "",
+   "modele": "gemini-flash-lite-latest",
+   "vue": "Vidéo regardée en entier, d'un seul tenant",
+   "tranches": []
+  },
+  {
+   "video_id": "u7DjupV1_-U",
+   "cas": "marche pas",
+   "titre": "MASTU COMPREND PAS LE BUT DE LA VIDÉO 🤣",
+   "chaine": "Michou",
+   "rubrique": "Humour et divertissement",
+   "format": "Short",
+   "vues": 35949,
+   "gain_semaine": 3060,
+   "mult": 0.00971205334505352,
+   "rang": 841,
+   "date": "2026-12-20",
+   "duree_s": 40,
+   "methode": "tranches-10min-ton-oral",
+   "moy_format": 578218,
+   "nb_format": 40,
+   "mot_format": "Shorts",
+   "rapport_format": 0.06217205275518922,
+   "resume": "Dans ce Short, Michou se retrouve seul dans un grand chalet pendant que les autres sont dehors. Il se filme en train de capter la caméra et de faire des blagues tout seul.",
+   "accroche": "Au début, on voit un groupe de personnes dehors avec des lanternes, puis Michou dans le chalet. C'est un peu sombre et on comprend pas tout de suite ce qui se passe.",
+   "format_rythme": "C'est un Short de 40 secondes avec un montage qui bouge pas mal, mais sans musique marquante ni sous-titres super travaillés.",
+   "sujet_emotion": "Le sujet c'est Michou qui s'ennuie ou qui délire tout seul dans la maison. L'émotion visée c'est le divertissement et l'humour, mais ça reste assez plat.",
+   "titre_promesse": "Le titre annonce que Mastu comprend pas le but de la vidéo. La promesse est moyennement tenue parce qu'on voit surtout Michou s'ambiancer tout seul sans trop d'explications.",
+   "explication": "Ce Short fait beaucoup moins de vues que les 578 000 habituels de Michou, avec seulement 35 000 au compteur. Déjà, l'éclairage est super sombre au début, ce qui peut décrocher les gens direct. Ensuite, la blague ou le concept traîne un peu en longueur pour un format Short. Enfin, le titre parle de Mastu, mais on le voit à peine interagir, du coup les fans restent sur leur faim.",
+   "a_retenir": [
+    "Soigner l'éclairage des premières secondes pour pas perdre l'abonné.",
+    "Être clair sur le concept dès le début du Short.",
+    "Mettre en avant l'invité ou la personne mentionnée dans le titre pour tenir la promesse."
+   ],
+   "script_60s": "Salut tout le monde, c'est VyouPulse ! Aujourd'hui, on regarde le dernier Short de Michou, et bizarrement, il cartonne beaucoup moins que d'habitude. Avec un peu plus de 35 000 vues, il est loin de ses 570 000 vues habituelles. Qu'est-ce qui s'est passé ? Déjà, les cinq premières secondes sont super sombres, on a du mal à comprendre où on est et qui fait quoi. Ensuite, le titre nous promet que Mastu comprend rien au concept, mais on le voit à peine interagir avec Michou. Bref, un démarrage trop sombre et une promesse de titre pas assez tenue, ça suffit pour que les gens swipent plus vite que prévu. Allez, abonnez-vous pour d'autres analyses et à la prochaine !",
+   "incertitudes": [],
+   "modele": "gemini-flash-lite-latest",
+   "vue": "Vidéo regardée en entier, d'un seul tenant",
+   "tranches": []
+  }
+ ]
+}
