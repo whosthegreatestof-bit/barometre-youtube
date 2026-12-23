@@ -849,13 +849,15 @@ def gabarit(titre, corps, racine, actif, date_maj, sombre=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>{html.escape(titre)}</title>
+<link rel="icon" type="image/png" href="{racine}favicon.png?v=2">
+<link rel="apple-touch-icon" href="{racine}apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@900&amp;text=VyouPulse&amp;display=swap">
 {'<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Barlow:wght@400;500;600;700;800&display=swap">' if sombre else ""}
 <link rel="stylesheet" href="{racine}style.css?v={VERSION_STYLE}">
 </head>
 <body{' class="page-pulse"' if sombre else ""}>
 <header class="haut"><div class="dedans">
-<a class="logo" href="{racine}index.html" aria-label="VyouPulse, accueil"><img src="{racine}logo.png" alt="VyouPulse" width="135" height="36"></a>
+<a class="logo" href="{racine}index.html" aria-label="VyouPulse, accueil"><img src="{racine}{'logo-clair.png' if sombre else 'logo.png'}?v=2" alt="VyouPulse" width="181" height="36"></a>
 <nav class="menu">{liens}</nav>
 <span class="doux petit">Mis à jour le {date_fr(date_maj)} · nouveau relevé chaque matin, en général entre 7 h et 8 h (heure de Paris)</span>
 </div></header>
