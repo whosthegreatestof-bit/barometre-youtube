@@ -496,7 +496,7 @@ button.puce{font:inherit;cursor:pointer;color:var(--texte)}
 .puce .compte{font-size:12px;color:var(--doux);margin-left:2px}.puce.actif .compte{color:inherit;opacity:.65}
 .puce.vide-puce{opacity:.55}
 .libelle-filtre{font-size:12px;color:var(--doux);font-weight:600;text-transform:uppercase;letter-spacing:.05em;align-self:center;margin-right:4px;min-width:70px}
-.etiquette.format-short{border-color:#d946ef;color:#c026d3}.etiquette.format-direct{border-color:var(--accent);color:var(--accent)}
+.etiquette.format-short{border-color:#d946ef;color:#c026d3}.etiquette.format-direct{border-color:var(--accent);color:var(--accent)}.etiquette.format-long{border-color:#ffb020;color:#c97f00}.etiquette.fmt{font-weight:700;margin-right:6px;vertical-align:1px}.podium-format{margin:6px 0 4px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}.podiums{display:flex;flex-direction:column;gap:18px;margin-bottom:8px}.tdbx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}@media (max-width:950px){.tdbx{grid-template-columns:1fr}}.tdbx .rapport-carte{margin:0}.tdbx-chiffre{font-size:30px;font-weight:900;letter-spacing:-.02em;margin:4px 0 2px}.histo{display:flex;align-items:flex-end;gap:6px;height:90px;margin:12px 0 4px}.histo span{flex:1;background:var(--ligne);border-radius:5px 5px 2px 2px;position:relative;min-height:3px}.histo span.dernier{background:var(--accent)}.histo-jours{display:flex;gap:6px;font-size:11px;color:var(--doux)}.histo-jours span{flex:1;text-align:center}.fmt-lignes{display:flex;flex-direction:column;gap:9px;margin-top:12px}.fmt-ligne{display:grid;grid-template-columns:78px 1fr 46px;gap:8px;align-items:center;font-size:13px}.fmt-piste{height:10px;background:var(--ligne);border-radius:6px;overflow:hidden}.fmt-piste span{display:block;height:100%;border-radius:6px}.rub-lignes{display:flex;flex-direction:column;gap:8px;margin-top:12px}.rub-ligne{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:center;font-size:13px;text-decoration:none;color:inherit}.rub-nom{display:flex;flex-direction:column;gap:4px;min-width:0}.rub-nom b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdbx-lien{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--accent);text-decoration:none}.mini-podiums{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0}.mini-podium{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:12px 14px}.mp-titre{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;margin-bottom:8px;text-decoration:none;color:inherit}.mp-ligne{display:grid;grid-template-columns:26px 64px 1fr;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--ligne);text-decoration:none;color:inherit}.mp-ligne:first-of-type{border-top:0}.mp-ligne img{width:64px;height:36px;object-fit:cover;border-radius:6px;background:var(--ligne)}.mp-med{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#1a1a1a}.mp-med.m1{background:linear-gradient(135deg,#ffe27a,#f2a600)}.mp-med.m2{background:linear-gradient(135deg,#f1f1f4,#a9a9b3)}.mp-med.m3{background:linear-gradient(135deg,#f3c39a,#c0763f)}.mp-texte{min-width:0;display:flex;flex-direction:column;gap:2px}.mp-texte b{font-size:13px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mp-texte small{font-size:12px;color:var(--doux)}.info-direct{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:12px 16px;margin:0 0 12px;font-size:14px;line-height:1.5}
 .stat-table{width:100%;border-collapse:collapse;background:var(--carte);border:1px solid var(--ligne);border-radius:14px;overflow:hidden;font-size:14px}
 .stat-table th,.stat-table td{padding:9px 12px;border-bottom:1px solid var(--ligne);text-align:left}
 .stat-table th{font-size:12px;color:var(--doux);font-weight:600}
@@ -915,17 +915,25 @@ def texte_fois(l):
     return f'<div class="r-fois" title="{info} fois la moyenne de vues de sa chaîne">×{info}</div>'
 
 
+NOM_COURT_FORMAT = {"Vidéo longue": "Longue", "Short": "Short", "Direct": "Direct"}
+def badge_fmt(fmt):
+    """L'étiquette de couleur qui dit tout de suite si c'est une vidéo longue, un Short ou un direct."""
+    if fmt not in NOM_COURT_FORMAT:
+        return ""
+    classe = {"Vidéo longue": "long", "Short": "short", "Direct": "direct"}[fmt]
+    return f'<span class="etiquette fmt format-{classe}">{NOM_COURT_FORMAT[fmt]}</span>'
+
+
 def rangee_classement(l, principal, nombre_barre, maxi, detail):
     """Une ligne du classement : place, évolution, vignette, titre, chiffre principal avec sa barre."""
     lien = lien_video(l["id"])
-    fmt = " · Short" if l["format"] == "Short" else " · Direct" if l["format"] == "Direct" else ""
     largeur = max(2, int(100 * max(0, nombre_barre) / maxi)) if nombre_barre is not None else 0
     return f"""<div class="rangee" data-rubrique="{html.escape(l["rubrique"])}" data-format="{html.escape(l["format"])}">
 <div class="rang">{l["rang"] or "-"}</div>
 {badge_mouvement(l.get("mouvement", ""))}
 <a class="vignette" href="{lien}" target="_blank" rel="noopener"><img src="{miniature(l["id"])}" alt="" loading="lazy" width="112" height="63"></a>
 <div class="r-texte"><a class="titre" href="{lien}" target="_blank" rel="noopener">{html.escape(l["titre"])}</a>
-<div class="meta"><span class="point" style="background:{couleur_rubrique(l["rubrique"])}"></span>{html.escape(l["rubrique"])}{fmt} · {html.escape(l["chaine"])}</div></div>
+<div class="meta">{badge_fmt(l["format"])}<span class="point" style="background:{couleur_rubrique(l["rubrique"])}"></span>{html.escape(l["rubrique"])} · {html.escape(l["chaine"])}</div></div>
 <div class="r-mesure"><b>{principal}</b><span class="r-barre"><span style="width:{largeur}%"></span></span><small>{detail}</small></div>
 {texte_fois(l)}
 </div>"""
@@ -1121,6 +1129,9 @@ pas encore de relevé assez ancien, on compte les jours disponibles, ou toutes l
 (estimation).<br>
 <b>Vidéos sans chiffre de la semaine</b> : quand on ne connaît pas encore les vues gagnées d'une vidéo (vidéo sortie
 il y a plus de 7 jours et repérée il y a moins d'une semaine), elle est placée après les autres, classée par vues au total.<br>
+<b>Formats</b> : chaque vidéo porte une étiquette de couleur. <b>Longue</b> = vidéo de plus de 3 minutes ;
+<b>Short</b> = vidéo de 3 minutes ou moins (estimation : YouTube ne dit pas officiellement si une vidéo est un Short) ;
+<b>Direct</b> = vidéo diffusée en live (un stream), qui reste ensuite en rediffusion. Le bouton "Format" au-dessus du tableau garde un seul format.<br>
 <b>Évolution depuis hier</b> : ▲ places gagnées, ▼ places perdues, NOUVEAU pour une vidéo qui entre dans notre classement.<br>
 <b>Rubriques</b> : les boutons au-dessus du tableau gardent une seule famille (jeux vidéo, sport, clips...). La place affichée
 devient alors la place dans cette famille. Le chiffre sur chaque bouton donne le nombre de vidéos. "Documentaires de créateurs"
@@ -1453,7 +1464,7 @@ def bloc_podium(top3, cle="gain_semaine", cle_estime="semaine_estime", suffixe="
         marches.append(f"""<a class="marche marche-{i + 1}" href="{lien_video(l["id"])}" target="_blank" rel="noopener">
 <span class="marche-image"><img src="https://i.ytimg.com/vi/{html.escape(l["id"])}/hqdefault.jpg" alt="" loading="lazy"><span class="medaille">{i + 1}</span></span>
 <span class="marche-titre">{html.escape(l["titre"])}</span>
-<span class="marche-meta">{html.escape(l["chaine"])} · {html.escape(l["rubrique"])}{" · Short" if l["format"] == "Short" else ""}</span>
+<span class="marche-meta">{badge_fmt(l["format"])}{html.escape(l["chaine"])} · {html.escape(l["rubrique"])}</span>
 <span class="marche-valeur">{valeur}<small> {suffixe}</small></span>
 <span class="marche-socle" style="height:{40 + int(60 * max(0, g or 0) / maxi)}px"><span>{i + 1}</span></span></a>""")
     return f'<div class="podium">{"".join(marches)}</div>'
@@ -1506,6 +1517,88 @@ def evolution_txt(actuel, avant):
     return f'<span class="kpi-delta {classe}">{fleche} {abs(e):.0f} % vs la veille</span>'
 
 
+def podiums_formats(lignes, cle="gain_semaine", cle_estime="semaine_estime", suffixe="vues en 7 jours"):
+    """Un podium pour chaque format (longues, Shorts, directs), pour ne pas comparer un Short de 30 secondes à une vidéo d'une heure."""
+    blocs = []
+    for f in FORMATS:
+        du_format = [l for l in lignes if l["format"] == f]
+        if du_format:
+            blocs.append(f'<div><h3 class="podium-format">{badge_fmt(f)}Podium des {NOMS_FORMATS[f].lower()}</h3>'
+                         + bloc_podium(du_format[:3], cle, cle_estime, suffixe) + "</div>")
+    return '<div class="podiums">' + "".join(blocs) + "</div>" if blocs else '<p class="vide-bloc">Pas encore de classement.</p>'
+
+
+EXPLICATION_DIRECT = """<p class="info-direct"><b>C'est quoi, un direct ?</b> Une vidéo diffusée en live sur YouTube (un stream : partie de jeu,
+émission, concert, événement...), qui reste ensuite visible en rediffusion. Elle peut durer plusieurs heures et la plupart de ses vues
+arrivent pendant le live ou juste après. C'est pour ça qu'on la classe à part : elle ne se compare ni à un Short, ni à une vidéo montée.</p>"""
+
+
+def bloc_directs(lignes, lien):
+    """L'espace des directs : l'explication et le top des directs (seulement s'il y en a)."""
+    directs = [l for l in lignes if l["format"] == "Direct"]
+    if not directs:
+        return ""
+    return (f'<section class="bloc-titre"><h2>Les directs</h2><p>{len(directs)} direct{"s" if len(directs) > 1 else ""} suivi{"s" if len(directs) > 1 else ""} : les lives YouTube, classés à part</p></section>'
+            + EXPLICATION_DIRECT + tableau_top(directs, "Top 10 des directs", "Vues gagnées sur 7 jours", lien))
+
+
+def podiums_rubriques(lignes, lien_classement="#", maxi=9):
+    """Un petit podium (top 3) pour chaque rubrique, rangées de celle qui fait le plus de vues à celle qui en fait le moins."""
+    par_rub = {}
+    for l in lignes:
+        if l["rubrique"] != "Bande-annonce (exclue)" and l["gain_semaine"] is not None:
+            par_rub.setdefault(l["rubrique"], []).append(l)
+    ordre = sorted((r for r in par_rub if len(par_rub[r]) >= 3), key=lambda r: -sum(max(0, x["gain_semaine"]) for x in par_rub[r]))[:maxi]
+    cartes = []
+    for r in ordre:
+        top = sorted(par_rub[r], key=lambda x: x["gain_semaine"], reverse=True)[:3]
+        lignes_html = "".join(f"""<a class="mp-ligne" href="{lien_video(x["id"])}" target="_blank" rel="noopener"><span class="mp-med m{i}">{i}</span><img src="{miniature(x["id"])}" alt="" loading="lazy" width="64" height="36">
+<span class="mp-texte"><b>{html.escape(x["titre"])}</b><small>{badge_fmt(x["format"])}{html.escape(x["chaine"])} · {("≈" if x["semaine_estime"] else "") + signe(x["gain_semaine"])}</small></span></a>""" for i, x in enumerate(top, start=1))
+        cartes.append(f'<div class="mini-podium"><a class="mp-titre" href="{lien_classement}#rubrique={html.escape(r)}"><span class="point" style="background:{couleur_rubrique(r)}"></span>{html.escape(r)}</a>{lignes_html}</div>')
+    return '<div class="mini-podiums">' + "".join(cartes) + "</div>" if cartes else ""
+
+
+def tdb_express(dn, d, code, lignes, lien_tdb, lien_classement):
+    """Un petit tableau de bord pour la page d'accueil : l'activité des 7 derniers jours, les formats, les rubriques."""
+    # 1. l'activité : vraies vues gagnées en 24 h, relevé après relevé
+    jours, j = [], d
+    while j and len(jours) < 7:
+        jours.insert(0, j); j = dn.veille(j)
+    vals = [(x, total_24h(dn, x, code)) for x in jours if dn.veille(x)]
+    if vals:
+        vmax = max(v for _, v in vals) or 1
+        barres = "".join(f'<span class="{"dernier" if k == len(vals) - 1 else ""}" style="height:{max(4, int(100 * v / vmax))}%" title="{date_fr(x)} : {nombre(v)} vues gagnées"></span>' for k, (x, v) in enumerate(vals))
+        noms_j = "".join(f"<span>{['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'][date.fromisoformat(x).weekday()]}</span>" for x, _ in vals)
+        moy = sum(v for _, v in vals) / len(vals)
+        ecart = (vals[-1][1] - moy) / moy * 100 if moy else 0
+        activite = (f'<div class="tdbx-chiffre">{court(vals[-1][1])}</div><p class="doux petit">vues gagnées en 24 h · {"+" if ecart >= 0 else "-"}{abs(ecart):.0f} % par rapport à la moyenne des {len(vals)} derniers jours</p>'
+                    f'<div class="histo">{barres}</div><div class="histo-jours">{noms_j}</div>')
+    else:
+        activite = '<p class="doux">Le graphique apparaît dès le 2e jour de relevé.</p>'
+    # 2. les formats
+    st = dn.stats_formats(d, code)
+    total = sum(v["total"] for f, v in st.items() if f in FORMATS) or 1
+    couleurs = {"Vidéo longue": "#ffb020", "Short": "#ff4fd8", "Direct": "var(--accent)"}
+    fmt = "".join(f'<div class="fmt-ligne">{badge_fmt(f)}<span class="fmt-piste"><span style="width:{max(2, int(100 * st[f]["total"] / total))}%;background:{couleurs[f]}"></span></span><b>{100 * st[f]["total"] / total:.0f} %</b></div>'
+                  for f in FORMATS if f in st and st[f]["total"] > 0)
+    moy = {f: st[f]["total"] / st[f]["avec"] for f in FORMATS if f in st and st[f]["avec"]}
+    phrase_fmt = ""
+    if "Short" in moy and "Vidéo longue" in moy and moy["Vidéo longue"]:
+        phrase_fmt = f'<p class="doux petit">En moyenne, un Short gagne {court(int(moy["Short"]))} vues et une vidéo longue {court(int(moy["Vidéo longue"]))}.</p>'
+    # 3. les rubriques
+    sr = {r: v for r, v in dn.stats_rubriques(d, code).items() if r != "Bande-annonce (exclue)" and v["total"] > 0}
+    tot_r = sum(v["total"] for v in sr.values()) or 1
+    top_r = sorted(sr, key=lambda r: -sr[r]["total"])[:5]
+    rub = "".join(f'<a class="rub-ligne" href="{lien_classement}#rubrique={html.escape(r)}"><span class="rub-nom"><b><span class="point" style="background:{couleur_rubrique(r)}"></span>{html.escape(r)}</b>'
+                  f'<span class="fmt-piste"><span style="width:{max(2, int(100 * sr[r]["total"] / sr[top_r[0]]["total"]))}%;background:{couleur_rubrique(r)}"></span></span></span><b>{100 * sr[r]["total"] / tot_r:.0f} %</b></a>' for r in top_r)
+    return f"""<div class="tdbx">
+<div class="rapport-carte"><div class="rc-entete"><div><h3>L'activité des derniers jours</h3><p>Les vues gagnées chaque jour par les vidéos suivies</p></div></div>{activite}</div>
+<div class="rapport-carte"><div class="rc-entete"><div><h3>Qui fait les vues ?</h3><p>Part de chaque format dans les vues gagnées en 7 jours</p></div></div><div class="fmt-lignes">{fmt}</div>{phrase_fmt}</div>
+<div class="rapport-carte"><div class="rc-entete"><div><h3>Les rubriques qui rapportent</h3><p>Part des vues gagnées en 7 jours, les 5 premières</p></div></div><div class="rub-lignes">{rub}</div>
+<a class="tdbx-lien" href="{lien_tdb}">Ouvrir le tableau de bord complet →</a></div>
+</div>"""
+
+
 def tableau_top(lignes, titre, sous_titre, lien, n=10):
     maxi = max((l["gain_semaine"] or 0 for l in lignes[:n]), default=0) or 1
     rangs = []
@@ -1516,7 +1609,7 @@ def tableau_top(lignes, titre, sous_titre, lien, n=10):
         rangs.append(f"""<li class="rt-ligne">
 <span class="rt-rang">{i}</span>
 <a class="rt-vignette" href="{lien_video(l["id"])}" target="_blank" rel="noopener"><img src="{miniature(l["id"])}" alt="" loading="lazy" width="96" height="54"></a>
-<span class="rt-texte"><a class="rt-titre" href="{lien_video(l["id"])}" target="_blank" rel="noopener">{html.escape(l["titre"])}</a><span class="rt-meta">{html.escape(l["chaine"])} · {html.escape(l["rubrique"])}</span>
+<span class="rt-texte"><a class="rt-titre" href="{lien_video(l["id"])}" target="_blank" rel="noopener">{html.escape(l["titre"])}</a><span class="rt-meta">{badge_fmt(l["format"])}{html.escape(l["chaine"])} · {html.escape(l["rubrique"])}</span>
 <span class="rt-barre"><span style="width:{largeur}%"></span></span></span>
 <span class="rt-valeur">{valeur}</span></li>""")
     vide = '<p class="doux">Pas encore de vidéos.</p>' if not rangs else ""
@@ -1546,8 +1639,9 @@ def kpi(valeur, libelle, delta, lien=""):
 def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui", archive=False):
     lignes = dn.lignes(d, "FR")
     sans_ba = [l for l in lignes if l["rubrique"] != "Bande-annonce (exclue)"]
-    longues = [l for l in sans_ba if l["format"] != "Short"]
+    longues = [l for l in sans_ba if l["format"] == "Vidéo longue"]
     shorts = [l for l in sans_ba if l["format"] == "Short"]
+    nb_directs = sum(1 for l in sans_ba if l["format"] == "Direct")
     lien_pays = "FR.html" if archive else f"{racine}pays/FR.html"
     rapport, total_jour, _ = indice_du_jour(dn, d)
     svg, etat, phrase = jauge(rapport)
@@ -1567,7 +1661,7 @@ def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui"
         return f'<div class="kpi"><div class="kpi-libelle">{libelle}</div><div class="kpi-valeur">{valeur}</div>{delta}</div>'
     kpis = "".join([
         kpi(court(total_jour) if total_jour else "-", "Vues gagnées en 24 h", evolution_txt(total_jour, total_veille)),
-        kpi(str(len(lignes)), "Vidéos françaises suivies", f'<span class="kpi-delta neutre">{len(longues)} longues · {len(shorts)} Shorts</span>'),
+        kpi(str(len(lignes)), "Vidéos françaises suivies", f'<span class="kpi-delta neutre">{len(longues)} longues · {len(shorts)} Shorts{f" · {nb_directs} directs" if nb_directs else ""}</span>'),
         kpi(str(nouvelles) if veille else "-", "Nouvelles entrées en 24 h", evolution_txt(nouvelles, nouvelles_veille) if veille else '<span class="kpi-delta neutre">dès le 2e jour</span>'),
         kpi(f"{part_shorts:.0f} %", "Part des Shorts dans les vues gagnées", f'<span class="kpi-delta neutre">sur 7 jours</span>'),
         kpi(f"+{court(fusee['gain_jour'])}" if fusee else "-", "Plus forte hausse en 24 h",
@@ -1659,13 +1753,23 @@ def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui"
 
 <section class="kpis">{kpis}</section>
 
-<section class="bloc-titre"><h2>Le podium de la semaine</h2><p>Les 3 vidéos françaises qui ont gagné le plus de vues en 7 jours, tous formats confondus</p></section>
+<section class="bloc-titre"><h2>Le tableau de bord en un coup d'œil</h2><p>Les grandes tendances du moment, en France</p></section>
+{tdb_express(dn, d, "FR", sans_ba, racine + "tableau-de-bord.html", lien_pays)}
+
+<section class="bloc-titre"><h2>Les podiums de la semaine</h2><p>Un podium par format : les vidéos françaises qui ont gagné le plus de vues en 7 jours, sans comparer un Short de 30 secondes à une vidéo d'une heure</p></section>
+{podiums_formats(sans_ba)}
+
+<section class="bloc-titre"><h2>Le podium global</h2><p>Les 3 vidéos françaises qui ont gagné le plus de vues en 7 jours, tous formats confondus</p></section>
 {podium}
+
+<section class="bloc-titre"><h2>Les podiums par rubrique</h2><p>Le top 3 de chaque famille de vidéos sur 7 jours, de la rubrique qui fait le plus de vues à celle qui en fait le moins</p></section>
+{podiums_rubriques(sans_ba, lien_pays)}
 
 <section class="duo">
 {tableau_top(longues, "Top 10 vidéos longues", "Vues gagnées sur 7 jours", lien_pays)}
 {tableau_top(shorts, "Top 10 Shorts", "Vues gagnées sur 7 jours", lien_pays)}
 </section>
+{bloc_directs(sans_ba, lien_pays + "#format=Direct")}
 
 <section class="rapport-carte">
 <div class="rc-entete"><div><h3>Où se font les vues cette semaine</h3><p>Part de chaque rubrique dans les vues gagnées sur 7 jours</p></div><a class="rc-lien" href="{racine}tableau-de-bord.html">Détail par pays →</a></div>
@@ -1692,7 +1796,7 @@ def page_pays(dn, d, code, racine, sortie, archive=False):
     lignes = dn.lignes(d, code)
     sans_ba = [l for l in lignes if l["rubrique"] != "Bande-annonce (exclue)"]
     shorts = [l for l in sans_ba if l["format"] == "Short"]
-    longues = [l for l in sans_ba if l["format"] != "Short"]
+    longues = [l for l in sans_ba if l["format"] == "Vidéo longue"]
     connues = [l for l in sans_ba if l["gain_semaine"] is not None]
     total_sem = sum(max(0, l["gain_semaine"]) for l in connues)
     estime = any(l["semaine_estime"] for l in connues)
@@ -1746,8 +1850,14 @@ def page_pays(dn, d, code, racine, sortie, archive=False):
     corps += f"""
 <section class="kpis">{kpis}</section>
 
-<section class="bloc-titre"><h2>Le podium de la semaine</h2><p>Les 3 vidéos en {langue} qui ont gagné le plus de vues en 7 jours, tous formats confondus</p></section>
+<section class="bloc-titre"><h2>Les podiums de la semaine</h2><p>Un podium par format : les vidéos en {langue} qui ont gagné le plus de vues en 7 jours, sans comparer un Short de 30 secondes à une vidéo d'une heure</p></section>
+{podiums_formats(sans_ba)}
+
+<section class="bloc-titre"><h2>Le podium global</h2><p>Les 3 vidéos en {langue} qui ont gagné le plus de vues en 7 jours, tous formats confondus</p></section>
 {bloc_podium(sans_ba[:3])}
+
+<section class="bloc-titre"><h2>Les podiums par rubrique</h2><p>Le top 3 de chaque famille de vidéos sur 7 jours</p></section>
+{podiums_rubriques(sans_ba, "")}
 
 <section class="rapport-carte" id="classement">
 <div class="rc-entete"><div><h3>Le classement complet</h3><p>Choisis une rubrique ou un format : la place devient la place dans cette famille</p></div></div>
@@ -1759,6 +1869,7 @@ def page_pays(dn, d, code, racine, sortie, archive=False):
 {tableau_top(shorts, "Top 10 Shorts", "Vues gagnées sur 7 jours", "#format=Short")}
 <div class="rapport-carte"><div class="rc-entete"><div><h3>Où se font les vues</h3><p>Part de chaque rubrique dans les vues gagnées sur 7 jours. Clique pour filtrer</p></div></div>{graphique_anneau(rub, total_sem, "")}</div>
 </section>
+{bloc_directs(sans_ba, "#format=Direct")}
 
 <section class="rapport-carte">
 <div class="rc-entete"><div><h3>La météo des rubriques</h3><p>Quelle famille de vidéos rapporte le plus de vues en ce moment, en moyenne par vidéo</p></div></div>
@@ -2011,7 +2122,9 @@ def page_periode(dn, periode, type_periode, toutes):
         langue = "français" if code == "FR" else LANGUE_PAR_PAYS[code]["nom"]
         podium = [l for l in lignes if l["rubrique"] != "Bande-annonce (exclue)"][:3]
         panneaux.append(f"""<section data-panneau="{code}"{"" if numero == 0 else " hidden"}>
-<section class="bloc-titre"><h2>Le podium {nom_periode} · {DRAPEAUX[code]} {html.escape(nom)}</h2><p>Les 3 vidéos en {langue} qui ont gagné le plus de vues du {date_fr(periode["debut"])} au {date_fr(periode["fin"])}</p></section>
+<section class="bloc-titre"><h2>Les podiums {nom_periode} · {DRAPEAUX[code]} {html.escape(nom)}</h2><p>Un podium par format : les vidéos en {langue} qui ont gagné le plus de vues du {date_fr(periode["debut"])} au {date_fr(periode["fin"])}</p></section>
+{podiums_formats([l for l in lignes if l["rubrique"] != "Bande-annonce (exclue)"], "gain_periode", "periode_estime", "vues sur la période")}
+<section class="bloc-titre"><h2>Le podium global {nom_periode}</h2><p>Les 3 vidéos en {langue}, tous formats confondus</p></section>
 {bloc_podium(podium, "gain_periode", "periode_estime", "vues sur la période")}
 <section class="rapport-carte">
 <div class="rc-entete"><div><h3>Le classement {nom_periode}</h3><p>Vues gagnées pendant la période. Choisis une rubrique ou un format</p></div></div>
