@@ -496,7 +496,7 @@ button.puce{font:inherit;cursor:pointer;color:var(--texte)}
 .puce .compte{font-size:12px;color:var(--doux);margin-left:2px}.puce.actif .compte{color:inherit;opacity:.65}
 .puce.vide-puce{opacity:.55}
 .libelle-filtre{font-size:12px;color:var(--doux);font-weight:600;text-transform:uppercase;letter-spacing:.05em;align-self:center;margin-right:4px;min-width:70px}
-.etiquette.format-short{border-color:#d946ef;color:#c026d3}.etiquette.format-direct{border-color:var(--accent);color:var(--accent)}.etiquette.format-long{border-color:#ffb020;color:#c97f00}.etiquette.fmt{font-weight:700;margin-right:6px;vertical-align:1px}.podium-format{margin:6px 0 4px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}.podiums{display:flex;flex-direction:column;gap:18px;margin-bottom:8px}.tdbx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}@media (max-width:950px){.tdbx{grid-template-columns:1fr}}.tdbx .rapport-carte{margin:0}.tdbx-chiffre{font-size:30px;font-weight:900;letter-spacing:-.02em;margin:4px 0 2px}.histo{display:flex;align-items:flex-end;gap:6px;height:90px;margin:12px 0 4px}.histo span{flex:1;background:var(--ligne);border-radius:5px 5px 2px 2px;position:relative;min-height:3px}.histo span.dernier{background:var(--accent)}.histo-jours{display:flex;gap:6px;font-size:11px;color:var(--doux)}.histo-jours span{flex:1;text-align:center}.fmt-lignes{display:flex;flex-direction:column;gap:9px;margin-top:12px}.fmt-ligne{display:grid;grid-template-columns:78px 1fr 46px;gap:8px;align-items:center;font-size:13px}.fmt-piste{height:10px;background:var(--ligne);border-radius:6px;overflow:hidden}.fmt-piste span{display:block;height:100%;border-radius:6px}.rub-lignes{display:flex;flex-direction:column;gap:8px;margin-top:12px}.rub-ligne{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:center;font-size:13px;text-decoration:none;color:inherit}.rub-nom{display:flex;flex-direction:column;gap:4px;min-width:0}.rub-nom b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdbx-lien{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--accent);text-decoration:none}.mini-podiums{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0}.mini-podium{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:12px 14px}.mp-titre{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;margin-bottom:8px;text-decoration:none;color:inherit}.mp-ligne{display:grid;grid-template-columns:26px 64px 1fr;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--ligne);text-decoration:none;color:inherit}.mp-ligne:first-of-type{border-top:0}.mp-ligne img{width:64px;height:36px;object-fit:cover;border-radius:6px;background:var(--ligne)}.mp-med{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#1a1a1a}.mp-med.m1{background:linear-gradient(135deg,#ffe27a,#f2a600)}.mp-med.m2{background:linear-gradient(135deg,#f1f1f4,#a9a9b3)}.mp-med.m3{background:linear-gradient(135deg,#f3c39a,#c0763f)}.mp-texte{min-width:0;display:flex;flex-direction:column;gap:2px}.mp-texte b{font-size:13px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mp-texte small{font-size:12px;color:var(--doux)}.info-direct{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:12px 16px;margin:0 0 12px;font-size:14px;line-height:1.5}
+.etiquette.format-short{border-color:#d946ef;color:#c026d3}.etiquette.format-direct{border-color:var(--accent);color:var(--accent)}.etiquette.format-long{border-color:#ffb020;color:#c97f00}.etiquette.fmt{font-weight:700;margin-right:6px;vertical-align:1px}.podium-format{margin:6px 0 4px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}.podiums{display:flex;flex-direction:column;gap:18px;margin-bottom:8px}.tdbx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}@media (max-width:950px){.tdbx{grid-template-columns:1fr}}.tdbx .rapport-carte{margin:0}.tdbx-chiffre{font-size:30px;font-weight:900;letter-spacing:-.02em;margin:4px 0 2px}.histo{display:flex;align-items:flex-end;gap:6px;height:90px;margin:12px 0 4px}.histo span{flex:1;background:var(--ligne);border-radius:5px 5px 2px 2px;position:relative;min-height:3px}.histo span.dernier{background:var(--accent)}.histo-jours{display:flex;gap:6px;font-size:11px;color:var(--doux)}.histo-jours span{flex:1;text-align:center}.fmt-lignes{display:flex;flex-direction:column;gap:9px;margin-top:12px}.fmt-ligne{display:grid;grid-template-columns:78px 1fr 46px;gap:8px;align-items:center;font-size:13px}.fmt-piste{height:10px;background:var(--ligne);border-radius:6px;overflow:hidden}.fmt-piste span{display:block;height:100%;border-radius:6px}.rub-lignes{display:flex;flex-direction:column;gap:8px;margin-top:12px}.rub-ligne{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:center;font-size:13px;text-decoration:none;color:inherit}.rub-nom{display:flex;flex-direction:column;gap:4px;min-width:0}.rub-nom b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdbx-lien{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--accent);text-decoration:none}.mini-podiums{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0}.mini-podium{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:12px 14px}.mp-titre{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;margin-bottom:8px;text-decoration:none;color:inherit}.mp-ligne{display:grid;grid-template-columns:26px 64px 1fr;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--ligne);text-decoration:none;color:inherit}.mp-ligne:first-of-type{border-top:0}.mp-ligne img{width:64px;height:36px;object-fit:cover;border-radius:6px;background:var(--ligne)}.mp-med{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#1a1a1a}.mp-med.m1{background:linear-gradient(135deg,#ffe27a,#f2a600)}.mp-med.m2{background:linear-gradient(135deg,#f1f1f4,#a9a9b3)}.mp-med.m3{background:linear-gradient(135deg,#f3c39a,#c0763f)}.mp-texte{min-width:0;display:flex;flex-direction:column;gap:2px}.mp-texte b{font-size:13px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mp-texte small{font-size:12px;color:var(--doux)}/* ===== Accueil et pages pays : thème sombre façon tableau de bord ===== */.sombre{--fond:#0f1020;--carte:#181a30;--texte:#f3f3fb;--doux:#a5a8c8;--ligne:#2a2d4a;--surligne:#26223f;--accent:#ff4b55;--monte:#3ecf8e;--descend:#fb923c;--nouveau:#60a5fa;  background:radial-gradient(1200px 500px at 85% -10%,rgba(255,75,85,.16),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(96,165,250,.10),transparent 60%),var(--fond);  color:var(--texte);border-radius:24px;padding:22px 20px 28px;margin:14px -4px 0}.sombre .etiquette.format-long{border-color:#ffb020;color:#ffc24d}.sombre .etiquette.format-short{border-color:#ff4fd8;color:#ff7be3}.sombre .etiquette.format-direct{border-color:#ff4b55;color:#ff7a82}.sombre .bloc-titre h2{color:var(--texte)}.sombre .bloc-titre p,.sombre .doux{color:var(--doux)}.sombre .rapport-carte,.sombre .kpi{background:var(--carte);border-color:var(--ligne)}.sombre a{color:inherit}.sombre .accueil-hero{background:linear-gradient(135deg,#1d1f3d,#13142a 60%);border:1px solid var(--ligne)}.sombre .bloc-titre{margin-top:34px}/* le classement : podium + la suite */.clt{background:linear-gradient(180deg,#1b1d38,#15162c);border:1px solid var(--ligne);border-radius:20px;padding:18px 18px 10px;margin:14px 0;box-shadow:0 20px 50px -30px rgba(0,0,0,.8)}.clt-entete{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}.clt-entete h2{margin:0;font-size:22px;letter-spacing:-.01em}.clt-entete p{margin:4px 0 0;color:var(--doux);font-size:13px}.clt-onglets{display:flex;flex-wrap:wrap;gap:6px}.clt-onglet{--c:#ffffff;display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:1px solid var(--ligne);background:rgba(255,255,255,.04);color:var(--texte);font:600 13px/1 inherit;cursor:pointer;transition:background .15s,border-color .15s}.clt-onglet:hover{border-color:var(--c)}.clt-onglet i{width:8px;height:8px;border-radius:50%;background:var(--c)}.clt-onglet small{font-weight:500;color:var(--doux);font-size:12px}.clt-onglet.actif{background:var(--c);border-color:var(--c);color:#0f1020}.clt-onglet.actif i{background:#0f1020}.clt-onglet.actif small{color:rgba(15,16,32,.7)}.clt-onglet{white-space:nowrap}.clt-entete>*{min-width:0;max-width:100%}.clt-entete.large{flex-direction:column;align-items:stretch}.clt-defile{overflow-x:auto;scrollbar-width:thin;padding-bottom:6px;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}.clt-defile .clt-onglets{flex-wrap:nowrap}.clt-panneau{--c:#ff4b55}.clt-explique{background:rgba(255,75,85,.08);border:1px solid rgba(255,75,85,.25);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.5;margin:0 0 14px;color:var(--texte)}.podium2{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:14px;align-items:end}.pd{position:relative;display:flex;flex-direction:column;border-radius:16px;padding:10px 10px 12px;text-decoration:none;color:inherit;border:1px solid var(--ligne);transition:transform .15s,box-shadow .15s}.pd:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.9)}.pd-1{background:linear-gradient(180deg,rgba(255,196,50,.22),rgba(255,196,50,.04));border-color:rgba(255,196,50,.55)}.pd-2{background:linear-gradient(180deg,rgba(205,210,230,.16),rgba(205,210,230,.03));border-color:rgba(205,210,230,.35)}.pd-3{background:linear-gradient(180deg,rgba(214,134,74,.20),rgba(214,134,74,.03));border-color:rgba(214,134,74,.45)}.pd-img{position:relative;aspect-ratio:16/9;border-radius:11px;overflow:hidden;background:#24264a}.pd-img img{width:100%;height:100%;object-fit:cover;display:block}.pd-med{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;color:#1a1a1a;box-shadow:0 4px 12px rgba(0,0,0,.45)}.pd-1 .pd-med{width:42px;height:42px;font-size:20px;background:linear-gradient(135deg,#ffe27a,#f2a600)}.pd-2 .pd-med{background:linear-gradient(135deg,#ffffff,#a9a9b3)}.pd-3 .pd-med{background:linear-gradient(135deg,#f3c39a,#c0763f)}.pd-gain{font-size:24px;font-weight:900;letter-spacing:-.02em;margin:10px 2px 0;line-height:1}.pd-1 .pd-gain{font-size:30px;color:#ffd23f}.pd-gain small{font-size:12px;font-weight:600;color:var(--doux);letter-spacing:0;margin-left:4px}.pd-titre{font-weight:700;font-size:14px;line-height:1.3;margin:8px 2px 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pd-1 .pd-titre{font-size:15px}.pd-meta{font-size:12px;color:var(--doux);margin:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.suite{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--ligne)}.suite li a{display:grid;grid-template-columns:34px 80px minmax(0,1fr) 150px;gap:12px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--ligne);text-decoration:none;color:inherit;border-radius:10px;transition:background .12s}.suite li:nth-child(odd) a{background:rgba(255,255,255,.025)}.suite li a:hover{background:rgba(255,255,255,.07)}.suite-rang{font-size:18px;font-weight:900;color:var(--doux);text-align:center}.suite img{width:80px;height:45px;object-fit:cover;border-radius:7px;background:#24264a;display:block}.suite-texte{min-width:0}.suite-texte b{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.suite-texte small{font-size:12px;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;margin-top:3px}.suite-valeur{display:flex;flex-direction:column;gap:5px;align-items:flex-end;font-weight:800;font-size:15px}.suite-piste{width:100%;height:6px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}.suite-piste span{display:block;height:100%;border-radius:4px;background:var(--c)}.clt-pied{display:flex;justify-content:flex-end;padding:10px 4px 4px}.clt-pied a{font-size:13px;font-weight:700;color:var(--c);text-decoration:none}@media (max-width:760px){  .podium2{grid-template-columns:1fr;gap:10px}  .pd{display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:12px;align-items:start}  .pd-img{grid-row:1 / span 3}.pd-1{order:-1}  .pd-gain{margin:2px 0 0;font-size:20px}.pd-1 .pd-gain{font-size:22px}.pd-titre{margin:4px 0;font-size:13px}.pd-1 .pd-titre{font-size:13px}  .pd-med,.pd-1 .pd-med{width:28px;height:28px;font-size:14px;top:5px;left:5px}  .suite li a{grid-template-columns:26px 64px minmax(0,1fr);gap:9px}.suite img{width:64px;height:36px}  .suite-valeur{grid-column:3;align-items:flex-start;flex-direction:row;gap:8px;font-size:13px}.suite-piste{display:none}  .clt{padding:14px 12px 8px}.sombre{padding:16px 12px 22px;border-radius:18px}}.info-direct{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:12px 16px;margin:0 0 12px;font-size:14px;line-height:1.5}
 .stat-table{width:100%;border-collapse:collapse;background:var(--carte);border:1px solid var(--ligne);border-radius:14px;overflow:hidden;font-size:14px}
 .stat-table th,.stat-table td{padding:9px 12px;border-bottom:1px solid var(--ligne);text-align:left}
 .stat-table th{font-size:12px;color:var(--doux);font-weight:600}
@@ -1008,6 +1008,16 @@ def liste(lignes, filtrable=False, visibles=None, mode="semaine"):
 
 
 SCRIPT = """<script>
+// les classements à onglets (podium + suite) : chaque carte gère ses propres onglets
+document.querySelectorAll('[data-classement]').forEach(function (carte) {
+  var boutons = carte.querySelectorAll('[data-cl-onglet]');
+  boutons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      boutons.forEach(function (x) { x.classList.toggle('actif', x === b); });
+      carte.querySelectorAll('[data-cl-panneau]').forEach(function (p) { p.hidden = p.dataset.clPanneau !== b.dataset.clOnglet; });
+    });
+  });
+});
 function lireAdresse() { return new URLSearchParams(location.hash.slice(1)); }
 // les onglets par pays : un clic montre le bon panneau ; l'adresse peut en choisir un (#pays=US)
 document.querySelectorAll('[data-onglets]').forEach(function (zone) {
@@ -1599,6 +1609,76 @@ def tdb_express(dn, d, code, lignes, lien_tdb, lien_classement):
 </div>"""
 
 
+COULEUR_FORMAT = {"Vidéo longue": "#ffb020", "Short": "#ff4fd8", "Direct": "#ff4b55", "Tous": "#ffffff"}
+
+
+def podium_et_suite(lignes, couleur, n=10, lien=""):
+    """Le podium (les 3 premiers, en grand) et, juste dessous, la suite du classement (4e à 10e)."""
+    lignes = [l for l in lignes if l["gain_semaine"] is not None][:n]
+    if not lignes:
+        return '<p class="doux">Pas encore assez de chiffres pour ce classement.</p>'
+    def valeur(l):
+        return ("≈" if l["semaine_estime"] else "") + signe(l["gain_semaine"])
+    def carte(l, place):
+        return f"""<a class="pd pd-{place}" href="{lien_video(l["id"])}" target="_blank" rel="noopener">
+<span class="pd-img"><img src="{miniature(l["id"])}" alt="" loading="lazy" width="320" height="180"><span class="pd-med">{place}</span></span>
+<span class="pd-gain">{valeur(l)}<small>vues en 7 j</small></span>
+<span class="pd-titre">{html.escape(l["titre"])}</span>
+<span class="pd-meta">{badge_fmt(l["format"])}{html.escape(l["chaine"])}</span></a>"""
+    top = lignes[:3]
+    ordre = [(top[1], 2)] if len(top) > 1 else []
+    ordre = ordre + [(top[0], 1)] + ([(top[2], 3)] if len(top) > 2 else [])
+    podium = '<div class="podium2">' + "".join(carte(l, p) for l, p in ordre) + "</div>"
+    maxi = max(1, lignes[0]["gain_semaine"])
+    suite = "".join(f"""<li><a href="{lien_video(l["id"])}" target="_blank" rel="noopener"><span class="suite-rang">{k}</span>
+<img src="{miniature(l["id"])}" alt="" loading="lazy" width="80" height="45">
+<span class="suite-texte"><b>{html.escape(l["titre"])}</b><small>{badge_fmt(l["format"])}{html.escape(l["chaine"])} · {html.escape(l["rubrique"])}</small></span>
+<span class="suite-valeur">{valeur(l)}<span class="suite-piste"><span style="width:{max(3, int(100 * max(0, l["gain_semaine"]) / maxi))}%"></span></span></span></a></li>"""
+                    for k, l in enumerate(lignes[3:], start=4))
+    pied = f'<div class="clt-pied"><a href="{lien}">Voir tout le classement →</a></div>' if lien else ""
+    return podium + (f'<ol class="suite">{suite}</ol>' if suite else "") + pied
+
+
+def bloc_classement(cle, titre, sous_titre, onglets, defile=False):
+    """Une carte avec des onglets ; chaque onglet montre son podium et la suite du classement.
+    onglets : liste de (identifiant, libellé, nombre, couleur, contenu html)."""
+    boutons = "".join(f'<button type="button" class="clt-onglet{" actif" if k == 0 else ""}" style="--c:{c}" data-cl-onglet="{i}"><i></i>{html.escape(nom)}<small>{nb}</small></button>'
+                      for k, (i, nom, nb, c, _) in enumerate(onglets))
+    panneaux = "".join(f'<div class="clt-panneau" style="--c:{c}" data-cl-panneau="{i}"{"" if k == 0 else " hidden"}>{contenu}</div>'
+                       for k, (i, _, _, c, contenu) in enumerate(onglets))
+    barre = f'<div class="clt-defile"><div class="clt-onglets">{boutons}</div></div>' if defile else f'<div class="clt-onglets">{boutons}</div>'
+    return f"""<section class="clt" data-classement="{cle}">
+<div class="clt-entete{" large" if defile else ""}"><div><h2>{titre}</h2><p>{sous_titre}</p></div>{barre}</div>
+{panneaux}</section>"""
+
+
+def classements_semaine(lignes, lien_classement):
+    """Les deux grands classements : par format (avec « Tous formats ») et par rubrique."""
+    lien_f = {"Vidéo longue": "#format=Vid%C3%A9o%20longue", "Short": "#format=Short", "Direct": "#format=Direct"}
+    onglets = []
+    for f, nom in (("Vidéo longue", "Vidéos longues"), ("Short", "Shorts"), ("Direct", "Directs")):
+        du_format = [l for l in lignes if l["format"] == f]
+        if not du_format:
+            continue
+        contenu = podium_et_suite(du_format, COULEUR_FORMAT[f], lien=lien_classement + lien_f[f])
+        if f == "Direct":
+            contenu = f'<p class="clt-explique">{EXPLICATION_DIRECT}</p>' + contenu
+        onglets.append((f.replace(" ", "-").replace("é", "e"), nom, len(du_format), COULEUR_FORMAT[f], contenu))
+    onglets.append(("tous", "Tous formats", len(lignes), "#ffffff", podium_et_suite(lignes, "#ffffff", lien=lien_classement + "#classement")))
+    formats = bloc_classement("formats", "Le classement de la semaine",
+                              "Les vidéos qui ont gagné le plus de vues en 7 jours. Choisis un format : on ne compare pas un Short de 30 secondes à une vidéo d'une heure.", onglets)
+    par_rub = {}
+    for l in lignes:
+        if l["gain_semaine"] is not None:
+            par_rub.setdefault(l["rubrique"], []).append(l)
+    ordre = sorted((r for r in par_rub if len(par_rub[r]) >= 3), key=lambda r: -sum(max(0, x["gain_semaine"]) for x in par_rub[r]))
+    onglets_r = [(f"r{k}", r, len(par_rub[r]), couleur_rubrique(r), podium_et_suite(par_rub[r], couleur_rubrique(r), lien=f"{lien_classement}#rubrique={html.escape(r)}"))
+                 for k, r in enumerate(ordre)]
+    rubriques = bloc_classement("rubriques", "Le classement par rubrique",
+                                "Le podium et le top 10 de chaque famille de vidéos, de celle qui fait le plus de vues à celle qui en fait le moins.", onglets_r, defile=True) if onglets_r else ""
+    return formats + rubriques
+
+
 def tableau_top(lignes, titre, sous_titre, lien, n=10):
     maxi = max((l["gain_semaine"] or 0 for l in lignes[:n]), default=0) or 1
     rangs = []
@@ -1742,7 +1822,8 @@ def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui"
     nav = "".join(f'<a class="nav-carte" href="{racine}{h}"><span class="nav-chiffre">{html.escape(c)}</span><span class="nav-titre">{t}</span><span class="nav-texte">{html.escape(x)}</span></a>'
                   for h, c, t, x in entrees_nav)
 
-    corps = f"""<section class="accueil-hero">
+    corps = f"""<div class="sombre">
+<section class="accueil-hero">
 <div class="hero-texte">
 <p class="surtitre">Rapport du {date_fr(d)} · France</p>
 <h1>{message or "Ce qui monte vraiment sur YouTube, mesuré chaque jour."}</h1>
@@ -1753,23 +1834,10 @@ def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui"
 
 <section class="kpis">{kpis}</section>
 
+{classements_semaine(sans_ba, lien_pays)}
+
 <section class="bloc-titre"><h2>Le tableau de bord en un coup d'œil</h2><p>Les grandes tendances du moment, en France</p></section>
 {tdb_express(dn, d, "FR", sans_ba, racine + "tableau-de-bord.html", lien_pays)}
-
-<section class="bloc-titre"><h2>Les podiums de la semaine</h2><p>Un podium par format : les vidéos françaises qui ont gagné le plus de vues en 7 jours, sans comparer un Short de 30 secondes à une vidéo d'une heure</p></section>
-{podiums_formats(sans_ba)}
-
-<section class="bloc-titre"><h2>Le podium global</h2><p>Les 3 vidéos françaises qui ont gagné le plus de vues en 7 jours, tous formats confondus</p></section>
-{podium}
-
-<section class="bloc-titre"><h2>Les podiums par rubrique</h2><p>Le top 3 de chaque famille de vidéos sur 7 jours, de la rubrique qui fait le plus de vues à celle qui en fait le moins</p></section>
-{podiums_rubriques(sans_ba, lien_pays)}
-
-<section class="duo">
-{tableau_top(longues, "Top 10 vidéos longues", "Vues gagnées sur 7 jours", lien_pays)}
-{tableau_top(shorts, "Top 10 Shorts", "Vues gagnées sur 7 jours", lien_pays)}
-</section>
-{bloc_directs(sans_ba, lien_pays + "#format=Direct")}
 
 <section class="rapport-carte">
 <div class="rc-entete"><div><h3>Où se font les vues cette semaine</h3><p>Part de chaque rubrique dans les vues gagnées sur 7 jours</p></div><a class="rc-lien" href="{racine}tableau-de-bord.html">Détail par pays →</a></div>
@@ -1786,7 +1854,8 @@ def page_accueil(dn, d, racine="", sortie="index.html", titre_page="Aujourd'hui"
 <section class="rapport-carte"><div class="rc-entete"><div><h3>Le N°1 de la semaine dans chaque pays</h3><p>Vues gagnées en 7 jours, dans la langue de chaque pays</p></div></div>{monde}</section>
 
 {f'<section class="nav-cartes">{nav}</section>' if nav else ""}
-<p class="doux petit">≈ : estimé, la vidéo vient d'entrer dans le suivi. Les comparaisons deviennent fiables après 7 jours de relevés.</p>"""
+<p class="doux petit">≈ : estimé, la vidéo vient d'entrer dans le suivi. Les comparaisons deviennent fiables après 7 jours de relevés.</p>
+</div>"""
     ecrire(sortie, gabarit(f"VyouPulse - {titre_page}", corps, racine, "accueil", d))
 
 
@@ -1847,17 +1916,10 @@ def page_pays(dn, d, code, racine, sortie, archive=False):
                                     f"par les {len(connues)} vidéos qui ont un chiffre"), pays_liens)
     if veille is None:
         corps += '<p class="info">Premier jour de relevé : pour l\'instant, les vues gagnées sont estimées (≈) à partir de la date de mise en ligne. Les montées, descentes et nouvelles entrées apparaîtront dès le prochain relevé.</p>'
-    corps += f"""
+    corps += f"""<div class="sombre">
 <section class="kpis">{kpis}</section>
 
-<section class="bloc-titre"><h2>Les podiums de la semaine</h2><p>Un podium par format : les vidéos en {langue} qui ont gagné le plus de vues en 7 jours, sans comparer un Short de 30 secondes à une vidéo d'une heure</p></section>
-{podiums_formats(sans_ba)}
-
-<section class="bloc-titre"><h2>Le podium global</h2><p>Les 3 vidéos en {langue} qui ont gagné le plus de vues en 7 jours, tous formats confondus</p></section>
-{bloc_podium(sans_ba[:3])}
-
-<section class="bloc-titre"><h2>Les podiums par rubrique</h2><p>Le top 3 de chaque famille de vidéos sur 7 jours</p></section>
-{podiums_rubriques(sans_ba, "")}
+{classements_semaine(sans_ba, "")}
 
 <section class="rapport-carte" id="classement">
 <div class="rc-entete"><div><h3>Le classement complet</h3><p>Choisis une rubrique ou un format : la place devient la place dans cette famille</p></div></div>
@@ -1865,11 +1927,7 @@ def page_pays(dn, d, code, racine, sortie, archive=False):
 {EXPLICATION}
 </section>
 
-<section class="duo">
-{tableau_top(shorts, "Top 10 Shorts", "Vues gagnées sur 7 jours", "#format=Short")}
 <div class="rapport-carte"><div class="rc-entete"><div><h3>Où se font les vues</h3><p>Part de chaque rubrique dans les vues gagnées sur 7 jours. Clique pour filtrer</p></div></div>{graphique_anneau(rub, total_sem, "")}</div>
-</section>
-{bloc_directs(sans_ba, "#format=Direct")}
 
 <section class="rapport-carte">
 <div class="rc-entete"><div><h3>La météo des rubriques</h3><p>Quelle famille de vidéos rapporte le plus de vues en ce moment, en moyenne par vidéo</p></div></div>
@@ -1880,7 +1938,8 @@ def page_pays(dn, d, code, racine, sortie, archive=False):
 <div class="rapport-carte"><div class="rc-entete"><div><h3>Les fusées des dernières 24 h</h3><p>Les plus fortes hausses réelles depuis le relevé d'hier</p></div></div>{hausses_html}</div>
 <div class="rapport-carte" id="nouvelles"><div class="rc-entete"><div><h3>Les nouvelles entrées</h3><p>Entrées dans notre classement depuis hier, avec leur place</p></div></div>{entrees_html}</div>
 </section>
-<p class="doux petit">≈ : estimé, la vidéo vient d'entrer dans le suivi. Les comparaisons deviennent fiables après 7 jours de relevés.</p>"""
+<p class="doux petit">≈ : estimé, la vidéo vient d'entrer dans le suivi. Les comparaisons deviennent fiables après 7 jours de relevés.</p>
+</div>"""
     ecrire(sortie, gabarit(f"VyouPulse - {nom}", corps, racine, "pays", d))
 
 
