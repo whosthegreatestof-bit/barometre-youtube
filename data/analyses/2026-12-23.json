@@ -8,9 +8,9 @@
    "chaine": "Inoxtag",
    "rubrique": "Humour et divertissement",
    "format": "Vidéo longue",
-   "vues": 5082538,
-   "gain_semaine": 4976337,
-   "mult": 1.5413767074935496,
+   "vues": 5098647,
+   "gain_semaine": 4992446,
+   "mult": 1.54626206937004,
    "rang": 1,
    "date": "2026-12-23",
    "duree_s": 6467,
@@ -19,7 +19,100 @@
    "nb_format": null,
    "mot_format": null,
    "rapport_format": null,
-   "erreur": "Analyse non publiée : la vidéo n'a pas pu être regardée en entier. Gemini (gemini-flash-lite-latest) a répondu par une erreur 503 : {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   "resume": "Inoxtag part en expédition de dix jours pour explorer un glacier inexploré aux côtés du célèbre aventurier Mike Horn. Ensemble, ils affrontent le froid, l'effort physique intense et la haute montagne pour se dépasser et sensibiliser au réchauffement climatique.",
+   "accroche": "La vidéo commence cash sur des images magnifiques de paysages enneigés, suivies rapidement par un appel en visio avec Mike Horn qui lance le défi. Ça pose direct les bases d'un truc grand, du coup on a tout de suite envie de voir ce qui va se passer.",
+   "format_rythme": "C'est une vidéo longue d'un peu plus d'une heure et demie au format d'un documentaire d'aventure. Le montage alterne entre moments de galère pure dans la neige, séquences chill autour d'un feu de camp et images vertigineuses en haut des sommets, le tout porté par des musiques épiques et des sous-titres bien calés.",
+   "sujet_emotion": "Le sujet c'est le dépassement de soi en pleine nature sauvage. L'émotion principale c'est l'émerveillement face aux paysages, mais y a aussi pas mal de suspense, de la fatigue partagée et beaucoup de complicité.",
+   "titre_promesse": "Le titre annonce dix jours pour traverser un glacier inexploré avec Mike Horn, et la vidéo tient carrément sa promesse en nous embarquant du début à la fin de cette galère glaciale.",
+   "explication": "Cette vidéo cartonne parce qu'elle mélange l'univers du divertissement web avec les codes d'un vrai documentaire d'exploration. La relation entre Inoxtag qui galère un peu et Mike Horn qui gère apporte une touche humaine super attachante. En plus, les images de montagne sont tellement belles qu'on pardonne facilement quelques petits moments plus lents. Enfin, la notoriété d'Inoxtag fait le reste pour attirer des millions de curieux dès les premières heures.",
+   "a_retenir": [
+    "Associer son projet à un expert reconnu donne tout de suite une grosse crédibilité.",
+    "Partager ses moments de faiblesse et ses doutes rend le personnage beaucoup plus attachant.",
+    "Soigner les images de paysages et les ambiances sonores transforme une simple vidéo en vraie expérience."
+   ],
+   "script_60s": "Salut les curieux ! Aujourd'hui, on analyse le nouveau carton d'Inoxtag qui s'installe tranquillement à la première place en France. Une heure et demie d'expédition avec Mike Horn pour traverser un glacier, et franchement, ça envoie du lourd. Pourquoi ça marche autant ? Déjà, la promesse vend du rêve, mais surtout, le format documentaire grand spectacle fonctionne à fond sur YouTube. On passe de la grosse rigolade à la sueur froide sur une paroi glacée, avec un duo ultra-complémentaire entre un pro de l'extrême et un créateur qu'on a vu grandir. Bref, une recette parfaite entre authenticité, dépassement de soi et images de ouf. Allez, dis-moi en commentaire si tu aurais tenu un seul jour dans le froid avec eux !",
+   "incertitudes": "",
+   "modele": "gemini-flash-lite-latest",
+   "vue": "Vidéo regardée en entier, en 11 tranches de 10 minutes",
+   "tranches": [
+    {
+     "debut": 0,
+     "fin": 600,
+     "resume": "À 0:00, la vidéo commence par des images léchées de paysages enneigés de Patagonie. À 3:34, Inoxtag discute en visio avec Mike Horn qui l'invite à participer à une expédition de dix jours pour explorer un glacier inexploré. À 7:51, l'expédition commence avec l'arrivée du voilier sur les lieux.",
+     "ce_qui_marche": "Les paysages grandioses, la complicité naturelle entre Mike Horn et Inoxtag, et la mise en place d'un défi hors du commun.",
+     "ce_qui_marche_moins": "Quelques longueurs dans les transitions de présentation au début."
+    },
+    {
+     "debut": 600,
+     "fin": 1200,
+     "resume": "À 10:00, Mike Horn présente le glacier et l'itinéraire semé de doutes et d'embûches. À 11:31, c'est le moment fatidique du portage des lourdes luges remplies de matériel. À 12:08, Inoxtag galère déjà avec sa luge, alternant fatigue et bonne humeur. À 17:13, c'est la nuit dans la tente, le froid et la galère des repas. À 19:42, au matin du deuxième jour, les deux aventuriers se retrouvent pour repartir.",
+     "ce_qui_marche": "L'authenticité et la spontanéité d'Inoxtag qui partage ses doutes et sa fatigue, l'humour dans l'effort, la beauté et la grandeur des paysages ainsi que la dynamique entre le jeune aventurier et Mike Horn.",
+     "ce_qui_marche_moins": "Quelques longueurs dans les phases de marche répétitives avec la luge, et des moments où la plainte physique d'Inoxtag peut un peu lasser."
+    },
+    {
+     "debut": 1200,
+     "fin": 1800,
+     "resume": "À 20:00, Inoxtag et Mike Horn galèrent à porter leur traîneau et leurs affaires sur les pentes escarpées et rocheuses pour s'approcher du glacier. À 24:08, ils s'installent pour la nuit sous leur tente et discutent de leur rapport à Internet et à la création de contenu. À 26:02, le troisième jour commence, et ils atteignent enfin la langue de glace, où ils doivent tirer les traîneaux dans un parcours de plus en plus difficile.",
+     "ce_qui_marche": "L'effort physique intense et la fatigue visible des deux aventuriers créent une vraie tension. La discussion au coin du feu dans la tente apporte un moment d'intimité et d'authenticité très appréciable.",
+     "ce_qui_marche_moins": "Certains passages de marche et de halètements répétés sur le glacier peuvent paraître un peu longs et redondants."
+    },
+    {
+     "debut": 1800,
+     "fin": 2400,
+     "resume": "À 30:00, le groupe installe son camp pour la nuit, profitant du coucher de soleil. Le lendemain matin à 33:13, ils progressent sur le glacier tout en évitant les crevasses. À 38:02, ils passent la nuit au dernier camp et le jour 5 commence à 38:25 avec la mission d'explorer une grotte de glace.",
+     "ce_qui_marche": "Les paysages incroyables de montagne, l'ambiance chaleureuse de l'expédition et la tension palpable quand ils sautent au-dessus des crevasses.",
+     "ce_qui_marche_moins": "Quelques moments de marche répétitifs qui s'étirent un peu en longueur entre les camps."
+    },
+    {
+     "debut": 2400,
+     "fin": 3000,
+     "resume": "À 40h00, Mike Horn et Inoxtag s'apprêtent à grimper le premier sommet vierge de leur traversée en Antarctique. À 41h46, l'ascension s'annonce périlleuse avec des crevasses cachées sous la neige et une pente de plus en plus raide. À 46h47, Mike Horn ouvre la voie dans la glace vive tandis qu'Inoxtag doute de ses capacités face à la difficulté de la pente.",
+     "ce_qui_marche": "Le vertige de la pente raide et la tension palpable entre les deux hommes captivent le spectateur. L'humour et la complicité d'Inoxtag et Mike Horn allègent le danger permanent de l'expédition.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 3000,
+     "fin": 3600,
+     "resume": "À 50:00, Inoxtag et Mike Horn atteignent le sommet après une ascension difficile. À 52:47, le dixième jour commence et les explorateurs observent la nature et installent une caméra sur un rocher pour filmer la fonte du glacier. À 58:40, de nouveaux projets de voyage sont évoqués.",
+     "ce_qui_marche": "L'émotion et la complicité entre Inoxtag et Mike Horn, la beauté des paysages enneigés, et l'humour lors des discussions sur les prochains sommets à gravir.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 3600,
+     "fin": 4200,
+     "resume": "L'équipe poursuit son périple en s'attaquant à l'acclimatation en haute altitude. À 60:56, un convoi en van serpente sur des routes vertigineuses. À 64:53, la découverte de la magnifique Laguna Churyp offre des moments de partage. Enfin, à 66:55, le sommet du Vallunaraju à 5000 mètres est atteint, marquant une étape clé de l'expédition.",
+     "ce_qui_marche": "L'alchimie entre Inoxtag et Mike Horn crève l'écran, portée par un humour constant et des taquineries bienveillantes. Les paysages époustouflants des Andes et le défi de l'altitude captivent le spectateur.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 4200,
+     "fin": 4800,
+     "resume": "Dans cette partie, Inoxtag et ses compagnons discutent de la force mentale de Mike Horn (70:00). Ensuite, à la minute 75:00, le groupe admire le sommet impressionnant d'Alpamayo. Enfin, vers 78:30, ils abordent un événement dramatique lié au réchauffement climatique et à l'effondrement d'un glacier au Népal.",
+     "ce_qui_marche": "Les paysages montagneux grandioses, l'émotion partagée par les aventuriers, et l'alternance entre moments de complicité et prise de conscience écologique.",
+     "ce_qui_marche_moins": "Quelques longueurs dans les discussions philosophiques et les analyses de groupe qui ralentissent un peu le rythme."
+    },
+    {
+     "debut": 4800,
+     "fin": 5400,
+     "resume": "À 80 h 17, c'est le départ matinal du high camp avec une longue marche de nuit vers l'ascension. À 82 h 16, l'équipe arrive au crampon point pour s'équiper avant de grimper sur le glacier. À 83 h 30, la pente devient très raide et technique dans les séracs, avec des passages périlleux où chacun s'encourage. Enfin, à 87 h 16, la vue spectaculaire sur le sommet s'ouvre, suivie de moments de repos et de doute partagés sous la tente.",
+     "ce_qui_marche": "Les images aériennes spectaculaires et la caméra subjective à l'effort captivent l'attention. L'entraide, le dépassement de soi et l'authenticité des émotions partagées sous la tente renforcent la proximité avec l'équipe.",
+     "ce_qui_marche_moins": "Quelques longueurs dans les séquences d'ascension répétitives au milieu de la glace et du vide pour les spectateurs moins passionnés de haute montagne."
+    },
+    {
+     "debut": 5400,
+     "fin": 6000,
+     "resume": "Dans cette tranche, l'équipe menée par Mike Horn se prépare pour l'ascension nocturne difficile à travers les nuages et le froid vers 5600 mètres (91:15). Malgré la fatigue et le manque d'oxygène, les alpinistes progressent sur la paroi raide et glacée de l'Alpamayo, encouragés par la beauté des paysages au lever du jour (96:19). Vers 97:51, les premiers rayons du soleil révèlent l'ampleur du défi et la fierté partagée du groupe qui continue de grimper vers le sommet.",
+     "ce_qui_marche": "Le rythme nocturne et l'ambiance glaciale créent une vraie tension. Les images de nuit avec les lampes frontales sur la paroi abrupte renforcent le sentiment de danger. L'émotion est forte, surtout quand Mike Horn exprime sa fierté pour les jeunes, ce qui rend le groupe très attachant.",
+     "ce_qui_marche_moins": "Quelques longueurs dans les séquences d'ascension répétitives dans la nuit noire, mais l'effort intense et la beauté de l'aube gardent l'attention."
+    },
+    {
+     "debut": 6000,
+     "fin": 6467,
+     "resume": "À 100:00, l'équipe atteint le sommet après une ascension difficile. À 102:47, les alpinistes se reposent et partagent leurs émotions. À 105:36, Inoxtag exprime ce qu'il a appris de cette aventure. À 107:31, le générique de fin apparaît.",
+     "ce_qui_marche": "L'émotion de la victoire, le soulagement et le partage entre les membres de l'équipe retiennent l'attention du spectateur. Les images de la montagne et la musique renforcent l'intensité du moment.",
+     "ce_qui_marche_moins": ""
+    }
+   ]
   },
   {
    "video_id": "yNMDsbrp9_Y",
@@ -98,17 +191,17 @@
    "chaine": "ClaudeFrancoisVEVO",
    "rubrique": "Clips et musique",
    "format": "Vidéo longue",
-   "vues": 34949,
-   "gain_semaine": 9011,
-   "mult": 0.0191302464628397,
-   "rang": 1494,
+   "vues": 35517,
+   "gain_semaine": 9579,
+   "mult": 0.01944115607372679,
+   "rang": 1504,
    "date": "2026-12-23",
    "duree_s": 186,
    "methode": "tranches-10min-ton-oral",
    "moy_format": 2282801,
    "nb_format": 5,
    "mot_format": "vidéos longues",
-   "rapport_format": 0.015309700670360667,
+   "rapport_format": 0.01555851780334773,
    "erreur": "Analyse non publiée : la vidéo n'a pas pu être regardée en entier. Gemini (gemini-flash-lite-latest) a répondu par une erreur 403 : {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The caller does not have permission\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n"
   },
   {
