@@ -6,7 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>VyouPulse - TikTok &amp; Instagram</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@900&amp;text=VyouPulse&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=71c0720c">
+
+<link rel="stylesheet" href="style.css?v=b3782b53">
 </head>
 <body>
 <header class="haut"><div class="dedans">
@@ -56,7 +57,10 @@ document.querySelectorAll('[data-classement]').forEach(function (carte) {
   var boutons = carte.querySelectorAll('[data-cl-onglet]');
   boutons.forEach(function (b) {
     b.addEventListener('click', function () {
-      boutons.forEach(function (x) { x.classList.toggle('actif', x === b); });
+      boutons.forEach(function (x) { x.classList.toggle('actif', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      carte.style.setProperty('--c', b.style.getPropertyValue('--c'));
+      if (b.style.getPropertyValue('--e')) carte.style.setProperty('--e', b.style.getPropertyValue('--e'));
+      if (carte.dataset.classement === 'formats') document.body.style.setProperty('--theme', b.style.getPropertyValue('--c'));
       carte.querySelectorAll('[data-cl-panneau]').forEach(function (p) { p.hidden = p.dataset.clPanneau !== b.dataset.clOnglet; });
     });
   });
