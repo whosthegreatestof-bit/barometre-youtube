@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>VyouPulse - TikTok &amp; Instagram</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@900&amp;text=VyouPulse&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=78482536">
+<link rel="stylesheet" href="style.css?v=71c0720c">
 </head>
 <body>
 <header class="haut"><div class="dedans">
 <a class="logo" href="index.html" aria-label="VyouPulse, accueil"><img src="logo.png" alt="VyouPulse" width="135" height="36"></a>
 <nav class="menu"><a href="index.html" class="">Aujourd'hui</a><a href="tableau-de-bord.html" class="">Tableau de bord</a><a href="semaine/index.html" class="">Semaine</a><a href="mois/index.html" class="">Mois</a><a href="pays/FR.html" class="">Pays</a><a href="accelerations.html" class="">Accélérations</a><a href="flops.html" class="">Flops</a><a href="reseaux.html" class="actif">TikTok & Instagram</a><a href="analyses.html" class="">Analyses</a><a href="archives/index.html" class="">Archives</a></nav>
-<span class="doux petit">Mis à jour le 23/12/2026</span>
+<span class="doux petit">Mis à jour le 23/12/2026 · nouveau relevé chaque matin, en général entre 7 h et 8 h (heure de Paris)</span>
 </div></header>
 <main>
 <section class="page-hero">
@@ -51,6 +51,16 @@ TikTok prévient que ses chiffres peuvent avoir plusieurs jours de retard.</p>
 dans chaque pays et de la liste des chaînes suivies, filtrées par langue. Les vues sont des vues mondiales. "×N" compare les vues de la vidéo
 à la moyenne de sa chaîne (vues totales divisées par le nombre de vidéos) : c'est une estimation. Drapeaux : Twemoji (licence CC-BY 4.0).</footer>
 <script>
+// les classements à onglets (podium + suite) : chaque carte gère ses propres onglets
+document.querySelectorAll('[data-classement]').forEach(function (carte) {
+  var boutons = carte.querySelectorAll('[data-cl-onglet]');
+  boutons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      boutons.forEach(function (x) { x.classList.toggle('actif', x === b); });
+      carte.querySelectorAll('[data-cl-panneau]').forEach(function (p) { p.hidden = p.dataset.clPanneau !== b.dataset.clOnglet; });
+    });
+  });
+});
 function lireAdresse() { return new URLSearchParams(location.hash.slice(1)); }
 // les onglets par pays : un clic montre le bon panneau ; l'adresse peut en choisir un (#pays=US)
 document.querySelectorAll('[data-onglets]').forEach(function (zone) {
