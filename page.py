@@ -856,7 +856,7 @@ def gabarit(titre, corps, racine, actif, date_maj):
 <header class="haut"><div class="dedans">
 <a class="logo" href="{racine}index.html" aria-label="VyouPulse, accueil"><img src="{racine}logo.png" alt="VyouPulse" width="135" height="36"></a>
 <nav class="menu">{liens}</nav>
-<span class="doux petit">Mis à jour le {date_fr(date_maj)}</span>
+<span class="doux petit">Mis à jour le {date_fr(date_maj)} · nouveau relevé chaque matin, en général entre 7 h et 8 h (heure de Paris)</span>
 </div></header>
 <main>
 {corps}
