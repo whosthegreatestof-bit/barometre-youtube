@@ -1,0 +1,335 @@
+{
+ "date": "2026-12-25",
+ "fiches": [
+  {
+   "video_id": "Opx_CxLg2Xo",
+   "cas": "marche",
+   "titre": "10 jours pour traverser un glacier inexploré ft. Mike Horn (Premières traces)",
+   "chaine": "Inoxtag",
+   "rubrique": "Humour et divertissement",
+   "format": "Vidéo longue",
+   "vues": 5730164,
+   "gain_semaine": 5623963,
+   "mult": 1.7362427672831204,
+   "rang": 1,
+   "date": "2026-12-25",
+   "duree_s": 6467,
+   "methode": "tranches-10min-ton-oral",
+   "moy_format": null,
+   "nb_format": null,
+   "mot_format": null,
+   "rapport_format": null,
+   "resume": "Inoxtag part en Patagonie avec la légende Mike Horn pour traverser un glacier inexploré, avant d'enchaîner sur un gros défi d'alpinisme au Pérou avec l'ascension de l'Alpamayo. Entre galères dans la neige, paysages de dingue et moments de partage, c'est une sacrée aventure humaine et sportive.",
+   "accroche": "La vidéo s'ouvre sur une intro hyper léchée avec les conseils de Mike Horn et une musique qui met tout de suite une grosse tension. Ça retient à fond l'attention parce qu'on sait qu'on embarque pour du lourd et du grand spectacle.",
+   "format_rythme": "C'est un format de film d'aventure de près d'1h47. Le rythme alterne entre de gros moments d'effort bien intenses, des paysages de folie filmés au drone et des discussions plus posées sous la tente. La musique fait grave le job pour l'immersion et le montage gère super bien le mix entre action et moments intimes.",
+   "sujet_emotion": "Le sujet, c'est le dépassement de soi en haute montagne aux côtés d'un pro. Côté émotions, on passe par tous les états : du rire face aux galères, de la peur dans les crevasses, de l'émerveillement devant les paysages et une grosse émotion humaine au sommet.",
+   "titre_promesse": "Le titre promet de traverser un glacier inexploré avec Mike Horn. La vidéo tient carrément sa promesse en nous embarquant dans cette mission scientifique et sportive du début à la fin, avec le bonus du Pérou en prime.",
+   "explication": "Déjà, la collab entre Inoxtag et Mike Horn, c'est le combo gagnant qui fait direct parler de la vidéo. Ensuite, la qualité de réalisation donne l'impression de regarder un vrai film au ciné, ce qui change des vlogs classiques. La sincérité des émotions et les paysages de dingue font qu'on ne voit pas le temps passer malgré la durée. Enfin, la comm' et la hype autour du projet font que tout le monde clique pour voir comment Inox s'en sort face à ce nouveau monstre de froid.",
+   "a_retenir": [
+    "Soigner l'intro pour capter direct le spectateur avec une vraie promesse visuelle et narrative.",
+    "Miser sur l'humain et la vulnérabilité, ça rend les moments de galère beaucoup plus attachants.",
+    "Oser les formats longs quand l'histoire est forte et que le rythme sait respirer."
+   ],
+   "script_60s": "Salut tout le monde ! Vous avez vu le dernier Inoxtag ? Il est numéro 1 en France cette semaine avec sa vidéo de près d'1h47 où il traverse un glacier en Patagonie avec Mike Horn, avant de s'attaquer à l'Alpamayo au Pérou. Franchement, on se croirait dans un film. Ce qui cartonne, c'est le mélange entre la force tranquille de Mike Horn et les galères bien réelles d'Inox dans la neige. Les images de drone claquent sa mère, et le montage alterne super bien entre les moments de tension dans les crevasses et les discussions cash sous la tente. Bref, une vraie claque visuelle et humaine qui explique pourquoi tout le monde est branché dessus. Allez, dites-moi en com' si vous auriez osé porter un sac de 65 kilos sur un glacier !",
+   "incertitudes": "",
+   "modele": "gemini-flash-lite-latest",
+   "vue": "Vidéo regardée en entier, en 11 tranches de 10 minutes",
+   "tranches": [
+    {
+     "debut": 0,
+     "fin": 600,
+     "resume": "La vidéo s'ouvre sur une intro très intense et cinématographique avec les conseils de Mike Horn, avant de lancer le titre (01:10). Inoxtag rappelle ensuite la légende de l'explorateur et présente l'objectif scientifique en Patagonie proposé par le MIT (02:55). On assiste à leur appel en visio où Mike lui propose de venir (03:35), puis aux préparatifs sur le voilier la veille du débarquement (04:35). Le jour 1 débute en bateau au milieu d'un décor grandiose, avec des dauphins qui les accompagnent jusqu'au pied du glacier (08:35).",
+     "ce_qui_marche": "La mise en scène claque dès les premières secondes avec une réal très soignée, des animations stylées et une musique immersive. La complicité naturelle entre l'énergie d'Inox et le calme impressionnant de Mike Horn donne tout de suite envie de suivre l'aventure. Les images de Patagonie et des dauphins sont juste magnifiques.",
+     "ce_qui_marche_moins": "Le passage en cabine où Inox partage ses doutes ralentit un peu le rythme après l'intro très pêchue, même si ça pose bien les enjeux."
+    },
+    {
+     "debut": 600,
+     "fin": 1200,
+     "resume": "À 10:00, Mike Horn et Inoxtag se préparent à traverser un glacier inexploré. À 11:31, ils répartissent le matériel lourd sur des luges de 65 kilos. À 12:08, Inoxtag commence à galérer à tracter sa charge seul. À 17:13, ils montent le campement pour passer la première nuit sous la tente.",
+     "ce_qui_marche": "L'effort intense et la difficulté de tracter les luges lourdes captivent le spectateur. L'humour d'Inoxtag face à la galère et à la solitude crée un vrai lien. Les paysages grandioses et la tension de l'expédition renforcent l'immersion.",
+     "ce_qui_marche_moins": "Certaines séquences de marche en solitaire avec les plaintes d'Inoxtag peuvent créer de légères longueurs."
+    },
+    {
+     "debut": 1200,
+     "fin": 1800,
+     "resume": "À 20:00, Inoxtag et Mike Horn galèrent à porter leur traîneau et leurs sacs sur un terrain difficile. À 24:00, ils se reposent et discutent de leurs parcours respectifs dans la tente. Enfin, à 26:00, ils arrivent sur le glacier et continuent leur progression malgré la fatigue.",
+     "ce_qui_marche": "L'effort physique intense et le contraste entre la difficulté de l'ascension et la beauté des paysages retiennent l'attention. Les discussions intimes dans la tente renforcent la complicité entre Inoxtag et Mike Horn.",
+     "ce_qui_marche_moins": "Quelques longueurs lors des séquences de marche répétitives sur le glacier pourraient lasser certains spectateurs."
+    },
+    {
+     "debut": 1800,
+     "fin": 2400,
+     "resume": "À 30:00, le groupe installe son campement pour la nuit, profitant du coucher de soleil sur les montagnes. Le lendemain (33:13), les explorations reprennent sur le glacier, marquées par des frayeurs face aux crevasses dissimulées sous la neige. À 38:02, épuisés, ils rejoignent le dernier camp avant l'atteinte finale de leur objectif. Enfin, à 38:25, ils découvrent et prélèvent des échantillons de glace ancienne.",
+     "ce_qui_marche": "Les paysages spectaculaires du coucher de soleil et de la traversée du glacier captivent l'œil. L'humour et la complicité entre Mike Horn et Inoxtag, notamment lors de leurs galères dans les crevasses, apportent une forte touche d'authenticité. La tension monte efficacement lors des passages délicats où le danger est palpable.",
+     "ce_qui_marche_moins": "Certaines scènes de transition, comme la marche sur la neige ou le rangement des tentes, s'étirent un peu en longueur et ralentissent légèrement le rythme."
+    },
+    {
+     "debut": 2400,
+     "fin": 3000,
+     "resume": "Dans cette partie, Mike Horn et Inoxtag se préparent à gravir une montagne inexplorée en Antarctique. À partir de 41:35, ils progressent sur le glacier en évitant les crevasses dangereuses. Vers 47:00, l'ascension devient très technique et raide, testant leurs limites physiques et mentales.",
+     "ce_qui_marche": "La tension constante liée au danger des crevasses et de la pente raide captive le spectateur. L'authenticité des échanges entre Mike Horn et Inoxtag, mêlant sérieux et légèreté, renforce l'immersion.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 3000,
+     "fin": 3600,
+     "resume": "À 51:00, Inox et Mike atteignent enfin le sommet après une ascension bien raide, laissant exploser leur joie face à un panorama dingue. Après un débrief très touchant au sommet, ils redescendent le lendemain pour installer la fameuse caméra scientifique devant le glacier (53:45), marquant la fin officielle de la mission. Sur le bateau retour, Inox discute avec Annika du quotidien si particulier d'avoir Mike Horn comme père (56:00). Pour boucler cette aventure en beauté, Inox lance un nouveau défi à Mike et sa fille vers 58:20 : partir ensemble gravir l'Alpamayo au Pérou !",
+     "ce_qui_marche": "L'émotion pure lors de l'arrivée au sommet prend direct aux tripes, avec des plans de drone à couper le souffle. Le bel hommage de Mike à Inox montre à quel point leur relation est devenue sincère. L'échange intime avec Annika est hyper enrichissant, et l'annonce finale du nouveau projet au Pérou relance complètement la hype.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 3600,
+     "fin": 4200,
+     "resume": "L'équipe débarque au Pérou, à Huaraz, et retrouve toute la bande dont Mike Horn et sa fille Annika. Après un tour en ville et la dégustation locale de cochon d'Inde, ils partent s'acclimater en rando vers la Laguna Churup. Mike impose d'emblée un rythme de dingue qui fait souffrir Annika. Ils enchaînent ensuite sur un premier sommet d'acclimatation à plus de 5 000 mètres au Vallunaraju (67:22). Tout le monde redescend au camp de base épuisé mais ravi de cette mise en jambes.",
+     "ce_qui_marche": "L'énergie de Mike Horn qui transforme chaque marche en course contre la montre, c'est hilarant. Les vannes autour de sa puissance physique et la réaction d'Annika rendent le groupe super attachant. Le montage est hyper dynamique avec des plans magnifiques sur les sommets péruviens.",
+     "ce_qui_marche_moins": "L'intégration sponsorisée au milieu de la rando coupe un tout petit peu l'immersion."
+    },
+    {
+     "debut": 4200,
+     "fin": 4800,
+     "resume": "Au bivouac, Inoxtag discute à cœur ouvert avec Jessica du caractère fascinant et parfois énigmatique de son père Mike Horn (70:30). Le lendemain, l'équipe reprend la marche et découvre l'Alpamayo, un sommet grandiose qui rappelle de sacrés souvenirs de l'Everest à Inès (75:26). L'émotion monte quand il repense aux liens tissés avec ses potes et ses compagnons de cordée (77:00). L'ambiance devient plus pesante quand Manish apprend qu'une catastrophe naturelle a frappé le Népal, avant d'être heureusement rassuré sur le sort de ses proches (78:40).",
+     "ce_qui_marche": "La conversation intime sur la psychologie de Mike Horn est super intéressante et apporte un vrai recul. Ensuite, la découverte visuelle de l'Alpamayo coupe le souffle et réveille une vague de pure nostalgie chez Inoxtag. Le passage sur les inondations au Népal remet les pieds sur terre et renforce l'attachement qu'on a pour Manish.",
+     "ce_qui_marche_moins": "Le long dialogue du début casse pas mal le rythme d'action, ce qui peut paraître un poil lent si on attendait surtout de la haute montagne."
+    },
+    {
+     "debut": 4800,
+     "fin": 5400,
+     "resume": "À 80 h 00, Inoxtag et son équipe se réveillent pour entamer l'ascension finale vers le sommet. À 82 h 13, ils chaussent les crampons pour affronter la paroi glacée et les crevasses. À 87 h 16, ils atteignent des points de vue exceptionnels sur les crêtes et le sommet. Enfin, à 88 h 12, la fatigue s'installe au campement, alternant moments de doute et d'émerveillement.",
+     "ce_qui_marche": "L'immersion est totale grâce aux images de drone spectaculaires et aux caméras embarquées qui font ressentir le vertige. L'effort physique extrême, le danger permanent des crevasses et les émotions brutes des alpinistes maintiennent le spectateur en haleine.",
+     "ce_qui_marche_moins": "Quelques moments de repos dans la tente ou de marche répétitive sur la neige peuvent légèrement ralentir le rythme, mais cela reste cohérent avec l'effort demandé par une telle expédition."
+    },
+    {
+     "debut": 5400,
+     "fin": 6000,
+     "resume": "Dans cette tranche, Mike Horn partage son expérience et sa philosophie de vie avec les jeunes aventuriers en dormant sous la tente à 5600 mètres. Puis, toute l'équipe entame l'ascension nocturne de l'Alpamayo, affrontant le froid glacial, les crevasses et les passages très raides. L'émotion monte au sommet alors que les grimpeurs partagent des moments de complicité intenses et de fierté partagée face au paysage grandiose.",
+     "ce_qui_marche": "L'authenticité des échanges entre Mike Horn et les jeunes, le suspense de l'ascension de nuit, et la beauté saisissante des paysages enneigés au lever du soleil créent une vraie tension dramatique et émotionnelle.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 6000,
+     "fin": 6467,
+     "resume": "Dans cette dernière partie, l'équipe atteint enfin le sommet après une ascension très difficile (100:00). C'est l'explosion de joie et d'émotions partagées entre tous les alpinistes, notamment avec Mike Horn (101:00). Plus tard, de retour au camp, les membres partagent leurs ressentis et réalisent l'importance de ce qu'ils ont accompli ensemble (103:00). Enfin, le film se conclut sur des images poignantes et des réflexions sur le dépassement de soi et la force du collectif (105:00).",
+     "ce_qui_marche": "L'émotion intense et sincère des participants au sommet, la beauté des paysages enneigés, et la parole touchante de Mike Horn sur l'importance du partage qui donnent une vraie profondeur humaine à l'aventure.",
+     "ce_qui_marche_moins": ""
+    }
+   ]
+  },
+  {
+   "video_id": "VOHZnh0mfjU",
+   "cas": "marche",
+   "titre": "100 PERSONNES RÉPONDENT AUX PIRES DILEMMES (ft Inoxtag, Adèle, Amine, Gotaga & Nico)",
+   "chaine": "SQUEEZIE",
+   "rubrique": "Humour et divertissement",
+   "format": "Vidéo longue",
+   "vues": 8015011,
+   "gain_semaine": 4898336,
+   "mult": 1.2582744728241446,
+   "rang": 2,
+   "date": "2026-12-25",
+   "duree_s": 4254,
+   "methode": "tranches-10min-ton-oral",
+   "moy_format": null,
+   "nb_format": null,
+   "mot_format": null,
+   "rapport_format": null,
+   "resume": "Squeezie réunit des stars du web comme Inoxtag et Amine pour faire deviner à deux équipes les réponses de 100 personnes à des dilemmes bien tordus. Entre vannes, débats absurdes et interventions de candidats mystères, le jeu se dispute dans une ambiance de gros show.",
+   "accroche": "Dès les premières secondes, Squeezie balance le concept cash avec des invités survoltés qui réagissent direct. Ça pose une ambiance drôle et curieuse qui donne envie de voir comment ils vont se dépêtrer des questions.",
+   "format_rythme": "C'est une vidéo longue d'environ 1h10 au format grand plateau télé. Le montage saute habilement entre les débats du jury, les révélations de candidats et l'annonce des pourcentages, ce qui garde un bon dynamisme malgré quelques petites longueurs de discussion.",
+   "sujet_emotion": "Le sujet tourne autour de choix impossibles et de la psychologie des gens, le tout sous le signe de l'humour, de la surprise face aux réponses et des gros fous rires entre potes.",
+   "titre_promesse": "Le titre annonce 100 personnes qui répondent aux pires dilemmes avec un casting XXL. La promesse est totalement tenue puisqu'on a le droit à des questions bien absurdes, des invités au top et les vrais chiffres du sondage.",
+   "explication": "Si ça cartonne autant, c'est d'abord grâce au casting de stars ultra populaires qui amènent leur communauté et leur bonne humeur naturelle. Ensuite, le concept des dilemmes marche à tous les coups parce qu'il pousse à débattre, à s'embrouiller gentiment et à se reconnaître dans les choix. Enfin, l'alternance entre les manches de devinettes et l'arrivée de vrais inconnus sur le plateau casse la routine et relance sans cesse l'intérêt.",
+   "a_retenir": [
+    "Miser sur des concepts interactifs où le public peut aussi faire ses choix mentalement chez lui.",
+    "Bien entourer les têtes d'affiche avec des invités spontanés qui n'ont pas peur de vanner et de débattre.",
+    "Rythmer les longues vidéos en changeant de format de manche, comme faire venir des invités mystères."
+   ],
+   "script_60s": "Salut tout le monde ! Vous avez vu le dernier Squeezie ? Près de 5 millions de vues en une semaine, et franchement, ça se comprend. Il a réuni Inoxtag, Amine, Gotaga et d'autres pour une grosse émission autour de dilemmes bien trash posés à 100 personnes. Ce qui est fort, c'est que ça mixe le format grand plateau qu'on adore avec des débats hyper naturels entre potes. Y a quelques petits moments un peu longs quand ils discutent trop en rond, mais l'arrivée de candidats anonymes au milieu relance direct la sauce. Bref, un régal pour passer le temps. Allez, salut !",
+   "incertitudes": "",
+   "modele": "gemini-flash-lite-latest",
+   "vue": "Vidéo regardée en entier, en 8 tranches de 10 minutes",
+   "tranches": [
+    {
+     "debut": 0,
+     "fin": 600,
+     "resume": "Squeeze présente une nouvelle émission intitulée 'Tu préfères...' où deux équipes d'invités s'affrontent en devinant les réponses de 100 personnes à des dilemmes insolites (0:00). La première manche commence avec des questions comme le choix entre l'anonymat de son vote et la divulgation de son salaire (1:44). Les participants débattent ensuite d'un choix difficile entre avoir le front de Yumi dans Code Lyoko et la calvitie d'Amine (4:01).",
+     "ce_qui_marche": "Le concept original et interactif met en scène des personnalités populaires (Gotaga, Adèle, Inoxtag, Amine, Nico) aux réactions spontanées et drôles. Les dilemmes absurdes et provocateurs créent un vrai suspense et relancent constamment le débat.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 600,
+     "fin": 1200,
+     "resume": "À 10:00, Squeezie propose un nouveau dilemme sur la tourette. À 11:13, on discute de la possibilité de résoudre les guerres en échange d'une vie de cauchemar. À 15:28, le choix s'oriente vers le patron idéal entre Kameto et Gotaga.",
+     "ce_qui_marche": "L'ambiance décontractée et l'humour constant captivent le public. Les débats animés entre les invités rythment efficacement la vidéo.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 1200,
+     "fin": 1800,
+     "resume": "Dans cette partie, les participants débattent sur des dilemmes absurdes et osés, comme s'isoler ou insulter sa mère. À 21:20, les résultats des votes tombent, provoquant des réactions hilares dans la salle. Vers 24:15, le débat s'enflamme autour de choix inconfortables, créant de vrais moments de tension comique. Enfin, à 29:00, le choix entre une lune de miel ratée ou streamée relance l'hilarité générale.",
+     "ce_qui_marche": "Le rythme est très dynamique grâce aux vannes fusant de partout et aux réactions exagérées des invités. L'humour potache et les désaccords constants entre les équipes tiennent le spectateur en haleine. Les pourcentages finaux amènent souvent des surprises savoureuses.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 1800,
+     "fin": 2400,
+     "resume": "À 30:50, on passe à la troisième manche du jeu, appelée 'Délit de faciès'. Les candidats doivent deviner les réponses de participants mystères à des dilemmes trash. À 31:49, Allan, un thésard en physique, se révèle être le premier candidat. À 35:27, c'est au tour d'Antoine, un étudiant en beaux-arts, de passer. Enfin, à 38:27, Margaux, une chargée d'affaires en cosmétique, vient dévoiler ses choix, créant beaucoup de rires et de surprises.",
+     "ce_qui_marche": "Le rythme est super efficace grâce à l'alternance entre les débats du jury et les révélations des candidats mystères. L'humour est omniprésent avec les vannes et les réactions exagérées des personnalités sur le plateau. La surprise est totale à chaque découverte de candidat, ce qui relance sans cesse l'intérêt du public.",
+     "ce_qui_marche_moins": "Il y a parfois quelques longueurs dans les discussions du jury avant les votes, mais ça reste très dynamique grâce aux punchlines et aux fous rires."
+    },
+    {
+     "debut": 2400,
+     "fin": 3000,
+     "resume": "Dans cette partie, les équipes doivent deviner les choix d'inconnus sur des dilemmes de plus en plus tordus et absurdes. À 40:00, le groupe discute d'un dilemme sur la beauté intérieure versus l'argent mal acquis. À 42:30, la candidate Poppy rejoint le plateau et partage ses envies de fun. Enfin, à partir de 44:30, le jeu se corse avec l'ajout de conditions dégoûtantes.",
+     "ce_qui_marche": "L'humour absurde et les débats enflammés entre les invités fonctionnent à fond. Les réactions choquées face aux choix des anonymes, surtout quand ça part en vrille avec des détails scatologiques à la fin, font beaucoup rire.",
+     "ce_qui_marche_moins": "Quelques longueurs dans les discussions autour de la table quand les invités débattent en rond sur des détails un peu répétitifs."
+    },
+    {
+     "debut": 3000,
+     "fin": 3600,
+     "resume": "Dans cette partie, l'équipe rouge et l'équipe bleue débattent autour de dilemmes farfelus, comme arriver au travail à poil pour gagner un million d'euros. À 55:42, la manche 5 commence, intitulée \"Pisser dans le crâne\". Les candidats doivent défendre des choix improbables, comme être saoul tout le temps ou entouré de gens saouls.",
+     "ce_qui_marche": "L'humour absurde et les réactions exagérées des participants fonctionnent très bien. Le rythme est soutenu par les débats animés et les moments de tension lors de l'annonce des résultats. La complicité entre les invités apporte une bonne énergie.",
+     "ce_qui_marche_moins": "Quelques longueurs se font sentir lors des phases de discussion où les arguments tournent en rond, ce qui peut légèrement casser le rythme de la vidéo."
+    },
+    {
+     "debut": 3600,
+     "fin": 4200,
+     "resume": "Dans cette dernière partie, à la 62:00, le dilemme sur l'humour versus l'ennui au lit provoque des débats animés. À la 65:00, la question d'être défendu par Squeezie ou Amine au tribunal crée de vrais fous rires et des tensions tactiques entre les équipes. Enfin, à la 69:00, le score final tombe et sacre les vainqueurs dans une ambiance survoltée.",
+     "ce_qui_marche": "Le rythme est haletant, c'est la fin du jeu et la tension est à son comble. L'humour fuse entre les candidats et les invités, notamment avec les plaidoiries improvisées d'Amine et Squeezie qui font hurler de rire la salle. La surprise du score final maintient le suspense jusqu'à la dernière seconde.",
+     "ce_qui_marche_moins": ""
+    },
+    {
+     "debut": 4200,
+     "fin": 4254,
+     "resume": "À 70:00, c'est la fin de la vidéo avec le public sur scène et les réactions des invités. À 70:02, retour au plateau pour débriefer, rigoler et remercier les sponsors. À 70:30, le générique de fin défile avec les crédits des équipes et un dernier au revoir de l'équipe à 70:40.",
+     "ce_qui_marche": "La fin chaleureuse avec le public, les remerciements dynamiques et l'ambiance bon enfant qui concluent bien le format.",
+     "ce_qui_marche_moins": ""
+    }
+   ]
+  },
+  {
+   "video_id": "oMhY_ZYra1Y",
+   "cas": "marche",
+   "titre": "très pratique pour travailler ! 🤣",
+   "chaine": "MrAndMsKatzze",
+   "rubrique": "Humour et divertissement",
+   "format": "Short",
+   "vues": 9672138,
+   "gain_semaine": 4688762,
+   "mult": 23.764608722977314,
+   "rang": 3,
+   "date": "2026-12-25",
+   "duree_s": 21,
+   "methode": "tranches-10min-ton-oral",
+   "moy_format": null,
+   "nb_format": null,
+   "mot_format": null,
+   "rapport_format": null,
+   "resume": "Un gars bosse sur un chantier juché sur un petit escabeau et galère un max avec son gros ventre. En face, un autre type mime exactement ses mouvements avec une tête complètement hallucinée.",
+   "accroche": "Dès les premières secondes, on voit un ouvrier en plein effort sur son escabeau, puis on bascule direct sur la tête ultra expressive du deuxième gars. Ça pique direct la curiosité parce qu'on se demande ce que fait ce type à le regarder comme ça.",
+   "format_rythme": "C'est un Short ultra court de 21 secondes avec un montage qui alterne entre le chantier et les gros plans du gars qui réagit. Pas de fioritures, c'est taillé pour s'enchaîner sans temps mort.",
+   "sujet_emotion": "C'est de l'humour purement visuel et mimique. Ça vise le rire et la surprise en jouant sur le contraste entre la situation physique du chantier et la réaction exagérée du copain.",
+   "titre_promesse": "Le titre 'très pratique pour travailler ! 🤣' annonce clairement une situation galère et drôle. La vidéo tient totalement sa promesse avec ce décalage entre le boulot et les grimaces.",
+   "explication": "Ce Short cartonne parce qu'il mise sur un ressort comique universel : se moquer gentiment d'un pote en galère tout en mimant sa souffrance. Le contraste entre le mec qui en bave sur son escabeau et les mimiques expressives du second fait mouche à tous les coups. C'est court, super efficace, et ça se partage hyper facilement sur les réseaux. En plus, la chaîne explose ses scores habituels grâce à ce format ultra viral.",
+   "a_retenir": [
+    "Miser sur un contraste visuel fort dès les premières secondes.",
+    "Garder un format ultra court pour maximiser le taux de complétion.",
+    "Utiliser des expressions faciales exagérées pour amplifier l'humour."
+   ],
+   "script_60s": "Salut tout le monde ! Vous avez vu ce Short de MrAndMsKatzze ? Il cartonne en ce moment avec près de 9 millions de vues, et franchement, ça se comprend. En gros, on a un ouvrier en pleine galère sur son escabeau, et en face, un autre type qui mime ses efforts avec des têtes pas possibles. C'est tout bête, c'est court, ça dure à peine 21 secondes, mais le timing comique est juste parfait. Ce qu'il faut retenir, c'est que l'humour visuel et les réactions exagérées, ça marche toujours aussi bien pour capter l'attention direct. Bref, une recette simple mais diablement efficace pour faire exploser les compteurs !",
+   "incertitudes": "",
+   "modele": "gemini-flash-lite-latest",
+   "vue": "Vidéo regardée en entier, d'un seul tenant",
+   "tranches": []
+  },
+  {
+   "video_id": "Hvg_mMGwTBQ",
+   "cas": "marche pas",
+   "titre": "Claude François - Toi et moi contre le monde entier (Official Lyrics Video)",
+   "chaine": "ClaudeFrancoisVEVO",
+   "rubrique": "Clips et musique",
+   "format": "Vidéo longue",
+   "vues": 51744,
+   "gain_semaine": 25806,
+   "mult": 0.028323427650953602,
+   "rang": 1464,
+   "date": "2026-12-25",
+   "duree_s": 186,
+   "methode": "tranches-10min-ton-oral",
+   "moy_format": 2282801,
+   "nb_format": 5,
+   "mot_format": "vidéos longues",
+   "rapport_format": 0.022666890368455244,
+   "erreur": "Analyse non publiée : la vidéo n'a pas pu être regardée en entier. Gemini (gemini-flash-lite-latest) a répondu par une erreur 403 : {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The caller does not have permission\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n"
+  },
+  {
+   "video_id": "Ejt3dyzRa2s",
+   "cas": "marche pas",
+   "titre": "Un abonné doit trouver les cadeaux cachés dans les ballons !",
+   "chaine": "FastGoodCuisine",
+   "rubrique": "Vie pratique",
+   "format": "Short",
+   "vues": 40396,
+   "gain_semaine": 1987,
+   "mult": 0.013744277782308603,
+   "rang": 2046,
+   "date": "2026-12-25",
+   "duree_s": 52,
+   "methode": "tranches-10min-ton-oral",
+   "moy_format": 1172452,
+   "nb_format": 40,
+   "mot_format": "Shorts",
+   "rapport_format": 0.03445428896023035,
+   "resume": "Dans cette vidéo, un influenceur demande à un autre de percer le maximum de ballons en une minute pour trouver des cartes cadeaux cachées. Malheureusement, le participant n'arrive pas à trouver la fameuse carte gold à la fin du temps imparti.",
+   "accroche": "Dès les premières secondes, le créateur annonce la couleur avec un défi simple et des ballons de partout. Ça donne envie de voir si le gars va réussir à trouver son cadeau.",
+   "format_rythme": "C'est un Short de 52 secondes tourné en vertical. Le montage est super rapide avec un compte à rebours qui met la pression, des bruits d'éclatement et des sous-titres en gros pour suivre le chrono.",
+   "sujet_emotion": "Le sujet c'est un jeu de rapidité et de chance en mode chasse aux cadeaux. L'émotion visée, c'est le stress du chrono combiné à l'amusement et au suspense de la découverte.",
+   "titre_promesse": "Le titre promet qu'un abonné doit trouver des cadeaux cachés dans les ballons, et la vidéo tient totalement cette promesse du début à la fin.",
+   "explication": "Même si la vidéo est bien rythmée, elle fait 29 fois moins de vues que la moyenne habituelle de la chaîne. Probablement parce que le concept est un peu long à démarrer ou que le public s'attendait à autre chose venant de FastGoodCuisine. Le fait que le participant rate la carte principale laisse aussi une petite sensation d'inachevé qui n'aide pas au partage. Malgré tout, ça reste du divertissement sympa.",
+   "a_retenir": [
+    "Aller droit au but dès les premières secondes pour ne pas perdre l'audience.",
+    "Proposer une fin satisfaisante où le joueur gagne le gros lot pour booster l'engagement.",
+    "Miser sur des concepts ultra simples et familiers qui se comprennent en un clin d'œil."
+   ],
+   "script_60s": "Salut à tous, c'est VyouPulse ! Aujourd'hui, on regarde un Short de FastGoodCuisine qui fait à peine 40 000 vues, alors que sa moyenne tourne normalement autour du million et des poussières. Pourtant, sur le papier, la recette est classique : un défi de folie, des ballons partout, une minute au chrono et des cadeaux à la clé. Alors pourquoi ça coince ? Déjà, le rythme est là, mais le défi est tellement dur que le gars rate le gros lot à la fin. Ça laisse un petit goût de frustration, et souvent, sur les réseaux, les gens préfèrent voir une victoire bien nette. Bref, une petite contre-performance pour une chaîne énorme, mais ça arrive même aux meilleurs ! Allez, à bientôt pour un prochain débrief.",
+   "incertitudes": [],
+   "modele": "gemini-flash-lite-latest",
+   "vue": "Vidéo regardée en entier, d'un seul tenant",
+   "tranches": []
+  },
+  {
+   "video_id": "5VVerQWYWRM",
+   "cas": "marche pas",
+   "titre": "Retour en images sur notre toute première Watch Party chez Starsmash Lyon ! 🍔🎬",
+   "chaine": "Amixem",
+   "rubrique": "Humour et divertissement",
+   "format": "Short",
+   "vues": 23730,
+   "gain_semaine": 2715,
+   "mult": 0.007347682670803923,
+   "rang": 2024,
+   "date": "2026-12-25",
+   "duree_s": 59,
+   "methode": "tranches-10min-ton-oral",
+   "moy_format": 642214,
+   "nb_format": 37,
+   "mot_format": "Shorts",
+   "rapport_format": 0.03695030005574466,
+   "resume": "Amixem et son équipe organisent une soirée spéciale \"Watch Party\" dans un restaurant de burgers à Lyon pour diffuser leurs vidéos sur grand écran avec leurs abonnés. Entre dégustations, rires et goodie bags, la communauté profite d'un moment super chaleureux tous ensemble.",
+   "accroche": "Dès les premières secondes, on voit le logo Starsmash sur grand écran et des fans qui sourient. Ça pose tout de suite le décor de la soirée, mais c'est un peu trop calme pour stopper net le scroll d'un utilisateur lambda.",
+   "format_rythme": "Un Short vertical de 59 secondes, super rythmé avec des coupes rapides qui s'enchaînent entre les images de la salle, les interviews et les burgers. La musique pop est entraînante et des sous-titres blancs sur fond noir rythment les paroles.",
+   "sujet_emotion": "Le sujet c'est la première soirée communautaire autour de leurs vidéos, et l'émotion visée est clairement la bonne humeur, le partage et la complicité avec les fans.",
+   "titre_promesse": "Le titre promet un retour en images sur cette fameuse Watch Party à Lyon. La promesse est totalement tenue puisqu'on voit l'ambiance du début à la fin.",
+   "explication": "Ce Short fait beaucoup moins de vues que les autres parce qu'il s'agit d'un récapitulatif d'événement interne qui touche un public plus niche, contrairement aux défis ou aux concepts déjantés habituels de la chaîne. Le format donne l'impression d'une vidéo promo un peu corpo, ce qui accroche moins le grand public sur les Shorts. Heureusement, la communauté fidèle et les participants interviewés sauvent l'ambiance chaleureuse du format.",
+   "a_retenir": [
+    "Un vlog d'événement physique engage souvent moins en Short qu'un concept fort.",
+    "Garder un rythme ultra dynamique aide à retenir l'attention malgré un sujet plus calme.",
+    "Donner la parole aux abonnés renforce le lien mais demande une accroche plus universelle."
+   ],
+   "script_60s": "Salut tout le monde ! Vous avez vu le dernier Short d'Amixem sur leur Watch Party à Lyon ? Bon, niveau vues, c'est la douche froide : 23 000 vues quand la chaîne tourne d'hab' à plus de 600 000. Pourquoi ? Déjà, c'est un récap d'événement, un peu format \"corporate\" ou vlog de comités. Pour le grand public qui scrolle sur les Shorts, c'est moins captivant qu'un gros défi entre potes. Et puis, ça s'adresse surtout aux ultra-fans présents ce jour-là ou de la région. Bref, une belle vidéo souvenir pour la commu, mais pas le format idéal pour percer l'algo des Shorts !",
+   "incertitudes": [],
+   "modele": "gemini-flash-lite-latest",
+   "vue": "Vidéo regardée en entier, d'un seul tenant",
+   "tranches": []
+  }
+ ]
+}
